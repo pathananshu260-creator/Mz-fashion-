@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MZ FASHION | Trendy Clothing Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden bg-slate-900 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2 transition-all">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- MZ FASHION LOGO (Click 10 times to open Admin Panel) -->
+      <div id="mz-logo" class="flex items-center gap-2.5 cursor-pointer select-none group" title="MZ FASHION">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-500 flex items-center justify-center text-white font-extrabold text-lg shadow-md group-active:scale-95 transition-transform">
+          MZ
+        </div>
+        <div class="leading-tight">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 to-rose-600 bg-clip-text text-transparent">
+            MZ FASHION
+          </h1>
+          <p class="text-[10px] font-semibold tracking-widest text-slate-400 uppercase">Official Store</p>
+        </div>
+      </div>
+
+      <!-- Search Bar (Desktop & Tablet) -->
+      <div class="order-3 sm:order-2 w-full sm:w-auto sm:flex-1 max-w-xl">
+        <div class="relative">
+          <input 
+            id="search-input" 
+            type="text" 
+            placeholder="Search shirts, kurtis, jeans, t-shirts..." 
+            class="w-full pl-10 pr-4 py-2.5 bg-slate-100 border border-transparent focus:border-indigo-500 focus:bg-white rounded-xl text-sm outline-none transition-all"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Actions: Share Store & Cart -->
+      <div class="order-2 sm:order-3 flex items-center gap-2 sm:gap-3">
+        <button onclick="shareStore()" class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 text-xs font-semibold" title="Share Store">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span class="hidden md:inline">Share Shop</span>
+        </button>
+
+        <button onclick="toggleCart(true)" class="relative p-2.5 sm:px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center gap-2 shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline text-sm font-semibold">Bag</span>
+          <span id="cart-count" class="bg-rose-500 text-white text-[11px] font-bold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Bar -->
+    <div class="border-t border-slate-100 bg-white">
+      <div id="category-bar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <!-- Categories injected by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-900 text-white p-6 sm:p-10 shadow-lg">
+      <div class="relative z-10 max-w-xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-xs font-semibold tracking-wide">
+          NEW ARRIVALS 2026
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Style Jo Aapko Banaye <span class="text-rose-400">Stand Out</span>
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Fresh collection directly from MZ FASHION store. Best quality clothes at unbeatable local shop prices.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <a href="#products-section" class="px-5 py-2.5 bg-white text-slate-900 font-bold text-sm rounded-xl hover:bg-slate-100 transition shadow">
+            Explore Collection
+          </a>
+        </div>
+      </div>
+      <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-rose-500/20 blur-3xl"></div>
+      <div class="absolute right-20 -top-10 w-48 h-48 rounded-full bg-indigo-500/20 blur-2xl"></div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h3 id="section-title" class="text-lg sm:text-xl font-bold text-slate-900">All Clothes</h3>
+          <p id="product-counter" class="text-xs text-slate-500">Showing 0 items</p>
+        </div>
+        <select id="sort-select" class="text-xs sm:text-sm bg-white border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-indigo-500 font-medium">
+          <option value="newest">Sort: Newest</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+        <!-- Products injected by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+        <p class="text-4xl mb-2">👕</p>
+        <h4 class="text-lg font-bold text-slate-800">No clothes found</h4>
+        <p class="text-sm text-slate-500 mt-1">Try searching another keyword or category.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-14 bg-white border-t border-slate-200 py-8 px-4 text-center">
+    <div class="max-w-7xl mx-auto space-y-2">
+      <h4 class="font-extrabold text-lg bg-gradient-to-r from-indigo-700 to-rose-600 bg-clip-text text-transparent">MZ FASHION</h4>
+      <p class="text-xs text-slate-500">Quality Clothing • Best Prices • Fast Local Delivery</p>
+      <p class="text-[11px] text-slate-400 pt-2">© 2026 MZ FASHION. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- 1. Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl animate-fadeIn">
+      <div class="sticky top-0 bg-white/95 backdrop-blur px-5 py-3.5 border-b border-slate-100 flex justify-between items-center z-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="pm-category">Category</span>
+        <button onclick="closeProductModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-slate-100 rounded-xl overflow-hidden aspect-[4/5]">
+          <img id="pm-img" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h2 id="pm-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">Product Title</h2>
+            <div class="flex items-baseline gap-2.5">
+              <span id="pm-price" class="text-2xl font-extrabold text-slate-900">₹0</span>
+              <span id="pm-mrp" class="text-sm text-slate-400 line-through">₹0</span>
+              <span id="pm-discount" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">0% OFF</span>
+            </div>
+            <p id="pm-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+            <!-- Size Picker -->
+            <div class="pt-2">
+              <p class="text-xs font-bold text-slate-700 uppercase mb-2">Select Size</p>
+              <div id="pm-sizes" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-slate-100">
+            <button id="pm-add-btn" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition shadow-md">
+              Add to Bag
+            </button>
+            <button id="pm-share-btn" class="w-full py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold text-sm transition flex items-center justify-center gap-2 border border-emerald-200">
+              Share / Inquiry on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Shopping Bag / Cart Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-fadeIn">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Your Shopping Bag</h3>
+        <button onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <!-- Cart items injected here -->
+      </div>
+
+      <!-- Checkout Form inside Cart -->
+      <div id="cart-footer" class="border-t border-slate-200 p-4 bg-slate-50 space-y-3">
+        <div class="flex justify-between text-sm">
+          <span class="text-slate-600 font-medium">Total Amount</span>
+          <span id="cart-total" class="text-lg font-extrabold text-slate-900">₹0</span>
+        </div>
+
+        <div id="checkout-fields" class="space-y-2 pt-2 border-t border-slate-200">
+          <input id="cust-name" type="text" placeholder="Your Full Name *" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
+          <input id="cust-phone" type="tel" placeholder="Mobile / WhatsApp Number *" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
+          <textarea id="cust-address" rows="2" placeholder="Delivery Address *" class="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500"></textarea>
+        </div>
+
+        <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-bold text-sm shadow-md transition">
+          Confirm Order & Send on WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Secret Admin Password Modal -->
+  <div id="admin-pass-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 animate-fadeIn">
+      <div class="text-center">
+        <div class="w-12 h-12 mx-auto rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-extrabold text-xl mb-2">🔒</div>
+        <h3 class="text-lg font-extrabold text-slate-900">MZ FASHION Admin</h3>
+        <p class="text-xs text-slate-500">Enter owner password to manage your shop</p>
+      </div>
+      <input id="admin-pass-input" type="password" inputmode="numeric" placeholder="Enter Password" class="w-full px-4 py-3 text-center tracking-widest text-lg font-bold border border-slate-300 rounded-xl outline-none focus:border-indigo-600" />
+      <div class="flex gap-2">
+        <button onclick="closeAdminPassModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm">Cancel</button>
+        <button onclick="verifyAdminPass()" class="flex-1 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Admin Panel Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-[70] hidden bg-slate-100 overflow-y-auto">
+    <div class="sticky top-0 z-10 bg-slate-900 text-white px-4 sm:px-8 py-4 flex items-center justify-between shadow-md">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-xs font-extrabold">ADMIN</span>
+        <h2 class="text-lg font-bold">MZ FASHION Control Panel</h2>
+      </div>
+      <button onclick="closeAdminPanel()" class="px-4 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">
+        Back to Store ✕
+      </button>
+    </div>
+
+    <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
+      <!-- Admin Tabs -->
+      <div class="flex gap-2 border-b border-slate-200 pb-3">
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Manage Clothes</button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border">Orders (<span id="admin-order-count">0</span>)</button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border">Shop Settings</button>
+      </div>
+
+      <!-- TAB 1: Manage Clothes -->
+      <div id="admin-tab-products" class="space-y-6">
+        <!-- Add / Edit Product Form -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <h3 id="form-heading" class="text-base font-extrabold text-slate-900">+ Add New Cloth Item</h3>
+          <input type="hidden" id="edit-product-id" value="" />
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-slate-600">Cloth Name *</label>
+              <input id="ap-name" type="text" placeholder="e.g. Men's Slim Fit Denim Shirt" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Category *</label>
+              <select id="ap-category" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500 bg-white">
+                <option value="Men">Men</option>
+                <option value="Women">Women</option>
+                <option value="Ethnic">Ethnic</option>
+                <option value="Kids">Kids</option>
+                <option value="Winter">Winter</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Selling Price (₹) *</label>
+              <input id="ap-price" type="number" placeholder="e.g. 599" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">MRP / Original Price (₹)</label>
+              <input id="ap-mrp" type="number" placeholder="e.g. 999" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Available Sizes (comma separated)</label>
+              <input id="ap-sizes" type="text" value="S, M, L, XL" placeholder="S, M, L, XL, XXL" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-600">Upload Photo from Phone/PC OR Paste Image URL</label>
+              <div class="mt-1 flex gap-2">
+                <input id="ap-file" type="file" accept="image/*" class="text-xs w-full file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold" />
+              </div>
+              <input id="ap-img-url" type="text" placeholder="Or paste image link (https://...)" class="w-full mt-2 px-3 py-1.5 border rounded-xl text-xs outline-none focus:border-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-600">Description / Fabric Details</label>
+            <textarea id="ap-desc" rows="2" placeholder="100% Pure Cotton, comfortable fit..." class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500"></textarea>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="saveProductFromAdmin()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+              Save Cloth
+            </button>
+            <button onclick="resetAdminForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Existing Products List -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Your Store Inventory</h3>
+          <div id="admin-product-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Orders -->
+      <div id="admin-tab-orders" class="hidden space-y-4">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 mb-3">Customer Orders</h3>
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Shop Settings -->
+      <div id="admin-tab-settings" class="hidden space-y-4">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Shop WhatsApp & Data Settings</h3>
+          <div>
+            <label class="text-xs font-bold text-slate-600">Shopkeeper WhatsApp Number (with 91, without +)</label>
+            <input id="setting-whatsapp" type="text" placeholder="e.g. 919876543210" class="w-full max-w-sm mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500 block" />
+            <p class="text-[11px] text-slate-400 mt-1">Jab customer order karega, order seedha is WhatsApp number par aayega.</p>
+          </div>
+          <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save Settings</button>
+          
+          <div class="pt-4 border-t border-slate-100">
+            <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">
+              Reset Demo Clothes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // --- INITIAL DEMO DATA ---
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'mz1',
+        name: "Classic Slim-Fit Cotton Shirt",
+        category: "Men",
+        price: 699,
+        mrp: 1299,
+        sizes: ["M", "L", "XL", "XXL"],
+        desc: "Premium breathable 100% cotton shirt. Perfect for casual outings and office wear.",
+        img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz2',
+        name: "Floral Printed Rayon Kurti",
+        category: "Women",
+        price: 549,
+        mrp: 999,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Soft comfortable rayon kurti with elegant floral print. Ideal for daily & festive wear.",
+        img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz3',
+        name: "Oversized Streetwear Graphic Tee",
+        category: "Men",
+        price: 449,
+        mrp: 899,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "240 GSM heavy cotton drop-shoulder t-shirt with trendy minimal print.",
+        img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz4',
+        name: "Festive Designer Ethnic Kurta Set",
+        category: "Ethnic",
+        price: 1299,
+        mrp: 2499,
+        sizes: ["M", "L", "XL"],
+        desc: "Rich silk-blend festive kurta set with fine stitching and comfortable fit.",
+        img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz5',
+        name: "Stylish Denim Trucker Jacket",
+        category: "Winter",
+        price: 1199,
+        mrp: 2199,
+        sizes: ["M", "L", "XL"],
+        desc: "Rugged washed denim jacket with warm inner lining for cool evenings.",
+        img: "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz6',
+        name: "Kids Trendy Cotton Hoodie Set",
+        category: "Kids",
+        price: 649,
+        mrp: 1199,
+        sizes: ["4-5Y", "6-7Y", "8-9Y"],
+        desc: "Super soft skin-friendly cotton hoodie and jogger set for kids.",
+        img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    const CATEGORIES = ["All", "Men", "Women", "Ethnic", "Kids", "Winter"];
+
+    // --- STATE ---
+    let products = JSON.parse(localStorage.getItem('mz_products')) || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem('mz_cart')) || [];
+    let orders = JSON.parse(localStorage.getItem('mz_orders')) || [];
+    let settings = JSON.parse(localStorage.getItem('mz_settings')) || { whatsapp: "919876543210" };
+    
+    let selectedCategory = "All";
+    let searchQuery = "";
+    let sortBy = "newest";
+    let activeProductModalId = null;
+    let activeSelectedSize = null;
+
+    // --- SECRET 10-CLICK LOGO TRIGGER ---
+    let logoClicks = 0;
+    let logoClickTimer = null;
+
+    document.getElementById('mz-logo').addEventListener('click', () => {
+      logoClicks++;
+      clearTimeout(logoClickTimer);
+      
+      // Reset count if user stops clicking for 3.5 seconds
+      logoClickTimer = setTimeout(() => {
+        logoClicks = 0;
+      }, 3500);
+
+      if (logoClicks === 10) {
+        logoClicks = 0;
+        clearTimeout(logoClickTimer);
+        openAdminPassModal();
+      }
+    });
+
+    // --- UTILITIES ---
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function saveAllData() {
+      localStorage.setItem('mz_products', JSON.stringify(products));
+      localStorage.setItem('mz_cart', JSON.stringify(cart));
+      localStorage.setItem('mz_orders', JSON.stringify(orders));
+      localStorage.setItem('mz_settings', JSON.stringify(settings));
+    }
+
+    // Compress uploaded phone image so localStorage never gets full
+    function compressImage(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxDim = 650;
+            let w = img.width, h = img.height;
+            if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
+            else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
+            canvas.width = w;
+            canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // --- RENDER CATEGORIES & PRODUCTS ---
+    function renderCategories() {
+      const bar = document.getElementById('category-bar');
+      bar.innerHTML = CATEGORIES.map(cat => `
+        <button onclick="selectCategory('${cat}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+          selectedCategory === cat 
+          ? 'bg-slate-900 text-white shadow-sm' 
+          : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+        }">
+          ${cat}
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      let filtered = products.filter(p => {
+        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
+        const q = searchQuery.toLowerCase();
+        const matchSearch = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      if (sortBy === "low-high") filtered.sort((a, b) => a.price - b.price);
+      else if (sortBy === "high-low") filtered.sort((a, b) => b.price - a.price);
+
+      document.getElementById('section-title').textContent = selectedCategory === "All" ? "All Clothes" : `${selectedCategory} Collection`;
+      document.getElementById('product-counter').textContent = `Showing ${filtered.length} item${filtered.length !== 1 ? 's' : ''}`;
+
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(p => {
+        const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        return `
+          <div onclick="openProductModal('${p.id}')" class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm hover:shadow-lg transition-all cursor-pointer group flex flex-col">
+            <div class="relative aspect-[4/5] bg-slate-100 overflow-hidden">
+              <img src="${p.img}" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              ${discount > 0 ? `<span class="absolute top-2.5 left-2.5 bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">${discount}% OFF</span>` : ''}
+              <button onclick="event.stopPropagation(); shareProduct('${p.id}')" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 hover:bg-white text-slate-700 flex items-center justify-center shadow-sm" title="Share Cloth">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${p.category}</p>
+                <h4 class="text-sm font-bold text-slate-800 line-clamp-1 mt-0.5">${p.name}</h4>
+              </div>
+              <div class="flex items-baseline gap-2 pt-1">
+                <span class="text-base sm:text-lg font-extrabold text-slate-900">₹${p.price}</span>
+                ${p.mrp > p.price ? `<span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Search & Sort Listeners
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('sort-select').addEventListener('change', (e) => {
+      sortBy = e.target.value;
+      renderProducts();
+    });
+
+    // --- PRODUCT DETAIL MODAL ---
+    function openProductModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      activeProductModalId = id;
+      activeSelectedSize = p.sizes && p.sizes.length ? p.sizes[0] : 'Free Size';
+
+      document.getElementById('pm-category').textContent = p.category;
+      document.getElementById('pm-img').src = p.img;
+      document.getElementById('pm-title').textContent = p.name;
+      document.getElementById('pm-price').textContent = `₹${p.price}`;
+      document.getElementById('pm-mrp').textContent = p.mrp > p.price ? `₹${p.mrp}` : '';
+      const disc = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const discEl = document.getElementById('pm-discount');
+      discEl.textContent = `${disc}% OFF`;
+      discEl.style.display = disc > 0 ? 'inline-block' : 'none';
+      document.getElementById('pm-desc').textContent = p.desc || "Premium quality garment from MZ FASHION.";
+
+      renderModalSizes(p.sizes || ['Free Size']);
+
+      document.getElementById('pm-add-btn').onclick = () => addToCart(p.id, activeSelectedSize);
+      document.getElementById('pm-share-btn').onclick = () => shareProduct(p.id);
+
+      document.getElementById('product-modal').classList.remove('hidden');
+    }
+
+    function renderModalSizes(sizes) {
+      document.getElementById('pm-sizes').innerHTML = sizes.map(sz => `
+        <button onclick="selectModalSize('${sz}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+          activeSelectedSize === sz 
+          ? 'bg-slate-900 text-white border-slate-900' 
+          : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'
+        }">${sz}</button>
+      `).join('');
+    }
+
+    function selectModalSize(sz) {
+      activeSelectedSize = sz;
+      const p = products.find(x => x.id === activeProductModalId);
+      renderModalSizes(p.sizes || ['Free Size']);
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+    }
+
+    // --- SHARE STORE & PRODUCT ---
+    function shareProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const text = `Check out this awesome cloth at *MZ FASHION*:\n👕 *${p.name}*\n💰 Price: *₹${p.price}* (MRP ₹${p.mrp})\n📏 Sizes: ${(p.sizes || []).join(', ')}\n\nOrder here: ${window.location.href.split('?')[0]}?product=${p.id}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function shareStore() {
+      const text = `Visit *MZ FASHION* Online Clothing Store for latest Men, Women & Kids collection at best prices!\n${window.location.href.split('?')[0]}`;
+      if (navigator.share) {
+        navigator.share({ title: 'MZ FASHION', text, url: window.location.href });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+      }
+    }
+
+    // --- CART & CHECKOUT ---
+    function addToCart(id, size) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const existing = cart.find(c => c.id === id && c.size === size);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size, qty: 1 });
+
+      saveAllData();
+      updateCartUI();
+      closeProductModal();
+      showToast(`Added "${p.name}" (${size}) to bag!`);
+    }
+
+    function updateCartQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveAllData();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalQty;
+
+      const list = document.getElementById('cart-items');
+      const footer = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-16 text-slate-400 space-y-2">
+            <p class="text-4xl">🛍️</p>
+            <p class="font-bold text-slate-700">Your bag is empty</p>
+            <p class="text-xs">Add some trendy clothes from MZ FASHION</p>
+          </div>`;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let totalAmt = 0;
+      list.innerHTML = cart.map((item, idx) => {
+        totalAmt += item.price * item.qty;
+        return `
+          <div class="flex gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/60">
+            <img src="${item.img}" class="w-16 h-20 object-cover rounded-lg bg-slate-200" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <h5 class="text-xs font-bold text-slate-800 line-clamp-1">${item.name}</h5>
+                <p class="text-[11px] text-slate-500">Size: <span class="font-semibold">${item.size}</span></p>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>
+                <div class="flex items-center gap-2 bg-white border rounded-lg px-2 py-0.5">
+                  <button onclick="updateCartQty(${idx}, -1)" class="text-slate-600 font-bold text-sm">-</button>
+                  <span class="text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="text-indigo-600 font-bold text-sm">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cart-total').textContent = `₹${totalAmt}`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-drawer').classList.toggle('hidden', !open);
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast("Please fill Name, Mobile & Address!");
+        return;
+      }
+
+      const totalAmt = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const orderId = "MZ-" + Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString(),
+        customer: { name, phone, address },
+        items: [...cart],
+        total: totalAmt,
+        status: "Pending"
+      };
+
+      orders.unshift(newOrder);
+      cart = [];
+      saveAllData();
+      updateCartUI();
+      toggleCart(false);
+
+      // Build WhatsApp Message
+      const itemsText = newOrder.items.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join('\n');
+      const waMsg = `*New Order: ${orderId}*\n🏪 *MZ FASHION*\n\n${itemsText}\n\n💰 *Total: ₹${totalAmt}*\n👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}`;
+      
+      showToast("Order Placed Successfully!");
+      window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waMsg)}`, '_blank');
+    }
+
+    // --- ADMIN AUTHENTICATION (PASS: 9999) ---
+    function openAdminPassModal() {
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('admin-pass-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+    }
+
+    function closeAdminPassModal() {
+      document.getElementById('admin-pass-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPass() {
+      const pass = document.getElementById('admin-pass-input').value.trim();
+      if (pass === "9999") {
+        closeAdminPassModal();
+        openAdminPanel();
+      } else {
+        showToast("Wrong Password! Try again.");
+      }
+    }
+
+    document.getElementById('admin-pass-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') verifyAdminPass();
+    });
+
+    // --- ADMIN PANEL LOGIC ---
+    function openAdminPanel() {
+      document.getElementById('admin-panel-modal').classList.remove('hidden');
+      document.getElementById('setting-whatsapp').value = settings.whatsapp;
+      renderAdminProducts();
+      renderAdminOrders();
+    }
+
+    function closeAdminPanel() {
+      document.getElementById('admin-panel-modal').classList.add('hidden');
+      renderProducts();
+    }
+
+    function switchAdminTab(tab) {
+      ['products', 'orders', 'settings'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white";
+        } else {
+          btn.className = "px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border";
+        }
+      });
+    }
+
+    async function saveProductFromAdmin() {
+      const editId = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('ap-name').value.trim();
+      const category = document.getElementById('ap-category').value;
+      const price = Number(document.getElementById('ap-price').value);
+      const mrp = Number(document.getElementById('ap-mrp').value) || price;
+      const sizesRaw = document.getElementById('ap-sizes').value;
+      const sizes = sizesRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const desc = document.getElementById('ap-desc').value.trim();
+      const fileInput = document.getElementById('ap-file');
+      const urlInput = document.getElementById('ap-img-url').value.trim();
+
+      if (!name || !price) {
+        showToast("Please enter Cloth Name and Price!");
+        return;
+      }
+
+      let finalImg = urlInput || "https://placehold.co/500x600?text=MZ+FASHION";
+      if (fileInput.files && fileInput.files[0]) {
+        finalImg = await compressImage(fileInput.files[0]);
+      } else if (editId && !urlInput) {
+        const old = products.find(p => p.id === editId);
+        if (old) finalImg = old.img;
+      }
+
+      if (editId) {
+        const idx = products.findIndex(p => p.id === editId);
+        if (idx !== -1) {
+          products[idx] = { id: editId, name, category, price, mrp, sizes, desc, img: finalImg };
+        }
+        showToast("Cloth Updated!");
+      } else {
+        products.unshift({
+          id: 'mz' + Date.now(),
+          name, category, price, mrp,
+          sizes: sizes.length ? sizes : ["Free Size"],
+          desc, img: finalImg
+        });
+        showToast("New Cloth Added!");
+      }
+
+      saveAllData();
+      resetAdminForm();
+      renderAdminProducts();
+      renderProducts();
+    }
+
+    function editProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('form-heading').textContent = "✏️ Edit Cloth Item";
+      document.getElementById('edit-product-id').value = p.id;
+      document.getElementById('ap-name').value = p.name;
+      document.getElementById('ap-category').value = p.category;
+      document.getElementById('ap-price').value = p.price;
+      document.getElementById('ap-mrp').value = p.mrp;
+      document.getElementById('ap-sizes').value = (p.sizes || []).join(', ');
+      document.getElementById('ap-desc').value = p.desc || '';
+      document.getElementById('ap-img-url').value = p.img.startsWith('data:') ? '' : p.img;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("Delete this cloth from your shop?")) return;
+      products = products.filter(p => p.id !== id);
+      saveAllData();
+      renderAdminProducts();
+      renderProducts();
+      showToast("Cloth Removed!");
+    }
+
+    function resetAdminForm() {
+      document.getElementById('form-heading').textContent = "+ Add New Cloth Item";
+      document.getElementById('edit-product-id').value = "";
+      document.getElementById('ap-name').value = "";
+      document.getElementById('ap-price').value = "";
+      document.getElementById('ap-mrp').value = "";
+      document.getElementById('ap-sizes').value = "S, M, L, XL";
+      document.getElementById('ap-desc').value = "";
+      document.getElementById('ap-file').value = "";
+      document.getElementById('ap-img-url').value = "";
+    }
+
+    function renderAdminProducts() {
+      const list = document.getElementById('admin-product-list');
+      list.innerHTML = products.map(p => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${p.img}" class="w-12 h-14 object-cover rounded-lg bg-slate-100" />
+            <div>
+              <h4 class="text-sm font-bold text-slate-800">${p.name}</h4>
+              <p class="text-xs text-slate-500">${p.category} • <span class="font-bold text-slate-900">₹${p.price}</span></p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Edit</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrders() {
+      document.getElementById('admin-order-count').textContent = orders.length;
+      const list = document.getElementById('admin-orders-list');
+      if (orders.length === 0) {
+        list.innerHTML = `<p class="text-sm text-slate-400">Abhi tak koi order nahi aaya hai.</p>`;
+        return;
+      }
+      list.innerHTML = orders.map((o, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-extrabold text-sm text-indigo-700">${o.id}</span>
+            <select onchange="updateOrderStatus(${idx}, this.value)" class="text-xs font-bold px-2.5 py-1 rounded-lg border bg-white">
+              <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
+              <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+            </select>
+          </div>
+          <p class="text-xs text-slate-600">👤 <b>${o.customer.name}</b> (${o.customer.phone}) — ${o.customer.address}</p>
+          <p class="text-xs text-slate-500">${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', ')}</p>
+          <div class="flex justify-between text-xs pt-1 border-t border-slate-200">
+            <span class="text-slate-400">${o.date}</span>
+            <span class="font-extrabold text-slate-900">Total: ₹${o.total}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(idx, status) {
+      orders[idx].status = status;
+      saveAllData();
+      showToast(`Order marked as ${status}`);
+    }
+
+    function saveSettings() {
+      const wa = document.getElementById('setting-whatsapp').value.trim();
+      if (wa) settings.whatsapp = wa;
+      saveAllData();
+      showToast("Settings Saved!");
+    }
+
+    function resetDemoData() {
+      if (!confirm("Reset all clothes back to demo data?")) return;
+      products = [...DEFAULT_PRODUCTS];
+      saveAllData();
+      renderAdminProducts();
+      renderProducts();
+      showToast("Demo data restored!");
+    }
+
+    // --- INIT ON LOAD ---
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+
+    // Auto-open product if shared via ?product=ID
+    const urlParams = new URLSearchParams(window.location.search);
+    const sharedProdId = urlParams.get('product');
+    if (sharedProdId) {
+      openProductModal(sharedProdId);
+    }
+  </script>
+</body>
+</html>
