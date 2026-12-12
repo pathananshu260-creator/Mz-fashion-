@@ -23,8 +23,81 @@
 <body class="text-slate-800 pb-16 md:pb-0">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[120] hidden bg-slate-900 text-white px-5 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+  <div id="toast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[150] hidden bg-slate-900 text-white px-5 py-2.5 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
     <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ==================== LOGIN / SIGN-IN SCREEN ON WEBSITE OPEN ==================== -->
+  <div id="auth-screen-modal" class="fixed inset-0 z-[100] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fadeIn">
+      <!-- Top Branded Header -->
+      <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 text-white p-6 text-center space-y-2 relative">
+        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg">
+          MZ
+        </div>
+        <h2 class="text-xl font-extrabold tracking-tight italic">Welcome to MZ FASHION</h2>
+        <p class="text-xs text-indigo-200">Login or Sign up to shop Boys & Men's Wear</p>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-4">
+        <!-- Phone Number Step -->
+        <div id="auth-phone-step" class="space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Sign in with Phone Number</label>
+            <div class="mt-1.5 flex items-center border border-slate-300 rounded-xl overflow-hidden focus-within:border-indigo-600 bg-slate-50 focus-within:bg-white">
+              <span class="px-3 py-2.5 text-sm font-extrabold text-slate-700 bg-slate-100 border-r border-slate-200">+91</span>
+              <input id="auth-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
+            </div>
+          </div>
+          <div id="recaptcha-container"></div>
+          <button id="auth-send-otp-btn" onclick="firebaseSendOTP()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+            Continue with Phone OTP
+          </button>
+        </div>
+
+        <!-- OTP Verification Step -->
+        <div id="auth-otp-step" class="hidden space-y-3">
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex items-center justify-between text-xs">
+            <span class="text-indigo-800 font-semibold">OTP sent to <b id="auth-otp-phone-lbl">+91</b></span>
+            <button onclick="resetPhoneAuthStep()" class="text-indigo-600 font-extrabold hover:underline">Change</button>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Enter 6-Digit OTP</label>
+            <input id="auth-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="● ● ● ● ● ●" class="w-full mt-1.5 px-4 py-3 text-center tracking-[0.4em] text-lg font-extrabold border border-slate-300 rounded-xl outline-none focus:border-indigo-600 bg-slate-50 focus:bg-white" />
+          </div>
+          <button id="auth-verify-otp-btn" onclick="firebaseVerifyOTP()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+            Verify OTP & Sign In
+          </button>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-3">
+          <div class="flex-1 h-px bg-slate-200"></div>
+          <span class="text-[11px] font-bold text-slate-400 uppercase">OR</span>
+          <div class="flex-1 h-px bg-slate-200"></div>
+        </div>
+
+        <!-- Google Sign-In Button -->
+        <button id="auth-google-btn" onclick="firebaseGoogleLogin()" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-sm transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <p id="auth-error-msg" class="hidden text-[11px] text-rose-600 font-semibold text-center bg-rose-50 p-2 rounded-lg"></p>
+
+        <!-- Skip / Guest Link -->
+        <div class="text-center pt-1">
+          <button onclick="skipLoginAsGuest()" class="text-xs font-bold text-slate-400 hover:text-indigo-600 transition">
+            Skip for now & Browse Store →
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Top Navbar (Flipkart Style) -->
@@ -715,16 +788,19 @@
 
     <div class="flex-1 overflow-y-auto">
       <div class="max-w-2xl mx-auto p-3 sm:p-5 space-y-3">
-        <!-- Profile Header Card -->
-        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 flex items-center justify-between">
+        <!-- Profile Header Card (Synced with Firebase User) -->
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold">👤</div>
+            <img id="acc-avatar-img" src="" class="hidden w-12 h-12 rounded-full object-cover border border-indigo-200" />
+            <div id="acc-avatar-fallback" class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold">👤</div>
             <div>
               <h4 id="acc-display-name" class="text-base font-extrabold text-slate-900">Hey! Guest Shopper</h4>
-              <p id="acc-display-phone" class="text-xs text-slate-500">Save your details for faster checkout</p>
+              <p id="acc-display-phone" class="text-xs text-slate-500">Sign in for faster checkout</p>
             </div>
           </div>
-          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Verified</span>
+          <div id="acc-auth-action-wrap">
+            <button onclick="openAuthModal()" class="text-xs font-extrabold text-white bg-indigo-600 px-3 py-1.5 rounded-lg">Login</button>
+          </div>
         </div>
 
         <!-- Flipkart 2x2 Action Grid -->
@@ -850,7 +926,10 @@
     <div class="sticky top-0 z-10 bg-slate-900 text-white px-4 sm:px-8 py-4 flex items-center justify-between shadow-md">
       <div class="flex items-center gap-3">
         <span class="px-2.5 py-1 rounded-lg bg-rose-500 text-xs font-extrabold">ADMIN</span>
-        <h2 class="text-base sm:text-lg font-bold">MZ FASHION Control Panel</h2>
+        <div>
+          <h2 class="text-base sm:text-lg font-bold leading-tight">MZ FASHION Control Panel</h2>
+          <p class="text-[10px] text-emerald-400 font-semibold">🔥 Firebase Connected (mz-fashion-be292)</p>
+        </div>
       </div>
       <button onclick="closeAdminPanel()" class="px-4 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-xs font-bold">
         Back to Store ✕
@@ -951,9 +1030,8 @@
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
+  <!-- ==================== STORE JAVASCRIPT ==================== -->
   <script>
-    // --- INDIAN STATES & UTs ---
     const INDIAN_STATES = [
       "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
       "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
@@ -971,7 +1049,6 @@
       document.getElementById('acc-state').innerHTML = options;
     }
 
-    // --- BOYS & MEN'S DEMO INVENTORY ---
     const DEFAULT_PRODUCTS = [
       {
         id: 'mz1',
@@ -1035,7 +1112,6 @@
       }
     ];
 
-    // --- STATE ---
     let storedProds = JSON.parse(localStorage.getItem('mz_products'));
     let products = storedProds || DEFAULT_PRODUCTS;
     let cart = JSON.parse(localStorage.getItem('mz_cart')) || [];
@@ -1044,7 +1120,8 @@
     let settings = JSON.parse(localStorage.getItem('mz_settings')) || { upiId: "mzfashion@upi", customQr: "" };
     if (!settings.upiId) settings.upiId = "mzfashion@upi";
     let savedCustomer = JSON.parse(localStorage.getItem('mz_customer')) || { name: '', phone: '', state: '', pincode: '', address: '' };
-    
+    let currentAuthUser = null;
+
     let searchQuery = "";
     let sortBy = "newest";
     let onlyUnder699 = false;
@@ -1055,11 +1132,33 @@
     let directBuyItem = null;
     let checkoutStep = 1;
 
-    // --- BACK NAVIGATION TRACKERS ---
     let accountReturnTo = null;
     let ordersReturnTo = null;
     let wishlistReturnTo = null;
     let cartReturnTo = null;
+
+    function openAuthModal() {
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('auth-screen-modal').classList.remove('hidden');
+    }
+
+    function skipLoginAsGuest() {
+      sessionStorage.setItem('mz_guest_skipped', '1');
+      document.getElementById('auth-screen-modal').classList.add('hidden');
+      showToast("Browsing as Guest");
+    }
+
+    function showAuthError(msg) {
+      const el = document.getElementById('auth-error-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function resetPhoneAuthStep() {
+      document.getElementById('auth-phone-step').classList.remove('hidden');
+      document.getElementById('auth-otp-step').classList.add('hidden');
+      document.getElementById('auth-error-msg').classList.add('hidden');
+    }
 
     function closeAllTopScreens() {
       accountReturnTo = null;
@@ -1087,7 +1186,6 @@
       }
     });
 
-    // --- UTILITIES ---
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-msg').textContent = msg;
@@ -1127,7 +1225,6 @@
       });
     }
 
-    // --- NAVIGATION & FILTERS ---
     function navGoHome() {
       closeAllTopScreens();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1158,7 +1255,6 @@
       renderProducts();
     }
 
-    // --- RENDER DEALS & PRODUCTS ---
     function renderDealsShelf() {
       const shelf = document.getElementById('deals-shelf');
       const sorted = [...products].sort((a, b) => {
@@ -1273,7 +1369,6 @@
       renderProducts();
     });
 
-    // --- WISHLIST (WITH BACK-TO-ACCOUNT SUPPORT) ---
     function toggleWishlist(id) {
       const idx = wishlist.indexOf(id);
       if (idx === -1) {
@@ -1343,7 +1438,6 @@
       }
     }
 
-    // --- SCROLLABLE PRODUCT DETAIL PAGE + RELATED PRODUCTS ---
     function openProductModal(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1417,7 +1511,6 @@
 
     function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
 
-    // --- SHARE ---
     function shareProduct(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1439,12 +1532,32 @@
       }
     }
 
-    // --- ACCOUNT SCREEN (FLIPKART STYLE WITH STATE, PINCODE & BACK TRACKING) ---
     function syncAccountUI() {
-      const name = savedCustomer.name ? savedCustomer.name : 'Guest Shopper';
-      document.getElementById('header-account-name').textContent = savedCustomer.name ? savedCustomer.name.split(' ')[0] : 'Account';
-      document.getElementById('acc-display-name').textContent = `Hey! ${name}`;
-      document.getElementById('acc-display-phone').textContent = savedCustomer.phone ? `+91 ${savedCustomer.phone}` : 'Save your details for faster checkout';
+      const authName = currentAuthUser?.displayName || savedCustomer.name || 'Guest Shopper';
+      const firstName = authName.split(' ')[0];
+      document.getElementById('header-account-name').textContent = currentAuthUser ? firstName : (savedCustomer.name ? firstName : 'Login');
+      document.getElementById('acc-display-name').textContent = `Hey! ${authName}`;
+
+      if (currentAuthUser) {
+        document.getElementById('acc-display-phone').textContent = currentAuthUser.email || currentAuthUser.phoneNumber || 'Signed In';
+        if (currentAuthUser.photoURL) {
+          document.getElementById('acc-avatar-img').src = currentAuthUser.photoURL;
+          document.getElementById('acc-avatar-img').classList.remove('hidden');
+          document.getElementById('acc-avatar-fallback').classList.add('hidden');
+        } else {
+          document.getElementById('acc-avatar-img').classList.add('hidden');
+          document.getElementById('acc-avatar-fallback').classList.remove('hidden');
+          document.getElementById('acc-avatar-fallback').textContent = firstName.charAt(0).toUpperCase();
+        }
+        document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="firebaseLogout()" class="text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">Logout</button>`;
+      } else {
+        document.getElementById('acc-display-phone').textContent = savedCustomer.phone ? `+91 ${savedCustomer.phone}` : 'Sign in for faster checkout';
+        document.getElementById('acc-avatar-img').classList.add('hidden');
+        document.getElementById('acc-avatar-fallback').classList.remove('hidden');
+        document.getElementById('acc-avatar-fallback').textContent = '👤';
+        document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="openAuthModal()" class="text-xs font-extrabold text-white bg-indigo-600 px-3 py-1.5 rounded-lg">Sign In</button>`;
+      }
+
       document.getElementById('acc-orders-sub').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''} placed`;
       document.getElementById('acc-wish-sub').textContent = `${wishlist.length} saved item${wishlist.length !== 1 ? 's' : ''}`;
       const cartQty = cart.reduce((s, i) => s + i.qty, 0);
@@ -1509,7 +1622,6 @@
       showToast(`COD: 30% Advance via UPI (${settings.upiId}) + 70% on Delivery`);
     }
 
-    // --- CART FUNCTIONS (WITH BACK-TO-ACCOUNT SUPPORT) ---
     function addToCart(id, size, qty = 1) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1519,6 +1631,7 @@
 
       saveAllData();
       updateCartUI();
+      if (window.MZFirebase) window.MZFirebase.logAddToCart(p, qty);
       showToast(`Added to Cart! 🛒`);
     }
 
@@ -1636,7 +1749,7 @@
           document.getElementById('account-modal').classList.add('hidden');
           cartReturnTo = 'account';
         } else if (returnTo === null && document.getElementById('account-modal').classList.contains('hidden')) {
-          cartReturnTo = cartReturnTo; // keep existing if re-opening from Account
+          cartReturnTo = cartReturnTo;
         } else {
           cartReturnTo = null;
           document.getElementById('account-modal').classList.add('hidden');
@@ -1654,7 +1767,6 @@
       }
     }
 
-    // --- 3-STEP CHECKOUT FLOW + DIRECT QR / UPI / UTR SCREEN ---
     function startBuyNow(id, size, qty = 1) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1682,8 +1794,8 @@
       document.getElementById('checkout-footer').classList.remove('hidden');
       document.getElementById('checkout-success').classList.add('hidden');
 
-      document.getElementById('co-name').value = savedCustomer.name || '';
-      document.getElementById('co-phone').value = savedCustomer.phone || '';
+      document.getElementById('co-name').value = savedCustomer.name || currentAuthUser?.displayName || '';
+      document.getElementById('co-phone').value = savedCustomer.phone || (currentAuthUser?.phoneNumber ? currentAuthUser.phoneNumber.replace('+91', '') : '');
       document.getElementById('co-state').value = savedCustomer.state || '';
       document.getElementById('co-pincode').value = savedCustomer.pincode || '';
       document.getElementById('co-address').value = savedCustomer.address || '';
@@ -1986,6 +2098,8 @@
 
       const newOrder = {
         id: orderId,
+        uid: currentAuthUser ? currentAuthUser.uid : 'guest',
+        createdAt: Date.now(),
         date: new Date().toLocaleString(),
         customer: { name, phone, state, pincode, address },
         payment: payMethod,
@@ -2004,6 +2118,11 @@
       }
       saveAllData();
       syncAccountUI();
+
+      if (window.MZFirebase) {
+        window.MZFirebase.saveOrder(newOrder);
+        window.MZFirebase.logPurchase(newOrder);
+      }
 
       document.getElementById('co-stepper-bar').classList.add('hidden');
       document.getElementById('checkout-body').classList.add('hidden');
@@ -2043,7 +2162,6 @@
       showToast("UTR Verified & Order Placed! 🎉");
     }
 
-    // --- FLIPKART-STYLE MY ORDERS WITH TRACKER, UTR & BACK-TO-ACCOUNT ---
     function openOrdersModal(returnTo = null) {
       if (returnTo === 'account') {
         document.getElementById('account-modal').classList.add('hidden');
@@ -2088,7 +2206,6 @@
                 }">${o.status}</span>
               </div>
 
-              <!-- Items -->
               <div class="space-y-2">
                 ${o.items.map(i => `
                   <div class="flex gap-3 items-center">
@@ -2101,7 +2218,6 @@
                 `).join('')}
               </div>
 
-              <!-- Flipkart-style 4-Step Order Progress Bar -->
               <div class="pt-2">
                 <div class="flex items-center justify-between text-[10px] font-bold mb-1.5">
                   <span class="${stepIdx >= 0 ? 'text-emerald-600' : 'text-slate-400'}">Ordered</span>
@@ -2201,16 +2317,20 @@
         if (old) finalImg = old.img;
       }
 
+      let savedProd;
       if (editId) {
         const idx = products.findIndex(p => p.id === editId);
-        if (idx !== -1) products[idx] = { id: editId, name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg };
+        savedProd = { id: editId, name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg };
+        if (idx !== -1) products[idx] = savedProd;
         showToast("Cloth Updated!");
       } else {
-        products.unshift({ id: 'mz' + Date.now(), name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg });
+        savedProd = { id: 'mz' + Date.now(), name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg };
+        products.unshift(savedProd);
         showToast("New Cloth Added!");
       }
 
       saveAllData();
+      if (window.MZFirebase) window.MZFirebase.saveProduct(savedProd);
       resetAdminForm();
       renderAdminProducts();
       renderDealsShelf();
@@ -2236,6 +2356,7 @@
       if (!confirm("Delete this cloth from your shop?")) return;
       products = products.filter(p => p.id !== id);
       saveAllData();
+      if (window.MZFirebase) window.MZFirebase.deleteProduct(id);
       renderAdminProducts();
       renderDealsShelf();
       renderProducts();
@@ -2308,6 +2429,7 @@
     function updateOrderStatus(idx, status) {
       orders[idx].status = status;
       saveAllData();
+      if (window.MZFirebase) window.MZFirebase.updateOrderStatus(orders[idx].id, status);
       showToast(`Order marked as ${status}`);
     }
 
@@ -2319,6 +2441,7 @@
         settings.customQr = await compressImage(qrFile.files[0]);
       }
       saveAllData();
+      if (window.MZFirebase) window.MZFirebase.saveSettings(settings);
       showToast("UPI & QR Settings Saved!");
     }
 
@@ -2326,6 +2449,7 @@
       settings.customQr = "";
       document.getElementById('setting-qr-file').value = "";
       saveAllData();
+      if (window.MZFirebase) window.MZFirebase.saveSettings(settings);
       showToast("Custom QR removed. Using auto dynamic QR!");
     }
 
@@ -2350,6 +2474,202 @@
     const urlParams = new URLSearchParams(window.location.search);
     const sharedProdId = urlParams.get('product');
     if (sharedProdId) openProductModal(sharedProdId);
+  </script>
+
+  <!-- ==================== FIREBASE SDK (AUTH + ANALYTICS + FIRESTORE) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      RecaptchaVerifier,
+      signInWithPhoneNumber,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCQi35nl0ppyhAape0CnIKO6wQS85AjPoc",
+      authDomain: "mz-fashion-be292.firebaseapp.com",
+      projectId: "mz-fashion-be292",
+      storageBucket: "mz-fashion-be292.firebasestorage.app",
+      messagingSenderId: "1003572920537",
+      appId: "1:1003572920537:web:6a30b037a93761b5937ec8",
+      measurementId: "G-Y0FPZ0TZ41"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    let analytics = null;
+    try { analytics = getAnalytics(app); } catch (e) {}
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    let confirmationResultRef = null;
+    let recaptchaVerifierRef = null;
+
+    // --- AUTH STATE LISTENER (Opens Login Screen on website load if not signed in) ---
+    onAuthStateChanged(auth, (user) => {
+      currentAuthUser = user || null;
+      if (user) {
+        if (!savedCustomer.name && user.displayName) savedCustomer.name = user.displayName;
+        if (!savedCustomer.phone && user.phoneNumber) savedCustomer.phone = user.phoneNumber.replace('+91', '');
+        saveAllData();
+        document.getElementById('auth-screen-modal').classList.add('hidden');
+        showToast(`Welcome, ${user.displayName || user.phoneNumber || 'Shopper'}! ✦`);
+      } else {
+        if (!sessionStorage.getItem('mz_guest_skipped')) {
+          document.getElementById('auth-screen-modal').classList.remove('hidden');
+        }
+      }
+      syncAccountUI();
+    });
+
+    // --- GOOGLE SIGN IN ---
+    window.firebaseGoogleLogin = async function () {
+      const btn = document.getElementById('auth-google-btn');
+      btn.disabled = true;
+      btn.style.opacity = '0.7';
+      document.getElementById('auth-error-msg').classList.add('hidden');
+
+      try {
+        await signInWithPopup(auth, googleProvider);
+        if (analytics) logEvent(analytics, 'login', { method: 'Google' });
+      } catch (err) {
+        console.error(err);
+        showAuthError(err.message || "Google Sign-In failed. Check Firebase Authorized Domains.");
+      } finally {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
+    };
+
+    // --- PHONE OTP SIGN IN ---
+    window.firebaseSendOTP = async function () {
+      const phone = document.getElementById('auth-phone-input').value.trim();
+      if (!/^\d{10}$/.test(phone)) {
+        showAuthError("Please enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      const btn = document.getElementById('auth-send-otp-btn');
+      btn.disabled = true;
+      btn.textContent = "Sending OTP...";
+      document.getElementById('auth-error-msg').classList.add('hidden');
+
+      try {
+        if (!recaptchaVerifierRef) {
+          recaptchaVerifierRef = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
+        }
+        const fullPhone = `+91${phone}`;
+        confirmationResultRef = await signInWithPhoneNumber(auth, fullPhone, recaptchaVerifierRef);
+        document.getElementById('auth-otp-phone-lbl').textContent = fullPhone;
+        document.getElementById('auth-phone-step').classList.add('hidden');
+        document.getElementById('auth-otp-step').classList.remove('hidden');
+        showToast("OTP Sent!");
+      } catch (err) {
+        console.error(err);
+        showAuthError(err.message || "Failed to send OTP. Enable Phone Auth in Firebase Console.");
+        if (recaptchaVerifierRef) {
+          try { recaptchaVerifierRef.clear(); } catch (_) {}
+          recaptchaVerifierRef = null;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue with Phone OTP";
+      }
+    };
+
+    window.firebaseVerifyOTP = async function () {
+      const code = document.getElementById('auth-otp-input').value.trim();
+      if (!/^\d{6}$/.test(code)) {
+        showAuthError("Please enter the 6-digit OTP.");
+        return;
+      }
+      if (!confirmationResultRef) return;
+
+      const btn = document.getElementById('auth-verify-otp-btn');
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+
+      try {
+        await confirmationResultRef.confirm(code);
+        if (analytics) logEvent(analytics, 'login', { method: 'Phone' });
+        resetPhoneAuthStep();
+      } catch (err) {
+        console.error(err);
+        showAuthError("Invalid OTP. Please try again.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Verify OTP & Sign In";
+      }
+    };
+
+    window.firebaseLogout = async function () {
+      try {
+        await signOut(auth);
+        sessionStorage.removeItem('mz_guest_skipped');
+        closeAccountModal();
+        openAuthModal();
+        showToast("Logged out");
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // --- FIRESTORE REAL-TIME SYNC (Products, Orders, Settings) ---
+    try {
+      onSnapshot(collection(db, "products"), (snap) => {
+        if (!snap.empty) {
+          products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          saveAllData();
+          renderDealsShelf();
+          renderProducts();
+          if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminProducts();
+        }
+      });
+
+      onSnapshot(collection(db, "orders"), (snap) => {
+        if (!snap.empty) {
+          orders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          saveAllData();
+          syncAccountUI();
+          if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) renderAdminOrders();
+        }
+      });
+
+      onSnapshot(doc(db, "settings", "store"), (docSnap) => {
+        if (docSnap.exists()) {
+          settings = { ...settings, ...docSnap.data() };
+          saveAllData();
+        }
+      });
+    } catch (e) {}
+
+    window.MZFirebase = {
+      saveProduct: async (p) => { try { await setDoc(doc(db, "products", p.id), p); } catch (e) {} },
+      deleteProduct: async (id) => { try { await deleteDoc(doc(db, "products", id)); } catch (e) {} },
+      saveOrder: async (o) => { try { await setDoc(doc(db, "orders", o.id), o); } catch (e) {} },
+      updateOrderStatus: async (id, status) => { try { await updateDoc(doc(db, "orders", id), { status }); } catch (e) {} },
+      saveSettings: async (s) => { try { await setDoc(doc(db, "settings", "store"), s); } catch (e) {} },
+      logAddToCart: (p, qty) => {
+        if (analytics) logEvent(analytics, 'add_to_cart', { currency: 'INR', value: p.price * qty, items: [{ item_id: p.id, item_name: p.name, price: p.price, quantity: qty }] });
+      },
+      logPurchase: (o) => {
+        if (analytics) logEvent(analytics, 'purchase', { transaction_id: o.id, currency: 'INR', value: o.total });
+      }
+    };
   </script>
 </body>
 </html>
