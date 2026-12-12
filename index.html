@@ -27,47 +27,173 @@
     <span id="toast-msg">Notification</span>
   </div>
 
-  <!-- ==================== LOGIN / SIGN-IN SCREEN ON WEBSITE OPEN ==================== -->
-  <div id="auth-screen-modal" class="fixed inset-0 z-[100] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-white rounded-t-3xl sm:rounded-2xl max-w-md w-full overflow-hidden shadow-2xl animate-fadeIn">
-      <!-- Top Branded Header -->
-      <div class="bg-gradient-to-r from-indigo-700 via-indigo-800 to-slate-900 text-white p-6 text-center space-y-2 relative">
-        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg">
+  <!-- ==================== FULL-SCREEN LOGIN / SIGN UP / FORGOT PASSWORD SCREEN ==================== -->
+  <div id="auth-screen-modal" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-900 via-indigo-950 to-indigo-900 flex flex-col md:flex-row overflow-y-auto">
+    
+    <!-- Left / Top Brand Panel -->
+    <div class="w-full md:w-5/12 lg:w-1/2 p-6 sm:p-10 md:p-14 flex flex-col justify-between text-white shrink-0">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg">
           MZ
         </div>
-        <h2 class="text-xl font-extrabold tracking-tight italic">Welcome to MZ FASHION</h2>
-        <p class="text-xs text-indigo-200">Login or Sign up to shop Boys & Men's Wear</p>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold italic tracking-tight">MZ FASHION</h1>
+          <p class="text-[11px] font-semibold text-amber-300">Boys & Men's Store ✦</p>
+        </div>
       </div>
 
-      <div class="p-5 sm:p-6 space-y-4">
-        <!-- Phone Number Step -->
-        <div id="auth-phone-step" class="space-y-3">
-          <div>
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Sign in with Phone Number</label>
-            <div class="mt-1.5 flex items-center border border-slate-300 rounded-xl overflow-hidden focus-within:border-indigo-600 bg-slate-50 focus-within:bg-white">
-              <span class="px-3 py-2.5 text-sm font-extrabold text-slate-700 bg-slate-100 border-r border-slate-200">+91</span>
-              <input id="auth-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
-            </div>
-          </div>
-          <div id="recaptcha-container"></div>
-          <button id="auth-send-otp-btn" onclick="firebaseSendOTP()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-            Continue with Phone OTP
+      <div class="my-6 md:my-auto space-y-3 max-w-md">
+        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">
+          Welcome Back
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Sharp Styles for <span class="text-amber-300">Boys & Men</span>
+        </h2>
+        <p class="text-xs sm:text-sm text-indigo-200 leading-relaxed">
+          Sign in or create your MZ FASHION account to explore shirts, t-shirts, hoodies, track your orders, and enjoy Smart COD.
+        </p>
+        <div class="hidden sm:grid grid-cols-3 gap-2.5 pt-3 text-[11px]">
+          <div class="bg-white/10 rounded-xl p-3">🚚 <b>Free Delivery</b><p class="text-indigo-200 mt-0.5">All India</p></div>
+          <div class="bg-white/10 rounded-xl p-3">💵 <b>Smart COD</b><p class="text-indigo-200 mt-0.5">30% Advance</p></div>
+          <div class="bg-white/10 rounded-xl p-3">🔄 <b>7-Day Swap</b><p class="text-indigo-200 mt-0.5">Easy exchange</p></div>
+        </div>
+      </div>
+
+      <p class="hidden md:block text-[11px] text-indigo-300">© 2026 MZ FASHION. Safe & Secure Authentication.</p>
+    </div>
+
+    <!-- Right / Main Auth Form Panel -->
+    <div class="flex-1 bg-white rounded-t-3xl md:rounded-none md:rounded-l-3xl p-6 sm:p-10 flex items-center justify-center shadow-2xl">
+      <div class="w-full max-w-md space-y-5">
+
+        <!-- Auth Mode Tabs (Login | Sign Up | Phone OTP) -->
+        <div id="auth-tabs-bar" class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
+          <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-lg bg-indigo-600 text-white shadow-sm transition">
+            Login
+          </button>
+          <button id="auth-tab-signup" onclick="switchAuthMode('signup')" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+            Sign Up
+          </button>
+          <button id="auth-tab-phone" onclick="switchAuthMode('phone')" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+            Phone OTP
           </button>
         </div>
 
-        <!-- OTP Verification Step -->
-        <div id="auth-otp-step" class="hidden space-y-3">
-          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex items-center justify-between text-xs">
-            <span class="text-indigo-800 font-semibold">OTP sent to <b id="auth-otp-phone-lbl">+91</b></span>
-            <button onclick="resetPhoneAuthStep()" class="text-indigo-600 font-extrabold hover:underline">Change</button>
+        <!-- Alert Message Box -->
+        <p id="auth-error-msg" class="hidden text-xs text-rose-600 font-semibold text-center bg-rose-50 border border-rose-200 p-2.5 rounded-xl"></p>
+        <p id="auth-success-msg" class="hidden text-xs text-emerald-700 font-semibold text-center bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl"></p>
+
+        <!-- VIEW 1: EMAIL LOGIN -->
+        <div id="auth-view-login" class="space-y-3.5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">Login to your account</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Enter your email & password to continue shopping</p>
           </div>
           <div>
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Enter 6-Digit OTP</label>
-            <input id="auth-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="● ● ● ● ● ●" class="w-full mt-1.5 px-4 py-3 text-center tracking-[0.4em] text-lg font-extrabold border border-slate-300 rounded-xl outline-none focus:border-indigo-600 bg-slate-50 focus:bg-white" />
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Email Address</label>
+            <input id="login-email" type="email" placeholder="e.g. rahul@gmail.com" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
           </div>
-          <button id="auth-verify-otp-btn" onclick="firebaseVerifyOTP()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
-            Verify OTP & Sign In
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Password</label>
+            <div class="relative mt-1">
+              <input id="login-pass" type="password" placeholder="Enter your password" class="w-full px-3.5 py-2.5 pr-14 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+              <button type="button" onclick="togglePassVis('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600">Show</button>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="switchAuthMode('forgot')" class="text-xs font-extrabold text-indigo-600 hover:underline">
+              Forgot Password?
+            </button>
+          </div>
+          <button id="btn-login-submit" onclick="firebaseLoginEmail()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+            Login
           </button>
+          <p class="text-center text-xs text-slate-500">
+            New to MZ FASHION? <button type="button" onclick="switchAuthMode('signup')" class="text-indigo-600 font-extrabold hover:underline">Create an Account</button>
+          </p>
+        </div>
+
+        <!-- VIEW 2: SIGN UP -->
+        <div id="auth-view-signup" class="hidden space-y-3.5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">Create New Account</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Sign up to save addresses & track your orders</p>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Full Name</label>
+            <input id="signup-name" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Email Address</label>
+            <input id="signup-email" type="email" placeholder="e.g. rahul@gmail.com" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Password (Min 6 characters)</label>
+            <div class="relative mt-1">
+              <input id="signup-pass" type="password" placeholder="Create a strong password" class="w-full px-3.5 py-2.5 pr-14 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+              <button type="button" onclick="togglePassVis('signup-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600">Show</button>
+            </div>
+          </div>
+          <button id="btn-signup-submit" onclick="firebaseSignupEmail()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow transition">
+            Create Account
+          </button>
+          <p class="text-center text-xs text-slate-500">
+            Already have an account? <button type="button" onclick="switchAuthMode('login')" class="text-indigo-600 font-extrabold hover:underline">Login here</button>
+          </p>
+        </div>
+
+        <!-- VIEW 3: FORGOT PASSWORD -->
+        <div id="auth-view-forgot" class="hidden space-y-3.5">
+          <div>
+            <button type="button" onclick="switchAuthMode('login')" class="text-xs font-extrabold text-indigo-600 hover:underline mb-2 inline-block">
+              ← Back to Login
+            </button>
+            <h3 class="text-xl font-extrabold text-slate-900">Reset Password</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Enter your registered email and we'll send a password reset link.</p>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Registered Email</label>
+            <input id="forgot-email" type="email" placeholder="e.g. rahul@gmail.com" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+          </div>
+          <button id="btn-forgot-submit" onclick="firebaseForgotPassword()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+            Send Password Reset Link
+          </button>
+        </div>
+
+        <!-- VIEW 4: PHONE OTP LOGIN -->
+        <div id="auth-view-phone" class="hidden space-y-3.5">
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">Phone Number Login</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Quick sign in with 6-digit SMS OTP</p>
+          </div>
+
+          <div id="auth-phone-step" class="space-y-3">
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 uppercase">Mobile Number</label>
+              <div class="mt-1 flex items-center border border-slate-300 rounded-xl overflow-hidden focus-within:border-indigo-600 bg-slate-50 focus-within:bg-white">
+                <span class="px-3 py-2.5 text-sm font-extrabold text-slate-700 bg-slate-100 border-r border-slate-200">+91</span>
+                <input id="auth-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
+              </div>
+            </div>
+            <div id="recaptcha-container"></div>
+            <button id="auth-send-otp-btn" onclick="firebaseSendOTP()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+              Send OTP
+            </button>
+          </div>
+
+          <div id="auth-otp-step" class="hidden space-y-3">
+            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex items-center justify-between text-xs">
+              <span class="text-indigo-800 font-semibold">OTP sent to <b id="auth-otp-phone-lbl">+91</b></span>
+              <button type="button" onclick="resetPhoneAuthStep()" class="text-indigo-600 font-extrabold hover:underline">Change</button>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-600 uppercase">Enter 6-Digit OTP</label>
+              <input id="auth-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="● ● ● ● ● ●" class="w-full mt-1 px-4 py-3 text-center tracking-[0.4em] text-lg font-extrabold border border-slate-300 rounded-xl outline-none focus:border-indigo-600 bg-slate-50 focus:bg-white" />
+            </div>
+            <button id="auth-verify-otp-btn" onclick="firebaseVerifyOTP()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+              Verify OTP & Login
+            </button>
+          </div>
         </div>
 
         <!-- Divider -->
@@ -88,14 +214,6 @@
           <span>Continue with Google</span>
         </button>
 
-        <p id="auth-error-msg" class="hidden text-[11px] text-rose-600 font-semibold text-center bg-rose-50 p-2 rounded-lg"></p>
-
-        <!-- Skip / Guest Link -->
-        <div class="text-center pt-1">
-          <button onclick="skipLoginAsGuest()" class="text-xs font-bold text-slate-400 hover:text-indigo-600 transition">
-            Skip for now & Browse Store →
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -596,7 +714,6 @@
 
         <!-- STEP 2: ORDER SUMMARY -->
         <div id="co-step-2" class="hidden space-y-3">
-          <!-- Selected Address Preview -->
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 flex items-start justify-between gap-3">
             <div class="space-y-0.5 text-xs">
               <div class="flex items-center gap-2">
@@ -611,13 +728,11 @@
             </button>
           </div>
 
-          <!-- Order Items -->
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2">
             <span class="text-xs font-extrabold uppercase text-slate-700">📦 Order Items</span>
             <div id="co-items-list" class="divide-y divide-slate-100"></div>
           </div>
 
-          <!-- Price Details -->
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2 text-xs">
             <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Price Details</p>
             <div class="flex justify-between"><span id="co-price-label">Price (1 item)</span><span id="co-mrp-total">₹0</span></div>
@@ -630,12 +745,11 @@
           </div>
         </div>
 
-        <!-- STEP 3: PAYMENT OPTIONS (30% ADVANCE + 70% COD OR 100% UPI) -->
+        <!-- STEP 3: PAYMENT OPTIONS -->
         <div id="co-step-3" class="hidden space-y-3">
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-3">
             <span class="text-xs font-extrabold uppercase text-slate-700 block">💳 Choose Payment Method</span>
 
-            <!-- Option 1: COD with 30% Advance + 70% on Delivery -->
             <label onclick="selectPaymentOption('COD')" id="pay-card-cod" class="block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-start gap-2.5">
@@ -651,7 +765,6 @@
                 <span class="text-lg">💵</span>
               </div>
 
-              <!-- 30% / 70% Live Split Box -->
               <div class="mt-3 bg-white rounded-lg p-3 border border-indigo-100 space-y-1.5 text-xs">
                 <div class="flex justify-between text-slate-600">
                   <span>Total Order Amount</span>
@@ -668,7 +781,6 @@
               </div>
             </label>
 
-            <!-- Option 2: Full 100% Online Payment -->
             <label onclick="selectPaymentOption('UPI')" id="pay-card-upi" class="block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition">
               <div class="flex items-start justify-between gap-2">
                 <div class="flex items-start gap-2.5">
@@ -683,7 +795,6 @@
             </label>
           </div>
 
-          <!-- Final Payable Summary Card -->
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-1.5 text-xs">
             <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Payment Summary</p>
             <div class="flex justify-between"><span>Total Order Value</span><span id="pay-sum-total" class="font-bold">₹0</span></div>
@@ -711,13 +822,11 @@
               <p id="qr-cod-note" class="text-[11px] font-bold text-emerald-700 mt-0.5"></p>
             </div>
 
-            <!-- Scannable QR Code -->
             <div class="bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 inline-block mx-auto">
               <img id="qr-code-img" src="" alt="Scan UPI QR" class="w-48 h-48 mx-auto rounded-lg bg-white p-1.5 shadow-sm object-contain" />
               <p class="text-[11px] font-bold text-slate-500 mt-2">Scan with PhonePe • GPay • Paytm • BHIM</p>
             </div>
 
-            <!-- UPI ID Box + Copy Button -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-left">
               <div class="truncate">
                 <p class="text-[10px] font-bold uppercase text-slate-400">Official Shop UPI ID</p>
@@ -728,13 +837,11 @@
               </button>
             </div>
 
-            <!-- Direct Open UPI App Button (for mobile) -->
             <a id="qr-upi-app-link" href="#" class="block w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 transition">
               📲 Open UPI App Directly (PhonePe / GPay / Paytm)
             </a>
           </div>
 
-          <!-- UTR Input Card -->
           <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-2.5">
             <div class="flex items-center justify-between">
               <label for="co-utr" class="text-xs font-extrabold text-slate-800">Enter 12-Digit UTR / Reference No. *</label>
@@ -788,22 +895,20 @@
 
     <div class="flex-1 overflow-y-auto">
       <div class="max-w-2xl mx-auto p-3 sm:p-5 space-y-3">
-        <!-- Profile Header Card (Synced with Firebase User) -->
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <img id="acc-avatar-img" src="" class="hidden w-12 h-12 rounded-full object-cover border border-indigo-200" />
             <div id="acc-avatar-fallback" class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold">👤</div>
             <div>
-              <h4 id="acc-display-name" class="text-base font-extrabold text-slate-900">Hey! Guest Shopper</h4>
-              <p id="acc-display-phone" class="text-xs text-slate-500">Sign in for faster checkout</p>
+              <h4 id="acc-display-name" class="text-base font-extrabold text-slate-900">Hey! Shopper</h4>
+              <p id="acc-display-phone" class="text-xs text-slate-500">Signed In</p>
             </div>
           </div>
           <div id="acc-auth-action-wrap">
-            <button onclick="openAuthModal()" class="text-xs font-extrabold text-white bg-indigo-600 px-3 py-1.5 rounded-lg">Login</button>
+            <button onclick="firebaseLogout()" class="text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">Logout</button>
           </div>
         </div>
 
-        <!-- Flipkart 2x2 Action Grid -->
         <div class="grid grid-cols-2 gap-2.5">
           <button onclick="openOrdersModal('account')" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-indigo-500 transition text-left">
             <span class="text-2xl">📦</span>
@@ -838,7 +943,6 @@
           </button>
         </div>
 
-        <!-- Saved Address & Profile Editor -->
         <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-3">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2">
             <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">📍 Saved Delivery Address</h4>
@@ -880,7 +984,7 @@
     </div>
   </div>
 
-  <!-- ==================== FLIPKART-STYLE MY ORDERS SCREEN (WITH TRACKING & UTR) ==================== -->
+  <!-- ==================== FLIPKART-STYLE MY ORDERS SCREEN ==================== -->
   <div id="orders-modal" class="fixed inset-0 z-[52] hidden bg-[#f1f3f6] flex flex-col animate-fadeIn">
     <div class="bg-indigo-700 text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow">
       <div class="flex items-center gap-3">
@@ -1137,19 +1241,52 @@
     let wishlistReturnTo = null;
     let cartReturnTo = null;
 
+    // --- AUTH SCREEN HELPERS ---
+    function switchAuthMode(mode) {
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('auth-success-msg').classList.add('hidden');
+
+      ['login', 'signup', 'forgot', 'phone'].forEach(v => {
+        document.getElementById(`auth-view-${v}`).classList.toggle('hidden', v !== mode);
+      });
+
+      document.getElementById('auth-tabs-bar').classList.toggle('hidden', mode === 'forgot');
+
+      ['login', 'signup', 'phone'].forEach(t => {
+        const btn = document.getElementById(`auth-tab-${t}`);
+        btn.className = t === mode
+          ? "py-2.5 rounded-lg bg-indigo-600 text-white shadow-sm transition"
+          : "py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
+      });
+    }
+
+    function togglePassVis(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        inp.type = 'password';
+        btn.textContent = 'Show';
+      }
+    }
+
     function openAuthModal() {
       document.getElementById('auth-error-msg').classList.add('hidden');
+      document.getElementById('auth-success-msg').classList.add('hidden');
       document.getElementById('auth-screen-modal').classList.remove('hidden');
     }
 
-    function skipLoginAsGuest() {
-      sessionStorage.setItem('mz_guest_skipped', '1');
-      document.getElementById('auth-screen-modal').classList.add('hidden');
-      showToast("Browsing as Guest");
+    function showAuthError(msg) {
+      document.getElementById('auth-success-msg').classList.add('hidden');
+      const el = document.getElementById('auth-error-msg');
+      el.textContent = msg;
+      el.classList.remove('hidden');
     }
 
-    function showAuthError(msg) {
-      const el = document.getElementById('auth-error-msg');
+    function showAuthSuccess(msg) {
+      document.getElementById('auth-error-msg').classList.add('hidden');
+      const el = document.getElementById('auth-success-msg');
       el.textContent = msg;
       el.classList.remove('hidden');
     }
@@ -1533,9 +1670,9 @@
     }
 
     function syncAccountUI() {
-      const authName = currentAuthUser?.displayName || savedCustomer.name || 'Guest Shopper';
+      const authName = currentAuthUser?.displayName || savedCustomer.name || 'Shopper';
       const firstName = authName.split(' ')[0];
-      document.getElementById('header-account-name').textContent = currentAuthUser ? firstName : (savedCustomer.name ? firstName : 'Login');
+      document.getElementById('header-account-name').textContent = firstName;
       document.getElementById('acc-display-name').textContent = `Hey! ${authName}`;
 
       if (currentAuthUser) {
@@ -1550,12 +1687,6 @@
           document.getElementById('acc-avatar-fallback').textContent = firstName.charAt(0).toUpperCase();
         }
         document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="firebaseLogout()" class="text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">Logout</button>`;
-      } else {
-        document.getElementById('acc-display-phone').textContent = savedCustomer.phone ? `+91 ${savedCustomer.phone}` : 'Sign in for faster checkout';
-        document.getElementById('acc-avatar-img').classList.add('hidden');
-        document.getElementById('acc-avatar-fallback').classList.remove('hidden');
-        document.getElementById('acc-avatar-fallback').textContent = '👤';
-        document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="openAuthModal()" class="text-xs font-extrabold text-white bg-indigo-600 px-3 py-1.5 rounded-lg">Sign In</button>`;
       }
 
       document.getElementById('acc-orders-sub').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''} placed`;
@@ -2487,6 +2618,10 @@
       signInWithPopup,
       RecaptchaVerifier,
       signInWithPhoneNumber,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      sendPasswordResetEmail,
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import {
@@ -2519,7 +2654,7 @@
     let confirmationResultRef = null;
     let recaptchaVerifierRef = null;
 
-    // --- AUTH STATE LISTENER (Opens Login Screen on website load if not signed in) ---
+    // --- FULL-SCREEN AUTH GATE ---
     onAuthStateChanged(auth, (user) => {
       currentAuthUser = user || null;
       if (user) {
@@ -2527,14 +2662,81 @@
         if (!savedCustomer.phone && user.phoneNumber) savedCustomer.phone = user.phoneNumber.replace('+91', '');
         saveAllData();
         document.getElementById('auth-screen-modal').classList.add('hidden');
-        showToast(`Welcome, ${user.displayName || user.phoneNumber || 'Shopper'}! ✦`);
+        showToast(`Welcome, ${user.displayName || user.phoneNumber || user.email || 'Shopper'}! ✦`);
       } else {
-        if (!sessionStorage.getItem('mz_guest_skipped')) {
-          document.getElementById('auth-screen-modal').classList.remove('hidden');
-        }
+        document.getElementById('auth-screen-modal').classList.remove('hidden');
       }
       syncAccountUI();
     });
+
+    // --- EMAIL & PASSWORD LOGIN ---
+    window.firebaseLoginEmail = async function () {
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-pass').value;
+      if (!email || !pass) { showAuthError("Please enter both Email and Password."); return; }
+
+      const btn = document.getElementById('btn-login-submit');
+      btn.disabled = true;
+      btn.textContent = "Logging in...";
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        if (analytics) logEvent(analytics, 'login', { method: 'Email' });
+      } catch (err) {
+        console.error(err);
+        showAuthError(err.message || "Invalid email or password.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Login";
+      }
+    };
+
+    // --- EMAIL & PASSWORD SIGN UP ---
+    window.firebaseSignupEmail = async function () {
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const pass = document.getElementById('signup-pass').value;
+
+      if (!name) { showAuthError("Please enter your Full Name."); return; }
+      if (!email) { showAuthError("Please enter a valid Email Address."); return; }
+      if (pass.length < 6) { showAuthError("Password must be at least 6 characters."); return; }
+
+      const btn = document.getElementById('btn-signup-submit');
+      btn.disabled = true;
+      btn.textContent = "Creating Account...";
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await updateProfile(cred.user, { displayName: name });
+        savedCustomer.name = name;
+        saveAllData();
+        if (analytics) logEvent(analytics, 'sign_up', { method: 'Email' });
+      } catch (err) {
+        console.error(err);
+        showAuthError(err.message || "Could not create account.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+      }
+    };
+
+    // --- FORGOT PASSWORD ---
+    window.firebaseForgotPassword = async function () {
+      const email = document.getElementById('forgot-email').value.trim();
+      if (!email) { showAuthError("Please enter your registered email address."); return; }
+
+      const btn = document.getElementById('btn-forgot-submit');
+      btn.disabled = true;
+      btn.textContent = "Sending Reset Link...";
+      try {
+        await sendPasswordResetEmail(auth, email);
+        showAuthSuccess(`Password reset link sent to ${email}! Check your inbox/spam.`);
+      } catch (err) {
+        console.error(err);
+        showAuthError(err.message || "Failed to send reset link.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Password Reset Link";
+      }
+    };
 
     // --- GOOGLE SIGN IN ---
     window.firebaseGoogleLogin = async function () {
@@ -2587,7 +2789,7 @@
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = "Continue with Phone OTP";
+        btn.textContent = "Send OTP";
       }
     };
 
@@ -2612,15 +2814,16 @@
         showAuthError("Invalid OTP. Please try again.");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Verify OTP & Sign In";
+        btn.textContent = "Verify OTP & Login";
       }
     };
 
+    // --- LOGOUT ---
     window.firebaseLogout = async function () {
       try {
         await signOut(auth);
-        sessionStorage.removeItem('mz_guest_skipped');
-        closeAccountModal();
+        closeAllTopScreens();
+        switchAuthMode('login');
         openAuthModal();
         showToast("Logged out");
       } catch (err) {
@@ -2628,7 +2831,7 @@
       }
     };
 
-    // --- FIRESTORE REAL-TIME SYNC (Products, Orders, Settings) ---
+    // --- FIRESTORE REAL-TIME SYNC ---
     try {
       onSnapshot(collection(db, "products"), (snap) => {
         if (!snap.empty) {
