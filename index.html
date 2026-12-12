@@ -441,7 +441,7 @@
     </div>
   </footer>
 
-  <!-- MOBILE BOTTOM NAVIGATION BAR (Flipkart Style: Home | Orders | Wishlist | Account | Cart) -->
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] flex items-center justify-around py-1.5">
     <button onclick="navGoHome()" class="flex flex-col items-center flex-1 py-0.5 text-indigo-700">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -483,7 +483,6 @@
 
   <!-- ==================== FULL-SCREEN SCROLLABLE PRODUCT PAGE ==================== -->
   <div id="product-modal" class="fixed inset-0 z-50 hidden bg-[#f1f3f6] flex flex-col animate-fadeIn">
-    <!-- Top Sticky Header -->
     <div class="bg-indigo-700 text-white px-3 sm:px-6 py-3 flex items-center justify-between shrink-0 shadow">
       <div class="flex items-center gap-3">
         <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold hover:text-amber-300">
@@ -500,11 +499,8 @@
       </div>
     </div>
 
-    <!-- Scrollable Body -->
     <div id="pm-scroll-area" class="flex-1 overflow-y-auto">
       <div class="max-w-6xl mx-auto p-2 sm:p-5 space-y-3 sm:space-y-4 pb-6">
-        
-        <!-- Main Product Card -->
         <div class="bg-white rounded-xl p-3 sm:p-6 shadow-sm border border-slate-200/70 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8">
           <div class="md:col-span-5">
             <div class="bg-slate-100 rounded-xl overflow-hidden aspect-[4/5] relative md:sticky md:top-4">
@@ -568,7 +564,6 @@
           </div>
         </div>
 
-        <!-- RELATED / SIMILAR PRODUCTS SECTION -->
         <div class="bg-white rounded-xl p-3 sm:p-5 shadow-sm border border-slate-200/70 space-y-3">
           <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
             <div>
@@ -579,11 +574,9 @@
           </div>
           <div id="pm-related-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4"></div>
         </div>
-
       </div>
     </div>
 
-    <!-- STICKY BOTTOM ACTION BAR -->
     <div class="bg-white border-t border-slate-200 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] shrink-0">
       <div class="max-w-6xl mx-auto flex">
         <button id="pm-add-btn" class="flex-1 py-3.5 sm:py-4 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-2 border-r border-slate-200">
@@ -604,7 +597,6 @@
         <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-white/15 font-bold">✕</button>
       </div>
 
-      <!-- Deliver To Strip inside Cart (Flipkart Style) -->
       <div id="cart-address-strip" class="bg-white px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2 text-xs">
         <div class="truncate">
           <span class="text-slate-500">Deliver to: </span>
@@ -633,7 +625,6 @@
   <div id="checkout-modal" class="fixed inset-0 z-[55] hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
     <div class="bg-[#f1f3f6] rounded-t-2xl sm:rounded-2xl max-w-xl w-full h-[94vh] sm:h-auto sm:max-h-[92vh] flex flex-col shadow-2xl animate-fadeIn overflow-hidden">
       
-      <!-- Checkout Header -->
       <div class="bg-indigo-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <button onclick="handleCheckoutHeaderBack()" class="text-base font-bold hover:opacity-80 px-1">←</button>
@@ -645,7 +636,6 @@
         <button onclick="closeCheckoutModal()" class="text-sm font-bold px-2">✕</button>
       </div>
 
-      <!-- 3-Step Visual Stepper Bar -->
       <div id="co-stepper-bar" class="bg-white px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold shrink-0">
         <button onclick="goToCheckoutStep(1)" class="flex items-center gap-1.5">
           <span id="step-dot-1" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-indigo-600 text-white">1</span>
@@ -663,10 +653,8 @@
         </button>
       </div>
 
-      <!-- Checkout Scrollable Steps -->
       <div id="checkout-body" class="flex-1 overflow-y-auto p-3 space-y-3">
         
-        <!-- STEP 1: DELIVERY ADDRESS (WITH STATE & PINCODE) -->
         <div id="co-step-1" class="space-y-3">
           <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-3">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
@@ -712,7 +700,6 @@
           </div>
         </div>
 
-        <!-- STEP 2: ORDER SUMMARY -->
         <div id="co-step-2" class="hidden space-y-3">
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 flex items-start justify-between gap-3">
             <div class="space-y-0.5 text-xs">
@@ -745,7 +732,6 @@
           </div>
         </div>
 
-        <!-- STEP 3: PAYMENT OPTIONS -->
         <div id="co-step-3" class="hidden space-y-3">
           <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-3">
             <span class="text-xs font-extrabold uppercase text-slate-700 block">💳 Choose Payment Method</span>
@@ -809,7 +795,6 @@
           </div>
         </div>
 
-        <!-- DIRECT UPI QR + UPI ID + UTR ENTRY SCREEN -->
         <div id="co-step-qr" class="hidden space-y-3">
           <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 text-center space-y-3">
             <div class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-extrabold">
@@ -862,10 +847,8 @@
 
       </div>
 
-      <!-- Order Success Screen -->
       <div id="checkout-success" class="hidden flex-1 overflow-y-auto p-6 bg-white flex flex-col items-center justify-center text-center space-y-3"></div>
 
-      <!-- Checkout Dynamic Footer -->
       <div id="checkout-footer" class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shrink-0">
         <div>
           <p id="co-bottom-label" class="text-[10px] font-bold text-slate-500 uppercase">Step 1 of 3</p>
@@ -1241,7 +1224,6 @@
     let wishlistReturnTo = null;
     let cartReturnTo = null;
 
-    // --- AUTH SCREEN HELPERS ---
     function switchAuthMode(mode) {
       document.getElementById('auth-error-msg').classList.add('hidden');
       document.getElementById('auth-success-msg').classList.add('hidden');
@@ -1309,7 +1291,6 @@
       document.getElementById('product-modal').classList.add('hidden');
     }
 
-    // --- SECRET 10-CLICK LOGO TRIGGER ---
     let logoClicks = 0;
     let logoClickTimer = null;
     document.getElementById('mz-logo').addEventListener('click', () => {
@@ -2594,7 +2575,6 @@
       showToast("Boys & Men's demo data restored!");
     }
 
-    // --- INIT ON LOAD ---
     populateStateDropdowns();
     renderDealsShelf();
     renderProducts();
@@ -2613,9 +2593,13 @@
     import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js";
     import {
       getAuth,
+      setPersistence,
+      browserLocalPersistence,
       onAuthStateChanged,
       GoogleAuthProvider,
       signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       RecaptchaVerifier,
       signInWithPhoneNumber,
       signInWithEmailAndPassword,
@@ -2649,12 +2633,31 @@
     try { analytics = getAnalytics(app); } catch (e) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
+
     const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     let confirmationResultRef = null;
     let recaptchaVerifierRef = null;
 
-    // --- FULL-SCREEN AUTH GATE ---
+    // 1) Persist login session in browserLocalPersistence & capture any mobile redirect result
+    setPersistence(auth, browserLocalPersistence)
+      .then(() => getRedirectResult(auth))
+      .then((result) => {
+        if (result && result.user) {
+          if (analytics) logEvent(analytics, 'login', { method: 'Google' });
+        }
+      })
+      .catch((err) => {
+        console.error("Redirect Auth Error:", err);
+        if (err.code === 'auth/unauthorized-domain') {
+          showAuthError(`Domain "${window.location.hostname}" Firebase Authorized Domains me add nahi hai. Firebase Console > Authentication > Settings > Authorized domains me add karein.`);
+        } else if (err.message) {
+          showAuthError(err.message);
+        }
+      });
+
+    // 2) Full-Screen Auth Gate Listener
     onAuthStateChanged(auth, (user) => {
       currentAuthUser = user || null;
       if (user) {
@@ -2738,7 +2741,7 @@
       }
     };
 
-    // --- GOOGLE SIGN IN ---
+    // --- GOOGLE SIGN IN (Popup first for mobile Chrome/Safari, automatic Redirect fallback if popup blocked) ---
     window.firebaseGoogleLogin = async function () {
       const btn = document.getElementById('auth-google-btn');
       btn.disabled = true;
@@ -2749,8 +2752,21 @@
         await signInWithPopup(auth, googleProvider);
         if (analytics) logEvent(analytics, 'login', { method: 'Google' });
       } catch (err) {
-        console.error(err);
-        showAuthError(err.message || "Google Sign-In failed. Check Firebase Authorized Domains.");
+        console.error("Google Popup Error:", err);
+        if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment') {
+          try {
+            await signInWithRedirect(auth, googleProvider);
+            return;
+          } catch (redirErr) {
+            showAuthError(redirErr.message || "Google Redirect Sign-In failed.");
+          }
+        } else if (err.code === 'auth/unauthorized-domain') {
+          showAuthError(`Domain "${window.location.hostname}" Firebase Authorized Domains me add nahi hai! Firebase Console > Authentication > Settings > Authorized domains me jakar "${window.location.hostname}" add karein.`);
+        } else if (err.code === 'auth/popup-closed-by-user') {
+          showAuthError("Google login window close ho gayi. Dobara try karein.");
+        } else {
+          showAuthError(err.message || "Google Sign-In failed.");
+        }
       } finally {
         btn.disabled = false;
         btn.style.opacity = '1';
@@ -2782,7 +2798,11 @@
         showToast("OTP Sent!");
       } catch (err) {
         console.error(err);
-        showAuthError(err.message || "Failed to send OTP. Enable Phone Auth in Firebase Console.");
+        if (err.code === 'auth/unauthorized-domain') {
+          showAuthError(`Domain "${window.location.hostname}" Firebase Authorized Domains me add karein.`);
+        } else {
+          showAuthError(err.message || "Failed to send OTP. Enable Phone Auth in Firebase Console.");
+        }
         if (recaptchaVerifierRef) {
           try { recaptchaVerifierRef.clear(); } catch (_) {}
           recaptchaVerifierRef = null;
