@@ -3,35 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MZ FASHION | Online Clothing Store</title>
+  <title>MZ FASHION | Boys & Men's Clothing Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f1f5f9;
+      background-color: #f1f3f6;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(100%); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fadeIn {
-      animation: fadeIn 0.22s ease-out forwards;
-    }
-    .animate-slideUp {
-      animation: slideUp 0.25s ease-out forwards;
-    }
+    .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="text-slate-800 pb-16 md:pb-0">
@@ -41,25 +27,22 @@
     <span id="toast-msg">Notification</span>
   </div>
 
-  <!-- Top Announcement Strip -->
-  <div class="bg-slate-900 text-white text-[11px] sm:text-xs py-1.5 px-3 text-center font-medium tracking-wide">
-    ✨ Free Local Delivery on Orders Above ₹499 • Cash on Delivery Available • Fresh 2026 Collection
-  </div>
-
-  <!-- Top Navbar -->
-  <header class="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-sm">
+  <!-- Top Navbar (Flipkart Style) -->
+  <header class="sticky top-0 z-40 bg-indigo-700 text-white shadow-md">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4">
       
       <!-- MZ FASHION LOGO (Click 10 times to open Admin Panel) -->
-      <div id="mz-logo" class="flex items-center gap-2.5 cursor-pointer select-none group" title="MZ FASHION">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-rose-500 flex items-center justify-center text-white font-extrabold text-base sm:text-lg shadow-md group-active:scale-95 transition-transform">
+      <div id="mz-logo" class="flex items-center gap-2 cursor-pointer select-none group" title="MZ FASHION">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-base shadow group-active:scale-95 transition-transform">
           MZ
         </div>
         <div class="leading-tight">
-          <h1 class="text-base sm:text-xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 to-rose-600 bg-clip-text text-transparent">
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white italic">
             MZ FASHION
           </h1>
-          <p class="text-[9px] sm:text-[10px] font-bold tracking-widest text-slate-400 uppercase">Official Store</p>
+          <p class="text-[9px] sm:text-[10px] font-semibold text-amber-300 tracking-wide">
+            Boys & Men's <span class="text-white">Store ✦</span>
+          </p>
         </div>
       </div>
 
@@ -69,418 +52,725 @@
           <input 
             id="search-input" 
             type="text" 
-            placeholder="Search for shirts, kurtis, hoodies, ethnic wear..." 
-            class="w-full pl-10 pr-9 py-2 sm:py-2.5 bg-slate-100 border border-slate-200/60 focus:border-indigo-500 focus:bg-white rounded-xl text-xs sm:text-sm outline-none transition-all"
+            placeholder="Search shirts, t-shirts, hoodies, jeans, boys wear..." 
+            class="w-full pl-10 pr-9 py-2 sm:py-2.5 bg-white text-slate-800 placeholder-slate-400 rounded-lg text-xs sm:text-sm outline-none shadow-sm"
           />
-          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-indigo-600 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
           </svg>
           <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold">✕</button>
         </div>
       </div>
 
-      <!-- Right Actions (Desktop & Mobile Top) -->
-      <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2.5">
-        <button onclick="openWishlistModal()" class="hidden md:flex p-2 rounded-xl hover:bg-slate-100 text-slate-700 transition items-center gap-1.5 text-xs font-bold relative" title="Wishlist">
-          <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      <!-- Right Actions -->
+      <div class="order-2 md:order-3 flex items-center gap-2 sm:gap-4">
+        <button onclick="openAccountModal()" class="hidden md:flex items-center gap-1.5 text-xs font-bold hover:text-amber-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
-          <span>Wishlist</span>
-          <span id="header-wish-count" class="hidden bg-rose-500 text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">0</span>
+          <span id="header-account-name">Account</span>
         </button>
 
-        <button onclick="openOrdersModal()" class="hidden md:flex p-2 rounded-xl hover:bg-slate-100 text-slate-700 transition items-center gap-1.5 text-xs font-bold" title="My Orders">
-          <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button onclick="openOrdersModal()" class="hidden md:flex items-center gap-1.5 text-xs font-bold hover:text-amber-300 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
           </svg>
-          <span>Orders</span>
+          <span>My Orders</span>
         </button>
 
-        <button onclick="shareStore()" class="p-2 sm:px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition flex items-center gap-1.5 text-xs font-semibold" title="Share Store">
+        <button onclick="openWishlistModal()" class="hidden md:flex items-center gap-1.5 text-xs font-bold hover:text-amber-300 transition relative">
+          <span class="text-base">♡</span>
+          <span>Wishlist</span>
+          <span id="header-wish-count" class="hidden bg-rose-500 text-white text-[10px] font-extrabold px-1.5 rounded-full">0</span>
+        </button>
+
+        <button onclick="shareStore()" class="p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white transition flex items-center gap-1 text-xs font-bold" title="Share Shop">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
           </svg>
-          <span class="hidden lg:inline">Share</span>
+          <span class="hidden sm:inline">Share</span>
         </button>
 
-        <button onclick="toggleCart(true)" class="relative p-2 sm:px-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition flex items-center gap-1.5 shadow-sm">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white text-indigo-700 hover:bg-slate-100 transition font-extrabold text-xs shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
           </svg>
-          <span class="hidden sm:inline text-xs font-bold">Cart</span>
-          <span id="cart-count" class="bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[18px] text-center">0</span>
+          <span>Cart</span>
+          <span id="cart-count" class="bg-rose-500 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[18px] text-center">0</span>
         </button>
-      </div>
-    </div>
-
-    <!-- Category Bar -->
-    <div class="border-t border-slate-100 bg-white">
-      <div id="category-bar" class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <!-- Categories injected by JS -->
       </div>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-2.5 sm:px-6 py-4 space-y-5">
+  <main class="max-w-7xl mx-auto px-2 sm:px-4 py-3 space-y-3 sm:space-y-4">
 
-    <!-- Hero Banner -->
-    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-900 text-white p-5 sm:p-9 shadow-md">
-      <div class="relative z-10 max-w-xl space-y-2.5">
-        <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-200 text-[10px] sm:text-xs font-bold tracking-wide">
-          SEASON SALE • UP TO 50% OFF
-        </span>
-        <h2 class="text-xl sm:text-4xl font-extrabold leading-tight">
-          Style Jo Aapko Banaye <span class="text-rose-400">Stand Out</span>
+    <!-- Hero Offer Banner (Boys & Men's Exclusive) -->
+    <section class="relative overflow-hidden rounded-xl bg-gradient-to-r from-slate-900 via-indigo-900 to-blue-900 text-white p-5 sm:p-8 shadow">
+      <div class="relative z-10 max-w-xl space-y-2">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-amber-400 text-slate-900 text-[10px] sm:text-xs font-extrabold uppercase">
+          ⚡ Exclusive Boys & Men's Fashion
+        </div>
+        <h2 class="text-xl sm:text-3xl font-extrabold leading-tight">
+          Sharp Styles for <span class="text-amber-300">Boys & Men</span>
         </h2>
-        <p class="text-slate-300 text-xs sm:text-base">
-          Fresh collection directly from MZ FASHION store. Premium quality clothes at honest local prices.
+        <p class="text-indigo-100 text-xs sm:text-sm">
+          Shirts • T-Shirts • Hoodies • Jeans • Kurtas — Free Delivery & Easy COD (30% Advance)
         </p>
-        <div class="pt-1 flex flex-wrap gap-2.5">
-          <a href="#products-section" class="px-4 sm:px-5 py-2 sm:py-2.5 bg-white text-slate-900 font-bold text-xs sm:text-sm rounded-xl hover:bg-slate-100 transition shadow">
-            Shop Now
+        <div class="pt-1 flex flex-wrap gap-2">
+          <a href="#products-section" class="px-4 py-2 bg-white text-indigo-700 font-extrabold text-xs sm:text-sm rounded-lg hover:bg-slate-100 transition shadow">
+            Shop Collection
           </a>
-          <button onclick="filterUnder699()" class="px-4 py-2 sm:py-2.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+          <button onclick="filterUnder699()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-xs sm:text-sm rounded-lg transition shadow">
             Deals Under ₹699
           </button>
         </div>
       </div>
-      <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-rose-500/20 blur-3xl"></div>
-      <div class="absolute right-20 -top-10 w-48 h-48 rounded-full bg-indigo-500/20 blur-2xl"></div>
+      <div class="absolute -right-10 -bottom-10 w-56 h-56 rounded-full bg-amber-400/20 blur-3xl"></div>
     </section>
 
-    <!-- Trust / Service Highlights Strip (Like Top E-Commerce Sites) -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5 shadow-sm">
-        <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg shrink-0">🚚</div>
-        <div class="leading-tight">
-          <p class="text-xs font-bold text-slate-800">Fast Delivery</p>
-          <p class="text-[10px] text-slate-500">Same / Next day local</p>
-        </div>
+    <!-- Best Deals Horizontal Shelf -->
+    <section class="bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-slate-200/70">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm sm:text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
+          <span>🔥</span> Top Men's & Boys' Deals
+        </h3>
+        <button onclick="sortBy='discount'; document.getElementById('sort-select').value='discount'; renderProducts(); document.getElementById('products-section').scrollIntoView({behavior:'smooth'})" class="text-xs font-extrabold text-indigo-600 hover:underline">
+          View All →
+        </button>
       </div>
-      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5 shadow-sm">
-        <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0">💵</div>
-        <div class="leading-tight">
-          <p class="text-xs font-bold text-slate-800">Cash on Delivery</p>
-          <p class="text-[10px] text-slate-500">Pay when you receive</p>
-        </div>
-      </div>
-      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5 shadow-sm">
-        <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center text-lg shrink-0">🔄</div>
-        <div class="leading-tight">
-          <p class="text-xs font-bold text-slate-800">Easy Size Exchange</p>
-          <p class="text-[10px] text-slate-500">7 days hassle-free</p>
-        </div>
-      </div>
-      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5 shadow-sm">
-        <div class="w-9 h-9 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center text-lg shrink-0">⭐</div>
-        <div class="leading-tight">
-          <p class="text-xs font-bold text-slate-800">Top Quality Fabric</p>
-          <p class="text-[10px] text-slate-500">100% checked items</p>
-        </div>
-      </div>
+      <div id="deals-shelf" class="flex gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar pb-1"></div>
     </section>
 
-    <!-- Products Section -->
-    <section id="products-section" class="bg-white rounded-2xl p-3 sm:p-5 border border-slate-200/80 shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+    <!-- All Products Section -->
+    <section id="products-section" class="bg-white rounded-xl p-3 sm:p-4 shadow-sm border border-slate-200/70">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-3 border-b border-slate-100">
         <div>
-          <h3 id="section-title" class="text-base sm:text-xl font-extrabold text-slate-900">All Clothes</h3>
-          <p id="product-counter" class="text-[11px] sm:text-xs text-slate-500">Showing 0 items</p>
+          <h3 class="text-sm sm:text-lg font-extrabold text-slate-900">Boys & Men's Collection</h3>
+          <p id="product-counter" class="text-[11px] text-slate-500">Showing 0 items</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="budget-filter-btn" onclick="toggleBudgetFilter()" class="text-[11px] sm:text-xs px-3 py-1.5 rounded-xl border border-slate-200 font-bold text-slate-600 hover:border-indigo-500 transition">
+          <button id="budget-filter-btn" onclick="toggleBudgetFilter()" class="text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-slate-700 hover:border-indigo-600 transition">
             Under ₹699
           </button>
-          <select id="sort-select" class="text-[11px] sm:text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5 outline-none focus:border-indigo-500 font-bold text-slate-700">
-            <option value="newest">Sort: Newest</option>
-            <option value="low-high">Price: Low to High</option>
-            <option value="high-low">Price: High to Low</option>
-            <option value="discount">Best Discount</option>
+          <select id="sort-select" class="text-[11px] sm:text-xs bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 outline-none focus:border-indigo-600 font-bold text-slate-700">
+            <option value="newest">Sort: Popular</option>
+            <option value="low-high">Price -- Low to High</option>
+            <option value="high-low">Price -- High to Low</option>
+            <option value="discount">Highest Discount</option>
           </select>
         </div>
       </div>
 
       <!-- Product Grid -->
-      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4">
-        <!-- Products injected by JS -->
-      </div>
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4"></div>
 
       <!-- Empty State -->
       <div id="empty-state" class="hidden text-center py-14">
         <p class="text-4xl mb-2">👕</p>
-        <h4 class="text-base sm:text-lg font-bold text-slate-800">No clothes found</h4>
-        <p class="text-xs sm:text-sm text-slate-500 mt-1">Try another search keyword or reset filters.</p>
-        <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Show All Clothes</button>
+        <h4 class="text-base font-bold text-slate-800">No clothes found</h4>
+        <p class="text-xs text-slate-500 mt-1">Try another search keyword or reset filters.</p>
+        <button onclick="resetFilters()" class="mt-3 px-4 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Show All Clothes</button>
       </div>
     </section>
 
+    <!-- Trust Bar -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5">
+        <span class="text-2xl">🚚</span>
+        <div class="leading-tight">
+          <p class="text-xs font-bold text-slate-800">Free Delivery</p>
+          <p class="text-[10px] text-slate-500">All India shipping</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5">
+        <span class="text-2xl">💵</span>
+        <div class="leading-tight">
+          <p class="text-xs font-bold text-slate-800">Smart COD</p>
+          <p class="text-[10px] text-slate-500">30% now, 70% on delivery</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5">
+        <span class="text-2xl">🔄</span>
+        <div class="leading-tight">
+          <p class="text-xs font-bold text-slate-800">7-Day Exchange</p>
+          <p class="text-[10px] text-slate-500">Easy size replacement</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-xl p-3 border border-slate-200/70 flex items-center gap-2.5">
+        <span class="text-2xl">🛡️</span>
+        <div class="leading-tight">
+          <p class="text-xs font-bold text-slate-800">100% Genuine</p>
+          <p class="text-[10px] text-slate-500">Checked fabric quality</p>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Proper Multi-Column E-Commerce Footer -->
-  <footer class="mt-10 bg-slate-900 text-slate-300 pt-10 pb-8 px-4">
-    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
-      <div class="col-span-2 md:col-span-1 space-y-2.5">
-        <h4 class="font-extrabold text-lg text-white tracking-tight">MZ FASHION</h4>
-        <p class="text-xs text-slate-400 leading-relaxed">
-          Your trusted neighborhood clothing destination online. Trendy styles for Men, Women & Kids at unbeatable direct-shop prices.
+  <!-- Multi-Column Dark Footer -->
+  <footer class="mt-8 bg-slate-900 text-slate-300 pt-9 pb-8 px-4">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 pb-8 border-b border-slate-800 text-xs">
+      <div class="col-span-2 md:col-span-1 space-y-2">
+        <h4 class="font-extrabold text-base text-white italic">MZ FASHION</h4>
+        <p class="text-slate-400 leading-relaxed">
+          Dedicated Boys & Men's clothing store. Trendy shirts, tees, hoodies & ethnic wear with 30% Advance COD.
         </p>
       </div>
-
       <div>
-        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Shop Categories</h5>
-        <ul class="space-y-2 text-xs">
-          <li><button onclick="jumpToCategory('Men')" class="hover:text-white transition">Men's Wear</button></li>
-          <li><button onclick="jumpToCategory('Women')" class="hover:text-white transition">Women's Fashion</button></li>
-          <li><button onclick="jumpToCategory('Ethnic')" class="hover:text-white transition">Ethnic & Festive</button></li>
-          <li><button onclick="jumpToCategory('Kids')" class="hover:text-white transition">Kids Collection</button></li>
-          <li><button onclick="jumpToCategory('Winter')" class="hover:text-white transition">Winter Jackets</button></li>
+        <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Store Links</h5>
+        <ul class="space-y-1.5">
+          <li><button onclick="navGoHome()" class="hover:text-white">Home</button></li>
+          <li><button onclick="filterUnder699()" class="hover:text-white">Deals Under ₹699</button></li>
+          <li><button onclick="document.getElementById('products-section').scrollIntoView({behavior:'smooth'})" class="hover:text-white">All Boys & Men's Wear</button></li>
+          <li><button onclick="shareStore()" class="hover:text-white">Share Store</button></li>
         </ul>
       </div>
-
       <div>
-        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Customer Care</h5>
-        <ul class="space-y-2 text-xs">
-          <li><button onclick="openOrdersModal()" class="hover:text-white transition">Track My Orders</button></li>
-          <li><button onclick="openWishlistModal()" class="hover:text-white transition">My Wishlist</button></li>
-          <li><button onclick="toggleCart(true)" class="hover:text-white transition">Shopping Cart</button></li>
-          <li><button onclick="shareStore()" class="hover:text-white transition">Share Store Link</button></li>
+        <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Your Account</h5>
+        <ul class="space-y-1.5">
+          <li><button onclick="openAccountModal()" class="hover:text-white">My Account</button></li>
+          <li><button onclick="openOrdersModal()" class="hover:text-white">My Orders & Tracking</button></li>
+          <li><button onclick="openWishlistModal()" class="hover:text-white">Saved Wishlist</button></li>
+          <li><button onclick="toggleCart(true)" class="hover:text-white">Shopping Cart</button></li>
         </ul>
       </div>
-
       <div>
-        <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Store Promises</h5>
-        <ul class="space-y-2 text-xs text-slate-400">
-          <li>✓ Cash on Delivery (COD)</li>
-          <li>✓ 7-Day Easy Size Exchange</li>
-          <li>✓ Direct WhatsApp Support</li>
-          <li>✓ 100% Quality Checked</li>
+        <h5 class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">Consumer Policy</h5>
+        <ul class="space-y-1.5 text-slate-400">
+          <li>7 Days Size Exchange</li>
+          <li>COD: 30% Advance + 70% Delivery</li>
+          <li>Direct WhatsApp Order Support</li>
+          <li>100% Quality Checked</li>
         </ul>
       </div>
     </div>
-
-    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
-      <p>© 2026 MZ FASHION. All rights reserved.</p>
-      <p>Made for Smart Local Shopping 🛍️</p>
+    <div class="max-w-7xl mx-auto pt-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-[11px] text-slate-500">
+      <p>© 2026 MZ FASHION. Boys & Men's Store.</p>
+      <p>Safe & Secure Shopping</p>
     </div>
   </footer>
 
-  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR (Like Flipkart) ==================== -->
-  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex items-center justify-around py-1.5 px-1">
-    <button onclick="navGoHome()" class="flex flex-col items-center justify-center flex-1 py-1 text-indigo-600">
+  <!-- MOBILE BOTTOM NAVIGATION BAR (Flipkart Style: Home | Orders | Wishlist | Account | Cart) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.08)] flex items-center justify-around py-1.5">
+    <button onclick="navGoHome()" class="flex flex-col items-center flex-1 py-0.5 text-indigo-700">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
       </svg>
       <span class="text-[10px] font-bold mt-0.5">Home</span>
     </button>
 
-    <button onclick="openCategorySheet()" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-600 hover:text-indigo-600">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
-      </svg>
-      <span class="text-[10px] font-semibold mt-0.5">Categories</span>
-    </button>
-
-    <button onclick="openWishlistModal()" class="relative flex flex-col items-center justify-center flex-1 py-1 text-slate-600 hover:text-rose-500">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-      </svg>
-      <span id="nav-wish-badge" class="hidden absolute top-0.5 right-3.5 bg-rose-500 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
-      <span class="text-[10px] font-semibold mt-0.5">Wishlist</span>
-    </button>
-
-    <button onclick="openOrdersModal()" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-600 hover:text-indigo-600">
+    <button onclick="openOrdersModal()" class="flex flex-col items-center flex-1 py-0.5 text-slate-600">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
       </svg>
       <span class="text-[10px] font-semibold mt-0.5">Orders</span>
     </button>
 
-    <button onclick="toggleCart(true)" class="relative flex flex-col items-center justify-center flex-1 py-1 text-slate-600 hover:text-indigo-600">
+    <button onclick="openWishlistModal()" class="relative flex flex-col items-center flex-1 py-0.5 text-slate-600">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+      </svg>
+      <span id="nav-wish-badge" class="hidden absolute top-0 right-4 bg-rose-500 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
+      <span class="text-[10px] font-semibold mt-0.5">Wishlist</span>
+    </button>
+
+    <button onclick="openAccountModal()" class="flex flex-col items-center flex-1 py-0.5 text-slate-600">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+      </svg>
+      <span class="text-[10px] font-semibold mt-0.5">Account</span>
+    </button>
+
+    <button onclick="toggleCart(true)" class="relative flex flex-col items-center flex-1 py-0.5 text-slate-600">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
       </svg>
-      <span id="nav-cart-badge" class="hidden absolute top-0.5 right-3.5 bg-indigo-600 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
+      <span id="nav-cart-badge" class="hidden absolute top-0 right-4 bg-indigo-600 text-white text-[9px] font-extrabold px-1 rounded-full">0</span>
       <span class="text-[10px] font-semibold mt-0.5">Cart</span>
     </button>
   </nav>
 
-  <!-- ==================== MODALS & DRAWERS ==================== -->
-
-  <!-- 1. Product Detail Modal (With Sticky Add to Cart & Buy Now) -->
-  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl animate-fadeIn overflow-hidden">
-      <!-- Modal Header -->
-      <div class="bg-white px-4 sm:px-5 py-3 border-b border-slate-100 flex justify-between items-center shrink-0">
-        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="pm-category">Category</span>
-        <div class="flex items-center gap-2">
-          <button id="pm-wish-btn" class="p-1.5 rounded-lg hover:bg-rose-50 text-slate-500 transition" title="Add to Wishlist">♡</button>
-          <button id="pm-share-btn" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold">Share</button>
-          <button onclick="closeProductModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
-        </div>
-      </div>
-
-      <!-- Modal Body -->
-      <div class="p-4 sm:p-5 overflow-y-auto flex-1 grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="bg-slate-100 rounded-xl overflow-hidden aspect-[4/5] relative">
-          <img id="pm-img" src="" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="" class="w-full h-full object-cover" />
-          <span id="pm-badge-off" class="hidden absolute top-3 left-3 bg-rose-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg shadow"></span>
-        </div>
-
-        <div class="space-y-4">
-          <div>
-            <h2 id="pm-title" class="text-lg sm:text-2xl font-extrabold text-slate-900">Product Title</h2>
-            <div class="flex items-center gap-2 mt-1.5">
-              <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">4.5 ★</span>
-              <span class="text-xs text-slate-500 font-medium">Verified MZ Quality</span>
-            </div>
-          </div>
-
-          <div class="flex items-baseline gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
-            <span id="pm-price" class="text-2xl font-extrabold text-slate-900">₹0</span>
-            <span id="pm-mrp" class="text-sm text-slate-400 line-through">₹0</span>
-            <span id="pm-discount" class="text-xs font-bold text-emerald-600">0% off</span>
-          </div>
-
-          <!-- Size Picker -->
-          <div>
-            <p class="text-xs font-bold text-slate-700 uppercase mb-2">Select Size</p>
-            <div id="pm-sizes" class="flex flex-wrap gap-2"></div>
-          </div>
-
-          <!-- Quantity Picker -->
-          <div class="flex items-center gap-3">
-            <p class="text-xs font-bold text-slate-700 uppercase">Quantity:</p>
-            <div class="flex items-center border border-slate-300 rounded-xl bg-white">
-              <button onclick="changeModalQty(-1)" class="px-3 py-1 font-bold text-slate-600 hover:bg-slate-100 rounded-l-xl">-</button>
-              <span id="pm-qty" class="px-3 py-1 text-sm font-extrabold">1</span>
-              <button onclick="changeModalQty(1)" class="px-3 py-1 font-bold text-indigo-600 hover:bg-slate-100 rounded-r-xl">+</button>
-            </div>
-          </div>
-
-          <p id="pm-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
-
-          <div class="text-xs text-slate-500 space-y-1.5 pt-2 border-t border-slate-100">
-            <p>✓ <b>Cash on Delivery</b> available on this item</p>
-            <p>✓ <b>7-Day Easy Exchange</b> for size issues</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticky Bottom Action Bar: ADD TO CART + BUY NOW (Flipkart-style convenience) -->
-      <div class="bg-white border-t border-slate-200 p-3 sm:px-5 flex gap-2.5 shrink-0">
-        <button id="pm-add-btn" class="flex-1 py-3 rounded-xl border-2 border-slate-900 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
-          🛒 ADD TO CART
+  <!-- ==================== FULL-SCREEN SCROLLABLE PRODUCT PAGE ==================== -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden bg-[#f1f3f6] flex flex-col animate-fadeIn">
+    <!-- Top Sticky Header -->
+    <div class="bg-indigo-700 text-white px-3 sm:px-6 py-3 flex items-center justify-between shrink-0 shadow">
+      <div class="flex items-center gap-3">
+        <button onclick="closeProductModal()" class="flex items-center gap-1.5 text-sm font-bold hover:text-amber-300">
+          ← <span class="hidden sm:inline">Back</span>
         </button>
-        <button id="pm-buy-btn" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
-          ⚡ BUY NOW
+        <span id="pm-header-title" class="text-xs sm:text-sm font-semibold text-indigo-100 line-clamp-1 max-w-[180px] sm:max-w-md">MZ FASHION</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="pm-wish-btn" class="text-xl leading-none bg-white/15 w-8 h-8 rounded-full flex items-center justify-center" title="Wishlist">♡</button>
+        <button id="pm-share-btn" class="text-xs font-bold bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-lg">Share</button>
+        <button onclick="toggleCart(true)" class="relative flex items-center gap-1 bg-white text-indigo-700 px-2.5 py-1.5 rounded-lg text-xs font-extrabold">
+          🛒 <span id="pm-cart-mini">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div id="pm-scroll-area" class="flex-1 overflow-y-auto">
+      <div class="max-w-6xl mx-auto p-2 sm:p-5 space-y-3 sm:space-y-4 pb-6">
+        
+        <!-- Main Product Card -->
+        <div class="bg-white rounded-xl p-3 sm:p-6 shadow-sm border border-slate-200/70 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-8">
+          <div class="md:col-span-5">
+            <div class="bg-slate-100 rounded-xl overflow-hidden aspect-[4/5] relative md:sticky md:top-4">
+              <img id="pm-img" src="" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="" class="w-full h-full object-cover" />
+              <span id="pm-badge-off" class="hidden absolute top-3 left-3 bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md shadow"></span>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <span id="pm-category" class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600">Boys & Men</span>
+              <h2 id="pm-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">Product Title</h2>
+              <div class="flex items-center gap-2 mt-2">
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold">4.5 ★</span>
+                <span class="text-xs text-slate-500 font-medium">142 Ratings & 38 Reviews</span>
+                <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">MZ Assured ✓</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <p class="text-[11px] font-bold text-emerald-600">Special Price</p>
+              <div class="flex items-baseline gap-2.5 mt-0.5">
+                <span id="pm-price" class="text-2xl sm:text-3xl font-extrabold text-slate-900">₹0</span>
+                <span id="pm-mrp" class="text-sm text-slate-400 line-through">₹0</span>
+                <span id="pm-discount" class="text-xs sm:text-sm font-extrabold text-emerald-600">0% off</span>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-xs font-bold text-slate-700 uppercase mb-2">Select Size</p>
+              <div id="pm-sizes" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <p class="text-xs font-bold text-slate-700 uppercase">Quantity:</p>
+              <div class="flex items-center border border-slate-300 rounded-lg bg-white">
+                <button onclick="changeModalQty(-1)" class="px-3.5 py-1 font-bold text-slate-600 hover:bg-slate-100">-</button>
+                <span id="pm-qty" class="px-3.5 py-1 text-sm font-extrabold">1</span>
+                <button onclick="changeModalQty(1)" class="px-3.5 py-1 font-bold text-indigo-600 hover:bg-slate-100">+</button>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-3.5 space-y-2 text-xs">
+              <p class="font-extrabold text-slate-800">Delivery & Services</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
+                <div class="bg-slate-50 p-2.5 rounded-lg">🚚 <b>FREE Delivery</b><p class="text-[10px] text-slate-500 mt-0.5">All India dispatch</p></div>
+                <div class="bg-slate-50 p-2.5 rounded-lg">💵 <b>Smart COD</b><p class="text-[10px] text-slate-500 mt-0.5">30% now, 70% on delivery</p></div>
+                <div class="bg-slate-50 p-2.5 rounded-lg">🔄 <b>7-Day Exchange</b><p class="text-[10px] text-slate-500 mt-0.5">Easy size swap</p></div>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-xl p-3.5 space-y-2">
+              <p class="text-xs font-extrabold text-slate-800">Product Details & Highlights</p>
+              <p id="pm-desc" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+              <ul class="text-xs text-slate-500 space-y-1 pt-1 list-disc list-inside">
+                <li>100% Quality Checked by MZ FASHION</li>
+                <li>Comfortable fit & skin-friendly fabric</li>
+                <li>Direct shop pricing with zero middleman</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- RELATED / SIMILAR PRODUCTS SECTION -->
+        <div class="bg-white rounded-xl p-3 sm:p-5 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <div>
+              <h3 class="text-sm sm:text-lg font-extrabold text-slate-900">Similar & Related Products</h3>
+              <p class="text-[11px] text-slate-500">More styles for Boys & Men</p>
+            </div>
+            <button onclick="closeProductModal()" class="text-xs font-extrabold text-indigo-600 hover:underline">See All →</button>
+          </div>
+          <div id="pm-related-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- STICKY BOTTOM ACTION BAR -->
+    <div class="bg-white border-t border-slate-200 shadow-[0_-4px_14px_rgba(0,0,0,0.08)] shrink-0">
+      <div class="max-w-6xl mx-auto flex">
+        <button id="pm-add-btn" class="flex-1 py-3.5 sm:py-4 bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-2 border-r border-slate-200">
+          🛒 Add to Cart
+        </button>
+        <button id="pm-buy-btn" class="flex-1 py-3.5 sm:py-4 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-base transition flex items-center justify-center gap-2">
+          ⚡ Buy Now
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 2. Shopping Cart / Checkout Drawer -->
-  <div id="cart-drawer" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex justify-end">
-    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl animate-fadeIn">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+  <!-- ==================== FLIPKART-STYLE SHOPPING CART ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-[52] hidden bg-slate-900/50 backdrop-blur-sm flex justify-end">
+    <div class="bg-[#f1f3f6] w-full max-w-md h-full flex flex-col shadow-2xl animate-fadeIn">
+      <div class="bg-indigo-700 text-white px-4 py-3.5 flex items-center justify-between">
+        <h3 class="text-base font-extrabold">My Cart (<span id="cart-drawer-count">0</span>)</h3>
+        <button onclick="toggleCart(false)" class="p-1.5 rounded-lg hover:bg-white/15 font-bold">✕</button>
+      </div>
+
+      <!-- Deliver To Strip inside Cart (Flipkart Style) -->
+      <div id="cart-address-strip" class="bg-white px-4 py-2.5 border-b border-slate-200 flex items-center justify-between gap-2 text-xs">
+        <div class="truncate">
+          <span class="text-slate-500">Deliver to: </span>
+          <span id="cart-addr-preview" class="font-bold text-slate-900">Add delivery address</span>
+        </div>
+        <button onclick="openAccountModal()" class="px-2.5 py-1 rounded border border-indigo-600 text-indigo-600 font-bold text-[11px] shrink-0">
+          Change
+        </button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-3 space-y-2.5"></div>
+
+      <div id="cart-footer" class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900">My Cart</h3>
-          <p class="text-[11px] text-slate-500">Review items & place order</p>
+          <p id="cart-footer-mrp" class="text-[11px] text-slate-400 line-through">₹0</p>
+          <p id="cart-total" class="text-lg font-extrabold text-slate-900 leading-tight">₹0</p>
         </div>
-        <button onclick="toggleCart(false)" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        <button onclick="openCheckoutFromCart()" class="px-8 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm shadow transition">
+          Place Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3-STEP CHECKOUT MODAL (ADDRESS -> ORDER SUMMARY -> PAYMENT) ==================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-[55] hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-[#f1f3f6] rounded-t-2xl sm:rounded-2xl max-w-xl w-full h-[94vh] sm:h-auto sm:max-h-[92vh] flex flex-col shadow-2xl animate-fadeIn overflow-hidden">
+      
+      <!-- Checkout Header -->
+      <div class="bg-indigo-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <button onclick="handleCheckoutHeaderBack()" class="text-base font-bold hover:opacity-80 px-1">←</button>
+          <div>
+            <h3 id="co-header-title" class="text-sm sm:text-base font-extrabold">Delivery Address</h3>
+            <p id="checkout-subtitle" class="text-[10px] text-indigo-200">Step 1 of 3 • Instant Buy Now</p>
+          </div>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-sm font-bold px-2">✕</button>
       </div>
 
-      <div id="cart-items" class="flex-1 overflow-y-auto p-4 space-y-3">
-        <!-- Cart items OR Order Confirmation injected here -->
+      <!-- 3-Step Visual Stepper Bar -->
+      <div id="co-stepper-bar" class="bg-white px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold shrink-0">
+        <button onclick="goToCheckoutStep(1)" class="flex items-center gap-1.5">
+          <span id="step-dot-1" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-indigo-600 text-white">1</span>
+          <span id="step-lbl-1" class="text-indigo-700">Address</span>
+        </button>
+        <div id="step-line-1" class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+        <button onclick="tryJumpToStep(2)" class="flex items-center gap-1.5">
+          <span id="step-dot-2" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-slate-200 text-slate-600">2</span>
+          <span id="step-lbl-2" class="text-slate-500">Order Summary</span>
+        </button>
+        <div id="step-line-2" class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
+        <button onclick="tryJumpToStep(3)" class="flex items-center gap-1.5">
+          <span id="step-dot-3" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-slate-200 text-slate-600">3</span>
+          <span id="step-lbl-3" class="text-slate-500">Payment</span>
+        </button>
       </div>
 
-      <!-- Checkout Form inside Cart -->
-      <div id="cart-footer" class="border-t border-slate-200 p-4 bg-slate-50 space-y-2.5">
-        <div class="flex justify-between items-center text-sm">
-          <span class="text-slate-600 font-semibold">Delivery Charge</span>
-          <span id="cart-delivery" class="text-xs font-bold text-emerald-600">FREE</span>
-        </div>
-        <div class="flex justify-between items-center">
-          <span class="text-slate-700 font-bold text-sm">Total Payable</span>
-          <span id="cart-total" class="text-lg font-extrabold text-slate-900">₹0</span>
-        </div>
+      <!-- Checkout Scrollable Steps -->
+      <div id="checkout-body" class="flex-1 overflow-y-auto p-3 space-y-3">
+        
+        <!-- STEP 1: DELIVERY ADDRESS (WITH STATE & PINCODE) -->
+        <div id="co-step-1" class="space-y-3">
+          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <span class="text-xs font-extrabold uppercase text-slate-800 flex items-center gap-1.5">
+                📍 Enter Delivery Details
+              </span>
+              <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Free Delivery</span>
+            </div>
 
-        <div id="checkout-fields" class="space-y-2 pt-2 border-t border-slate-200">
-          <input id="cust-name" type="text" placeholder="Full Name *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
-          <input id="cust-phone" type="tel" placeholder="Mobile / WhatsApp Number *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500">
-          <textarea id="cust-address" rows="2" placeholder="Complete Delivery Address (House No, Area, City) *" class="w-full px-3 py-2 text-xs sm:text-sm bg-white border border-slate-200 rounded-lg outline-none focus:border-indigo-500"></textarea>
-          <div class="flex gap-2">
-            <label class="flex-1 flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
-              <input type="radio" name="pay-method" value="Cash on Delivery" checked class="accent-indigo-600"> Cash on Delivery
-            </label>
-            <label class="flex-1 flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold cursor-pointer">
-              <input type="radio" name="pay-method" value="UPI on WhatsApp" class="accent-indigo-600"> UPI / Online
-            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Full Name *</label>
+                <input id="co-name" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white">
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">10-Digit Mobile Number *</label>
+                <input id="co-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="e.g. 9876543210" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Select State *</label>
+                <select id="co-state" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white font-medium text-slate-800">
+                  <option value="">-- Select State --</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-600">Pin Code (6 Digits) *</label>
+                <input id="co-pincode" type="text" maxlength="6" inputmode="numeric" placeholder="e.g. 400001" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white">
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold text-slate-600">Full Address (House No, Street, Area, City) *</label>
+              <textarea id="co-address" rows="2" placeholder="House No, Building, Street, Landmark, City *" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></textarea>
+            </div>
+          </div>
+
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 text-[11px] text-indigo-800 flex items-center gap-2">
+            <span>🛡️</span>
+            <span>Your address is saved safely for faster checkout next time.</span>
           </div>
         </div>
 
-        <button onclick="placeOrder()" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-95 text-white font-extrabold text-sm shadow-md transition">
-          Place Order & Send on WhatsApp
-        </button>
+        <!-- STEP 2: ORDER SUMMARY -->
+        <div id="co-step-2" class="hidden space-y-3">
+          <!-- Selected Address Preview -->
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 flex items-start justify-between gap-3">
+            <div class="space-y-0.5 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-slate-900" id="co-sum-name">Name</span>
+                <span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">HOME</span>
+              </div>
+              <p id="co-sum-addr" class="text-slate-600 leading-relaxed">Address, State - Pincode</p>
+              <p id="co-sum-phone" class="font-bold text-slate-800">Mobile: 0000000000</p>
+            </div>
+            <button onclick="goToCheckoutStep(1)" class="px-3 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[11px] font-extrabold shrink-0 hover:bg-indigo-50">
+              Change
+            </button>
+          </div>
+
+          <!-- Order Items -->
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2">
+            <span class="text-xs font-extrabold uppercase text-slate-700">📦 Order Items</span>
+            <div id="co-items-list" class="divide-y divide-slate-100"></div>
+          </div>
+
+          <!-- Price Details -->
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2 text-xs">
+            <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Price Details</p>
+            <div class="flex justify-between"><span id="co-price-label">Price (1 item)</span><span id="co-mrp-total">₹0</span></div>
+            <div class="flex justify-between text-emerald-600 font-semibold"><span>Discount</span><span id="co-discount-total">- ₹0</span></div>
+            <div class="flex justify-between"><span>Delivery Charges</span><span class="text-emerald-600 font-bold">FREE</span></div>
+            <div class="flex justify-between pt-2 border-t border-dashed border-slate-200 text-sm font-extrabold text-slate-900">
+              <span>Total Order Amount</span><span id="co-final-total">₹0</span>
+            </div>
+            <p id="co-save-msg" class="text-[11px] font-bold text-emerald-600 pt-1">You will save ₹0 on this order</p>
+          </div>
+        </div>
+
+        <!-- STEP 3: PAYMENT OPTIONS (WITH 30% ADVANCE + 70% ON DELIVERY FOR COD) -->
+        <div id="co-step-3" class="hidden space-y-3">
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-3">
+            <span class="text-xs font-extrabold uppercase text-slate-700 block">💳 Choose Payment Method</span>
+
+            <!-- Option 1: COD with 30% Advance + 70% on Delivery -->
+            <label onclick="selectPaymentOption('COD')" id="pay-card-cod" class="block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <input type="radio" name="co-pay" value="Cash on Delivery (30% Advance + 70% COD)" checked class="accent-indigo-600 mt-1" onchange="updatePaymentBreakdown()">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <p class="text-xs sm:text-sm font-extrabold text-slate-900">Cash on Delivery (COD)</p>
+                      <span class="text-[10px] font-extrabold bg-amber-400 text-slate-900 px-2 py-0.5 rounded">30% Advance + 70% COD</span>
+                    </div>
+                    <p class="text-[11px] text-slate-600 mt-0.5">Pay <b>30% now</b> to confirm order, and remaining <b>70% on delivery</b>.</p>
+                  </div>
+                </div>
+                <span class="text-lg">💵</span>
+              </div>
+
+              <!-- 30% / 70% Live Split Box -->
+              <div class="mt-3 bg-white rounded-lg p-3 border border-indigo-100 space-y-1.5 text-xs">
+                <div class="flex justify-between text-slate-600">
+                  <span>Total Order Amount</span>
+                  <span id="cod-total-amt" class="font-bold text-slate-900">₹0</span>
+                </div>
+                <div class="flex justify-between text-indigo-700 font-extrabold">
+                  <span>Pay Now (30% Advance)</span>
+                  <span id="cod-advance-amt">₹0</span>
+                </div>
+                <div class="flex justify-between text-emerald-700 font-bold pt-1 border-t border-dashed border-slate-200">
+                  <span>Pay on Delivery (70% Balance)</span>
+                  <span id="cod-balance-amt">₹0</span>
+                </div>
+              </div>
+            </label>
+
+            <!-- Option 2: Full 100% Online Payment -->
+            <label onclick="selectPaymentOption('UPI')" id="pay-card-upi" class="block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-start gap-2.5">
+                  <input type="radio" name="co-pay" value="Full Online Payment (UPI / PhonePe / GPay)" class="accent-indigo-600 mt-1" onchange="updatePaymentBreakdown()">
+                  <div>
+                    <p class="text-xs sm:text-sm font-extrabold text-slate-900">Full Online Payment (100% UPI)</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Pay full <b id="upi-full-amt">₹0</b> via PhonePe / GPay / UPI on WhatsApp. ₹0 due on delivery.</p>
+                  </div>
+                </div>
+                <span class="text-lg">📱</span>
+              </div>
+            </label>
+          </div>
+
+          <!-- Final Payable Summary Card -->
+          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-1.5 text-xs">
+            <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Payment Summary</p>
+            <div class="flex justify-between"><span>Total Order Value</span><span id="pay-sum-total" class="font-bold">₹0</span></div>
+            <div class="flex justify-between text-indigo-700 font-extrabold text-sm">
+              <span id="pay-sum-now-lbl">Payable Now (30% Advance)</span>
+              <span id="pay-sum-now-amt">₹0</span>
+            </div>
+            <div class="flex justify-between text-slate-600 font-semibold">
+              <span>Payable on Delivery (70%)</span>
+              <span id="pay-sum-cod-amt">₹0</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Order Success Screen -->
+      <div id="checkout-success" class="hidden flex-1 overflow-y-auto p-6 bg-white flex flex-col items-center justify-center text-center space-y-3"></div>
+
+      <!-- Checkout Dynamic Footer -->
+      <div id="checkout-footer" class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <p id="co-bottom-label" class="text-[10px] font-bold text-slate-500 uppercase">Step 1 of 3</p>
+          <p id="co-bottom-total" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">₹0</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="co-back-btn" onclick="prevCheckoutStep()" class="hidden px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-50">
+            ← Back
+          </button>
+          <button id="co-next-btn" onclick="nextCheckoutStep()" class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">
+            Continue →
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 3. Categories Bottom Sheet (Mobile Quick Categories) -->
-  <div id="category-sheet" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-end justify-center" onclick="if(event.target===this) closeCategorySheet()">
-    <div class="bg-white w-full max-w-lg rounded-t-2xl p-5 space-y-4 animate-slideUp">
-      <div class="flex justify-between items-center">
-        <h3 class="text-base font-extrabold text-slate-900">Browse Categories</h3>
-        <button onclick="closeCategorySheet()" class="p-1.5 text-slate-500 font-bold">✕</button>
+  <!-- ==================== FLIPKART-STYLE MY ACCOUNT SCREEN ==================== -->
+  <div id="account-modal" class="fixed inset-0 z-[52] hidden bg-[#f1f3f6] flex flex-col animate-fadeIn">
+    <div class="bg-indigo-700 text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow">
+      <div class="flex items-center gap-3">
+        <button onclick="closeAccountModal()" class="text-sm font-bold hover:text-amber-300">← Back</button>
+        <h3 class="text-base font-extrabold">My Account</h3>
       </div>
-      <div class="grid grid-cols-3 gap-3">
-        <button onclick="jumpToCategory('All'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">🛍️</span>
-          <span class="text-xs font-bold">All Items</span>
-        </button>
-        <button onclick="jumpToCategory('Men'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">👔</span>
-          <span class="text-xs font-bold">Men</span>
-        </button>
-        <button onclick="jumpToCategory('Women'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">👗</span>
-          <span class="text-xs font-bold">Women</span>
-        </button>
-        <button onclick="jumpToCategory('Ethnic'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">✨</span>
-          <span class="text-xs font-bold">Ethnic</span>
-        </button>
-        <button onclick="jumpToCategory('Kids'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">🧸</span>
-          <span class="text-xs font-bold">Kids</span>
-        </button>
-        <button onclick="jumpToCategory('Winter'); closeCategorySheet()" class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-col items-center gap-1.5 hover:border-indigo-500">
-          <span class="text-2xl">🧥</span>
-          <span class="text-xs font-bold">Winter</span>
-        </button>
+      <span class="text-[10px] font-extrabold bg-amber-400 text-slate-900 px-2 py-0.5 rounded">MZ Plus ✦</span>
+    </div>
+
+    <div class="flex-1 overflow-y-auto">
+      <div class="max-w-2xl mx-auto p-3 sm:p-5 space-y-3">
+        <!-- Profile Header Card -->
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-extrabold">👤</div>
+            <div>
+              <h4 id="acc-display-name" class="text-base font-extrabold text-slate-900">Hey! Guest Shopper</h4>
+              <p id="acc-display-phone" class="text-xs text-slate-500">Save your details for faster checkout</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-lg">Verified</span>
+        </div>
+
+        <!-- Flipkart 2x2 Action Grid -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeAccountModal(); openOrdersModal()" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-indigo-500 transition text-left">
+            <span class="text-2xl">📦</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">My Orders</p>
+              <p id="acc-orders-sub" class="text-[10px] text-slate-500">Track & manage orders</p>
+            </div>
+          </button>
+
+          <button onclick="closeAccountModal(); openWishlistModal()" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-rose-500 transition text-left">
+            <span class="text-2xl">❤️</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">Wishlist</p>
+              <p id="acc-wish-sub" class="text-[10px] text-slate-500">Saved clothes</p>
+            </div>
+          </button>
+
+          <button onclick="closeAccountModal(); toggleCart(true)" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-indigo-500 transition text-left">
+            <span class="text-2xl">🛒</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">My Cart</p>
+              <p id="acc-cart-sub" class="text-[10px] text-slate-500">View cart items</p>
+            </div>
+          </button>
+
+          <button onclick="openSupportWhatsApp()" class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex items-center gap-3 hover:border-emerald-500 transition text-left">
+            <span class="text-2xl">💬</span>
+            <div>
+              <p class="text-xs sm:text-sm font-extrabold text-slate-800">Help Center</p>
+              <p class="text-[10px] text-slate-500">WhatsApp support</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Saved Address & Profile Editor -->
+        <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-900">📍 Saved Delivery Address</h4>
+            <span class="text-[10px] text-emerald-600 font-bold">Auto-fills at Checkout</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Full Name</label>
+                <input id="acc-name" type="text" placeholder="Enter your full name" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:bg-white" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Mobile Number</label>
+                <input id="acc-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:bg-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">State</label>
+                <select id="acc-state" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:bg-white">
+                  <option value="">-- Select State --</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Pin Code</label>
+                <input id="acc-pincode" type="text" maxlength="6" inputmode="numeric" placeholder="6-digit Pincode" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:bg-white" />
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Delivery Address</label>
+              <textarea id="acc-address" rows="2" placeholder="House No, Street, Area, City" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-600 focus:bg-white"></textarea>
+            </div>
+            <button onclick="saveAccountProfile()" class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm transition">
+              Save Account & Address
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 4. Wishlist Modal -->
-  <div id="wishlist-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3">
+  <!-- ==================== FLIPKART-STYLE MY ORDERS SCREEN (WITH TRACKING) ==================== -->
+  <div id="orders-modal" class="fixed inset-0 z-[52] hidden bg-[#f1f3f6] flex flex-col animate-fadeIn">
+    <div class="bg-indigo-700 text-white px-4 py-3.5 flex items-center justify-between shrink-0 shadow">
+      <div class="flex items-center gap-3">
+        <button onclick="closeOrdersModal()" class="text-sm font-bold hover:text-amber-300">← Back</button>
+        <h3 class="text-base font-extrabold">My Orders</h3>
+      </div>
+      <span id="orders-total-badge" class="text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-full">0 Orders</span>
+    </div>
+    <div class="flex-1 overflow-y-auto">
+      <div id="customer-orders-list" class="max-w-2xl mx-auto p-3 sm:p-5 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- 5. Wishlist Modal -->
+  <div id="wishlist-modal" class="fixed inset-0 z-[52] hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl animate-fadeIn">
       <div class="px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
-        <h3 class="text-base font-extrabold text-slate-900">❤️ Saved Wishlist</h3>
+        <h3 class="text-base font-extrabold text-slate-900">❤️ My Wishlist</h3>
         <button onclick="closeWishlistModal()" class="p-1.5 text-slate-500 font-bold">✕</button>
       </div>
       <div id="wishlist-items" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
-    </div>
-  </div>
-
-  <!-- 5. Customer My Orders Modal -->
-  <div id="orders-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl animate-fadeIn">
-      <div class="px-5 py-3.5 border-b border-slate-200 flex justify-between items-center">
-        <h3 class="text-base font-extrabold text-slate-900">📦 My Orders</h3>
-        <button onclick="closeOrdersModal()" class="p-1.5 text-slate-500 font-bold">✕</button>
-      </div>
-      <div id="customer-orders-list" class="p-4 overflow-y-auto space-y-3 flex-1"></div>
     </div>
   </div>
 
@@ -513,7 +803,6 @@
     </div>
 
     <div class="max-w-5xl mx-auto p-4 sm:p-6 space-y-6">
-      <!-- Admin Tabs -->
       <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         <button onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white">Manage Clothes</button>
         <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border">Orders (<span id="admin-order-count">0</span>)</button>
@@ -523,7 +812,7 @@
       <!-- TAB 1: Manage Clothes -->
       <div id="admin-tab-products" class="space-y-6">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-          <h3 id="form-heading" class="text-base font-extrabold text-slate-900">+ Add New Cloth Item</h3>
+          <h3 id="form-heading" class="text-base font-extrabold text-slate-900">+ Add New Boys / Men's Cloth</h3>
           <input type="hidden" id="edit-product-id" value="" />
           
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -532,13 +821,11 @@
               <input id="ap-name" type="text" placeholder="e.g. Men's Slim Fit Denim Shirt" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" />
             </div>
             <div>
-              <label class="text-xs font-bold text-slate-600">Category *</label>
+              <label class="text-xs font-bold text-slate-600">Fit / Group *</label>
               <select id="ap-category" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500 bg-white">
                 <option value="Men">Men</option>
-                <option value="Women">Women</option>
-                <option value="Ethnic">Ethnic</option>
-                <option value="Kids">Kids</option>
-                <option value="Winter">Winter</option>
+                <option value="Boys">Boys</option>
+                <option value="Men & Boys">Men & Boys</option>
               </select>
             </div>
             <div>
@@ -568,12 +855,8 @@
           </div>
 
           <div class="flex gap-2">
-            <button onclick="saveProductFromAdmin()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
-              Save Cloth
-            </button>
-            <button onclick="resetAdminForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">
-              Clear
-            </button>
+            <button onclick="saveProductFromAdmin()" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Save Cloth</button>
+            <button onclick="resetAdminForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-bold text-sm">Clear</button>
           </div>
         </div>
 
@@ -598,14 +881,10 @@
           <div>
             <label class="text-xs font-bold text-slate-600">Shopkeeper WhatsApp Number (with 91, without +)</label>
             <input id="setting-whatsapp" type="text" placeholder="e.g. 919876543210" class="w-full max-w-sm mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500 block" />
-            <p class="text-[11px] text-slate-400 mt-1">Jab customer order karega, order seedha is WhatsApp number par aayega.</p>
           </div>
           <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm">Save Settings</button>
-          
           <div class="pt-4 border-t border-slate-100">
-            <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">
-              Reset Demo Clothes
-            </button>
+            <button onclick="resetDemoData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Reset Demo Clothes</button>
           </div>
         </div>
       </div>
@@ -614,32 +893,40 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    // --- INITIAL DEMO DATA ---
+    // --- INDIAN STATES & UTs ---
+    const INDIAN_STATES = [
+      "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+      "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+      "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+      "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
+      "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu",
+      "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+    ];
+
+    function populateStateDropdowns() {
+      const options = '<option value="">-- Select State --</option>' +
+        INDIAN_STATES.map(st => `<option value="${st}">${st}</option>`).join('');
+      document.getElementById('co-state').innerHTML = options;
+      document.getElementById('acc-state').innerHTML = options;
+    }
+
+    // --- BOYS & MEN'S DEMO INVENTORY ---
     const DEFAULT_PRODUCTS = [
       {
         id: 'mz1',
-        name: "Classic Slim-Fit Cotton Shirt",
+        name: "Classic Slim-Fit Cotton Casual Shirt",
         category: "Men",
         price: 699,
         mrp: 1299,
         sizes: ["M", "L", "XL", "XXL"],
-        desc: "Premium breathable 100% cotton shirt. Perfect for casual outings and office wear.",
+        desc: "Premium breathable 100% cotton shirt for men. Ideal for casual outings, college & office wear.",
         img: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80"
       },
       {
         id: 'mz2',
-        name: "Floral Printed Rayon Kurti",
-        category: "Women",
-        price: 549,
-        mrp: 999,
-        sizes: ["S", "M", "L", "XL"],
-        desc: "Soft comfortable rayon kurti with elegant floral print. Ideal for daily & festive wear.",
-        img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 'mz3',
-        name: "Oversized Streetwear Graphic Tee",
-        category: "Men",
+        name: "Oversized Streetwear Graphic T-Shirt",
+        category: "Men & Boys",
         price: 449,
         mrp: 899,
         sizes: ["S", "M", "L", "XL"],
@@ -647,70 +934,73 @@
         img: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80"
       },
       {
-        id: 'mz4',
-        name: "Festive Designer Ethnic Kurta Set",
-        category: "Ethnic",
-        price: 1299,
-        mrp: 2499,
-        sizes: ["M", "L", "XL"],
-        desc: "Rich silk-blend festive kurta set with fine stitching and comfortable fit.",
-        img: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
-      },
-      {
-        id: 'mz5',
-        name: "Stylish Denim Trucker Jacket",
-        category: "Winter",
-        price: 1199,
-        mrp: 2199,
-        sizes: ["M", "L", "XL"],
-        desc: "Rugged washed denim jacket with warm inner lining for cool evenings.",
+        id: 'mz3',
+        name: "Boys Stylish Denim Trucker Jacket",
+        category: "Boys",
+        price: 999,
+        mrp: 1899,
+        sizes: ["10-12Y", "13-14Y", "S", "M"],
+        desc: "Rugged washed denim jacket with comfortable inner lining for boys and young men.",
         img: "https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=80"
       },
       {
-        id: 'mz6',
-        name: "Kids Trendy Cotton Hoodie Set",
-        category: "Kids",
+        id: 'mz4',
+        name: "Men's Solid Polo Collar T-Shirt",
+        category: "Men",
+        price: 499,
+        mrp: 999,
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        desc: "Classic pique cotton polo t-shirt with neat collar fit for everyday smart look.",
+        img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz5',
+        name: "Boys Trendy Cotton Hoodie & Jogger Set",
+        category: "Boys",
         price: 649,
         mrp: 1199,
-        sizes: ["4-5Y", "6-7Y", "8-9Y"],
-        desc: "Super soft skin-friendly cotton hoodie and jogger set for kids.",
+        sizes: ["8-9Y", "10-11Y", "12-13Y", "14-15Y"],
+        desc: "Super soft skin-friendly cotton hoodie and jogger track set for active boys.",
         img: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 'mz6',
+        name: "Men's Checked Flannel Overshirt",
+        category: "Men & Boys",
+        price: 799,
+        mrp: 1499,
+        sizes: ["S", "M", "L", "XL"],
+        desc: "Soft brushed flannel check shirt, great for layering over tees.",
+        img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80"
       }
     ];
 
-    const CATEGORIES = [
-      { id: "All", label: "All", icon: "🛍️" },
-      { id: "Men", label: "Men", icon: "👔" },
-      { id: "Women", label: "Women", icon: "👗" },
-      { id: "Ethnic", label: "Ethnic", icon: "✨" },
-      { id: "Kids", label: "Kids", icon: "🧸" },
-      { id: "Winter", label: "Winter", icon: "🧥" }
-    ];
-
     // --- STATE ---
-    let products = JSON.parse(localStorage.getItem('mz_products')) || DEFAULT_PRODUCTS;
+    let storedProds = JSON.parse(localStorage.getItem('mz_products'));
+    let products = storedProds || DEFAULT_PRODUCTS;
     let cart = JSON.parse(localStorage.getItem('mz_cart')) || [];
     let wishlist = JSON.parse(localStorage.getItem('mz_wishlist')) || [];
     let orders = JSON.parse(localStorage.getItem('mz_orders')) || [];
     let settings = JSON.parse(localStorage.getItem('mz_settings')) || { whatsapp: "919876543210" };
+    let savedCustomer = JSON.parse(localStorage.getItem('mz_customer')) || { name: '', phone: '', state: '', pincode: '', address: '' };
     
-    let selectedCategory = "All";
     let searchQuery = "";
     let sortBy = "newest";
     let onlyUnder699 = false;
     let activeProductModalId = null;
     let activeSelectedSize = null;
     let activeModalQty = 1;
+    let checkoutMode = 'direct';
+    let directBuyItem = null;
+    let checkoutStep = 1; // 1: Address, 2: Order Summary, 3: Payment
 
     // --- SECRET 10-CLICK LOGO TRIGGER ---
     let logoClicks = 0;
     let logoClickTimer = null;
-
     document.getElementById('mz-logo').addEventListener('click', () => {
       logoClicks++;
       clearTimeout(logoClickTimer);
       logoClickTimer = setTimeout(() => { logoClicks = 0; }, 3500);
-
       if (logoClicks === 10) {
         logoClicks = 0;
         clearTimeout(logoClickTimer);
@@ -733,6 +1023,7 @@
       localStorage.setItem('mz_wishlist', JSON.stringify(wishlist));
       localStorage.setItem('mz_orders', JSON.stringify(orders));
       localStorage.setItem('mz_settings', JSON.stringify(settings));
+      localStorage.setItem('mz_customer', JSON.stringify(savedCustomer));
     }
 
     function compressImage(file) {
@@ -757,77 +1048,106 @@
       });
     }
 
-    // --- NAVIGATION HELPERS ---
-    function navGoHome() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function jumpToCategory(cat) {
-      selectCategory(cat);
-      document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
-    }
-
+    // --- NAVIGATION & FILTERS ---
+    function navGoHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function filterUnder699() {
       onlyUnder699 = true;
       updateBudgetBtnUI();
       renderProducts();
       document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
     }
-
     function toggleBudgetFilter() {
       onlyUnder699 = !onlyUnder699;
       updateBudgetBtnUI();
       renderProducts();
     }
-
     function updateBudgetBtnUI() {
       const btn = document.getElementById('budget-filter-btn');
-      if (onlyUnder699) {
-        btn.className = "text-[11px] sm:text-xs px-3 py-1.5 rounded-xl bg-indigo-600 text-white font-bold transition";
-      } else {
-        btn.className = "text-[11px] sm:text-xs px-3 py-1.5 rounded-xl border border-slate-200 font-bold text-slate-600 hover:border-indigo-500 transition";
-      }
+      btn.className = onlyUnder699
+        ? "text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white font-bold transition"
+        : "text-[11px] sm:text-xs px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-slate-700 hover:border-indigo-600 transition";
     }
-
     function resetFilters() {
-      selectedCategory = "All";
       searchQuery = "";
       onlyUnder699 = false;
       document.getElementById('search-input').value = "";
       document.getElementById('clear-search-btn').classList.add('hidden');
       updateBudgetBtnUI();
-      renderCategories();
       renderProducts();
     }
 
-    // --- RENDER CATEGORIES & PRODUCTS ---
-    function renderCategories() {
-      const bar = document.getElementById('category-bar');
-      bar.innerHTML = CATEGORIES.map(cat => `
-        <button onclick="selectCategory('${cat.id}')" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 ${
-          selectedCategory === cat.id 
-          ? 'bg-slate-900 text-white shadow-sm' 
-          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-        }">
-          <span>${cat.icon}</span>
-          <span>${cat.label}</span>
-        </button>
-      `).join('');
+    // --- RENDER DEALS & PRODUCTS ---
+    function renderDealsShelf() {
+      const shelf = document.getElementById('deals-shelf');
+      const sorted = [...products].sort((a, b) => {
+        const da = a.mrp > a.price ? (a.mrp - a.price) / a.mrp : 0;
+        const db = b.mrp > b.price ? (b.mrp - b.price) / b.mrp : 0;
+        return db - da;
+      }).slice(0, 6);
+
+      shelf.innerHTML = sorted.map(p => {
+        const disc = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        return `
+          <div onclick="openProductModal('${p.id}')" class="min-w-[135px] sm:min-w-[165px] max-w-[165px] border border-slate-200 rounded-xl p-2 hover:shadow-md transition cursor-pointer bg-white shrink-0">
+            <div class="aspect-[4/5] bg-slate-100 rounded-lg overflow-hidden mb-2 relative">
+              <img src="${p.img}" onerror="this.src='https://placehold.co/300x400?text=MZ'" class="w-full h-full object-cover" />
+              ${disc > 0 ? `<span class="absolute bottom-1.5 left-1.5 bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded">${disc}% OFF</span>` : ''}
+            </div>
+            <p class="text-[11px] font-bold text-slate-800 line-clamp-1">${p.name}</p>
+            <p class="text-xs font-extrabold text-emerald-700 mt-0.5">From ₹${p.price}</p>
+          </div>
+        `;
+      }).join('');
     }
 
-    function selectCategory(cat) {
-      selectedCategory = cat;
-      renderCategories();
-      renderProducts();
+    function buildProductCardHTML(p) {
+      const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+      const isWished = wishlist.includes(p.id);
+      const defaultSize = (p.sizes && p.sizes.length) ? p.sizes[0] : 'Free Size';
+
+      return `
+        <div onclick="openProductModal('${p.id}')" class="bg-white rounded-xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all cursor-pointer group flex flex-col">
+          <div class="relative aspect-[4/5] bg-slate-100 overflow-hidden">
+            <img src="${p.img}" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 flex items-center justify-center shadow text-sm ${isWished ? 'text-rose-500' : 'text-slate-400'}">
+              ${isWished ? '♥' : '♡'}
+            </button>
+          </div>
+
+          <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between space-y-2">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <p class="text-[10px] font-bold uppercase text-slate-400">${p.category}</p>
+                <span class="text-[10px] font-bold bg-emerald-600 text-white px-1.5 rounded">4.5 ★</span>
+              </div>
+              <h4 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1 mt-0.5">${p.name}</h4>
+              <div class="flex flex-wrap items-baseline gap-1.5 mt-1">
+                <span class="text-sm sm:text-base font-extrabold text-slate-900">₹${p.price}</span>
+                ${p.mrp > p.price ? `<span class="text-[11px] text-slate-400 line-through">₹${p.mrp}</span>` : ''}
+                ${discount > 0 ? `<span class="text-[10px] font-extrabold text-emerald-600">${discount}% off</span>` : ''}
+              </div>
+              <p class="text-[10px] text-emerald-700 font-semibold mt-0.5">Free delivery</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-1" onclick="event.stopPropagation()">
+              <button onclick="addToCart('${p.id}', '${defaultSize}', 1)" class="py-1.5 px-1 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-800 text-[10px] sm:text-xs font-bold transition truncate">
+                + Add Cart
+              </button>
+              <button onclick="startBuyNow('${p.id}', '${defaultSize}', 1)" class="py-1.5 px-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] sm:text-xs font-extrabold transition shadow-sm truncate">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function renderProducts() {
       let filtered = products.filter(p => {
-        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
         const q = searchQuery.toLowerCase();
         const matchSearch = p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
         const matchBudget = !onlyUnder699 || p.price <= 699;
-        return matchCat && matchSearch && matchBudget;
+        return matchSearch && matchBudget;
       });
 
       if (sortBy === "low-high") filtered.sort((a, b) => a.price - b.price);
@@ -840,7 +1160,6 @@
         });
       }
 
-      document.getElementById('section-title').textContent = selectedCategory === "All" ? "All Clothes" : `${selectedCategory} Collection`;
       document.getElementById('product-counter').textContent = `Showing ${filtered.length} item${filtered.length !== 1 ? 's' : ''}${onlyUnder699 ? ' (Under ₹699)' : ''}`;
 
       const grid = document.getElementById('product-grid');
@@ -853,63 +1172,20 @@
       }
 
       empty.classList.add('hidden');
-      grid.innerHTML = filtered.map(p => {
-        const discount = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
-        const isWished = wishlist.includes(p.id);
-        const defaultSize = (p.sizes && p.sizes.length) ? p.sizes[0] : 'Free Size';
-
-        return `
-          <div onclick="openProductModal('${p.id}')" class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-all cursor-pointer group flex flex-col">
-            <div class="relative aspect-[4/5] bg-slate-100 overflow-hidden">
-              <img src="${p.img}" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              ${discount > 0 ? `<span class="absolute top-2 left-2 bg-rose-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow">${discount}% OFF</span>` : ''}
-              <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 hover:bg-white flex items-center justify-center shadow-sm text-sm ${isWished ? 'text-rose-500' : 'text-slate-400'}" title="Save to Wishlist">
-                ${isWished ? '♥' : '♡'}
-              </button>
-            </div>
-
-            <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between space-y-2">
-              <div>
-                <div class="flex items-center justify-between gap-1">
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${p.category}</p>
-                  <span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded">4.5 ★</span>
-                </div>
-                <h4 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1 mt-0.5">${p.name}</h4>
-                <div class="flex items-baseline gap-1.5 mt-1">
-                  <span class="text-sm sm:text-base font-extrabold text-slate-900">₹${p.price}</span>
-                  ${p.mrp > p.price ? `<span class="text-[11px] text-slate-400 line-through">₹${p.mrp}</span>` : ''}
-                </div>
-              </div>
-
-              <!-- Quick Add to Cart & Buy Now Buttons -->
-              <div class="grid grid-cols-2 gap-1.5 pt-1" onclick="event.stopPropagation()">
-                <button onclick="addToCart('${p.id}', '${defaultSize}', 1)" class="py-1.5 px-1 rounded-lg border border-slate-300 hover:border-slate-900 text-slate-800 text-[10px] sm:text-xs font-bold transition truncate">
-                  + Add Cart
-                </button>
-                <button onclick="buyNow('${p.id}', '${defaultSize}', 1)" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-amber-500 to-rose-600 hover:opacity-95 text-white text-[10px] sm:text-xs font-bold transition shadow-sm truncate">
-                  Buy Now
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
+      grid.innerHTML = filtered.map(buildProductCardHTML).join('');
     }
 
-    // Search & Sort Listeners
     document.getElementById('search-input').addEventListener('input', (e) => {
       searchQuery = e.target.value;
       document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
       renderProducts();
     });
-
     function clearSearch() {
       searchQuery = "";
       document.getElementById('search-input').value = "";
       document.getElementById('clear-search-btn').classList.add('hidden');
       renderProducts();
     }
-
     document.getElementById('sort-select').addEventListener('change', (e) => {
       sortBy = e.target.value;
       renderProducts();
@@ -944,14 +1220,8 @@
     function openWishlistModal() {
       const container = document.getElementById('wishlist-items');
       const wishedProducts = products.filter(p => wishlist.includes(p.id));
-
       if (wishedProducts.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-12 text-slate-400">
-            <p class="text-4xl mb-2">💔</p>
-            <p class="font-bold text-slate-700">Your Wishlist is Empty</p>
-            <p class="text-xs mt-1">Tap ♡ on any cloth to save it here.</p>
-          </div>`;
+        container.innerHTML = `<div class="text-center py-12 text-slate-400"><p class="text-4xl mb-2">💔</p><p class="font-bold text-slate-700">Your Wishlist is Empty</p><p class="text-xs mt-1">Tap ♡ on any cloth to save it here.</p></div>`;
       } else {
         container.innerHTML = wishedProducts.map(p => {
           const defSize = (p.sizes && p.sizes.length) ? p.sizes[0] : 'Free Size';
@@ -961,9 +1231,10 @@
               <div class="flex-1">
                 <h4 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${p.name}</h4>
                 <p class="text-sm font-extrabold text-slate-900 mt-0.5">₹${p.price}</p>
-                <div class="flex gap-2 mt-2">
+                <div class="flex flex-wrap gap-1.5 mt-2">
                   <button onclick="addToCart('${p.id}', '${defSize}', 1)" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold">Add to Cart</button>
-                  <button onclick="toggleWishlist('${p.id}'); openWishlistModal()" class="px-2.5 py-1 rounded-lg bg-white border text-slate-600 text-[11px] font-bold">Remove</button>
+                  <button onclick="closeWishlistModal(); startBuyNow('${p.id}', '${defSize}', 1)" class="px-2.5 py-1 rounded-lg bg-amber-500 text-white text-[11px] font-bold">Buy Now</button>
+                  <button onclick="toggleWishlist('${p.id}'); openWishlistModal()" class="px-2 py-1 rounded-lg bg-white border text-slate-500 text-[11px] font-bold">✕</button>
                 </div>
               </div>
             </div>`;
@@ -971,12 +1242,9 @@
       }
       document.getElementById('wishlist-modal').classList.remove('hidden');
     }
+    function closeWishlistModal() { document.getElementById('wishlist-modal').classList.add('hidden'); }
 
-    function closeWishlistModal() {
-      document.getElementById('wishlist-modal').classList.add('hidden');
-    }
-
-    // --- PRODUCT DETAIL MODAL ---
+    // --- SCROLLABLE PRODUCT DETAIL PAGE + RELATED PRODUCTS ---
     function openProductModal(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -985,7 +1253,8 @@
       activeModalQty = 1;
       document.getElementById('pm-qty').textContent = 1;
 
-      document.getElementById('pm-category').textContent = p.category;
+      document.getElementById('pm-header-title').textContent = p.name;
+      document.getElementById('pm-category').textContent = `${p.category} Wear`;
       document.getElementById('pm-img').src = p.img;
       document.getElementById('pm-title').textContent = p.name;
       document.getElementById('pm-price').textContent = `₹${p.price}`;
@@ -998,29 +1267,32 @@
       badgeOff.classList.toggle('hidden', disc <= 0);
 
       document.getElementById('pm-desc').textContent = p.desc || "Premium quality garment from MZ FASHION.";
-
       renderModalSizes(p.sizes || ['Free Size']);
       updateModalWishBtn(p.id);
+      renderRelatedProducts(p.id);
 
       document.getElementById('pm-wish-btn').onclick = () => toggleWishlist(p.id);
       document.getElementById('pm-share-btn').onclick = () => shareProduct(p.id);
-      document.getElementById('pm-add-btn').onclick = () => {
-        addToCart(p.id, activeSelectedSize, activeModalQty);
-        closeProductModal();
-      };
+      document.getElementById('pm-add-btn').onclick = () => addToCart(p.id, activeSelectedSize, activeModalQty);
       document.getElementById('pm-buy-btn').onclick = () => {
         closeProductModal();
-        buyNow(p.id, activeSelectedSize, activeModalQty);
+        startBuyNow(p.id, activeSelectedSize, activeModalQty);
       };
 
       document.getElementById('product-modal').classList.remove('hidden');
+      document.getElementById('pm-scroll-area').scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function renderRelatedProducts(currentId) {
+      const related = products.filter(x => x.id !== currentId);
+      document.getElementById('pm-related-grid').innerHTML = related.map(buildProductCardHTML).join('');
     }
 
     function updateModalWishBtn(id) {
       const btn = document.getElementById('pm-wish-btn');
       const isWished = wishlist.includes(id);
       btn.textContent = isWished ? '♥' : '♡';
-      btn.className = `p-1.5 rounded-lg hover:bg-rose-50 text-lg transition ${isWished ? 'text-rose-500' : 'text-slate-400'}`;
+      btn.className = `text-xl leading-none bg-white/15 w-8 h-8 rounded-full flex items-center justify-center ${isWished ? 'text-rose-400' : 'text-white'}`;
     }
 
     function changeModalQty(delta) {
@@ -1032,8 +1304,8 @@
       document.getElementById('pm-sizes').innerHTML = sizes.map(sz => `
         <button onclick="selectModalSize('${sz}')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold border transition ${
           activeSelectedSize === sz 
-          ? 'bg-slate-900 text-white border-slate-900' 
-          : 'bg-white text-slate-700 border-slate-300 hover:border-slate-900'
+          ? 'bg-indigo-600 text-white border-indigo-600' 
+          : 'bg-white text-slate-700 border-slate-300 hover:border-indigo-600'
         }">${sz}</button>
       `).join('');
     }
@@ -1044,19 +1316,9 @@
       renderModalSizes(p.sizes || ['Free Size']);
     }
 
-    function closeProductModal() {
-      document.getElementById('product-modal').classList.add('hidden');
-    }
+    function closeProductModal() { document.getElementById('product-modal').classList.add('hidden'); }
 
-    // --- CATEGORY SHEET ---
-    function openCategorySheet() {
-      document.getElementById('category-sheet').classList.remove('hidden');
-    }
-    function closeCategorySheet() {
-      document.getElementById('category-sheet').classList.add('hidden');
-    }
-
-    // --- SHARE STORE & PRODUCT ---
+    // --- SHARE ---
     function shareProduct(id) {
       const p = products.find(x => x.id === id);
       if (!p) return;
@@ -1065,34 +1327,87 @@
     }
 
     function shareStore() {
-      const text = `Visit *MZ FASHION* Online Clothing Store for latest Men, Women & Kids collection at best prices!\n${window.location.href.split('?')[0]}`;
-      if (navigator.share) {
-        navigator.share({ title: 'MZ FASHION', text, url: window.location.href });
+      const text = `Visit *MZ FASHION* Online Boys & Men's Clothing Store!\n${window.location.href.split('?')[0]}`;
+      if (navigator.share) navigator.share({ title: 'MZ FASHION', text, url: window.location.href });
+      else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // --- ACCOUNT SCREEN (FLIPKART STYLE WITH STATE & PINCODE) ---
+    function syncAccountUI() {
+      const name = savedCustomer.name ? savedCustomer.name : 'Guest Shopper';
+      document.getElementById('header-account-name').textContent = savedCustomer.name ? savedCustomer.name.split(' ')[0] : 'Account';
+      document.getElementById('acc-display-name').textContent = `Hey! ${name}`;
+      document.getElementById('acc-display-phone').textContent = savedCustomer.phone ? `+91 ${savedCustomer.phone}` : 'Save your details for faster checkout';
+      document.getElementById('acc-orders-sub').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''} placed`;
+      document.getElementById('acc-wish-sub').textContent = `${wishlist.length} saved item${wishlist.length !== 1 ? 's' : ''}`;
+      const cartQty = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('acc-cart-sub').textContent = `${cartQty} item${cartQty !== 1 ? 's' : ''} in cart`;
+
+      const cartAddr = document.getElementById('cart-addr-preview');
+      if (savedCustomer.name && savedCustomer.address) {
+        const pinPart = savedCustomer.pincode ? ` - ${savedCustomer.pincode}` : '';
+        const statePart = savedCustomer.state ? `, ${savedCustomer.state}` : '';
+        cartAddr.textContent = `${savedCustomer.name} — ${savedCustomer.address}${statePart}${pinPart}`;
       } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        cartAddr.textContent = 'Add delivery address';
       }
     }
 
-    // --- CART, BUY NOW & CHECKOUT ---
-    function addToCart(id, size, qty = 1, silent = false) {
+    function openAccountModal() {
+      syncAccountUI();
+      document.getElementById('acc-name').value = savedCustomer.name || '';
+      document.getElementById('acc-phone').value = savedCustomer.phone || '';
+      document.getElementById('acc-state').value = savedCustomer.state || '';
+      document.getElementById('acc-pincode').value = savedCustomer.pincode || '';
+      document.getElementById('acc-address').value = savedCustomer.address || '';
+      document.getElementById('account-modal').classList.remove('hidden');
+    }
+    function closeAccountModal() { document.getElementById('account-modal').classList.add('hidden'); }
+
+    function saveAccountProfile() {
+      const name = document.getElementById('acc-name').value.trim();
+      const phone = document.getElementById('acc-phone').value.trim();
+      const state = document.getElementById('acc-state').value;
+      const pincode = document.getElementById('acc-pincode').value.trim();
+      const address = document.getElementById('acc-address').value.trim();
+
+      if (!name || !/^\d{10}$/.test(phone) || !state || !/^\d{6}$/.test(pincode) || !address) {
+        showToast("Please fill Name, 10-digit Mobile, State, 6-digit Pincode & Address!");
+        return;
+      }
+      savedCustomer = { name, phone, state, pincode, address };
+      saveAllData();
+      syncAccountUI();
+      showToast("Account & Address Saved! ✓");
+    }
+
+    function openSupportWhatsApp() {
+      const msg = `Hi MZ FASHION! I need help with my order / shopping.`;
+      window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // --- CART FUNCTIONS ---
+    function addToCart(id, size, qty = 1) {
       const p = products.find(x => x.id === id);
       if (!p) return;
       const existing = cart.find(c => c.id === id && c.size === size);
       if (existing) existing.qty += qty;
-      else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, size, qty });
+      else cart.push({ id: p.id, name: p.name, price: p.price, mrp: p.mrp || p.price, img: p.img, size, qty });
 
       saveAllData();
       updateCartUI();
-      if (!silent) showToast(`Added "${p.name}" (${size}) to Cart!`);
+      showToast(`Added to Cart! 🛒`);
     }
 
-    function buyNow(id, size, qty = 1) {
-      addToCart(id, size, qty, true);
-      toggleCart(true);
-      setTimeout(() => {
-        const nameInput = document.getElementById('cust-name');
-        if (nameInput) nameInput.focus();
-      }, 200);
+    function moveToWishlistFromCart(idx) {
+      const item = cart[idx];
+      if (!wishlist.includes(item.id)) wishlist.push(item.id);
+      cart.splice(idx, 1);
+      saveAllData();
+      updateCartUI();
+      updateWishlistUI();
+      renderProducts();
+      showToast("Saved for later in Wishlist ❤️");
     }
 
     function updateCartQty(idx, delta) {
@@ -1105,51 +1420,91 @@
     function updateCartUI() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById('cart-count').textContent = totalQty;
+      document.getElementById('cart-drawer-count').textContent = totalQty;
+      const pmMini = document.getElementById('pm-cart-mini');
+      if (pmMini) pmMini.textContent = totalQty;
+
       const navBadge = document.getElementById('nav-cart-badge');
       navBadge.textContent = totalQty;
       navBadge.classList.toggle('hidden', totalQty === 0);
 
+      syncAccountUI();
+
       const list = document.getElementById('cart-items');
       const footer = document.getElementById('cart-footer');
+      const addrStrip = document.getElementById('cart-address-strip');
 
       if (cart.length === 0) {
+        addrStrip.classList.add('hidden');
         list.innerHTML = `
-          <div class="text-center py-16 text-slate-400 space-y-2">
+          <div class="bg-white rounded-xl p-10 text-center text-slate-400 space-y-2 border border-slate-200">
             <p class="text-4xl">🛒</p>
-            <p class="font-bold text-slate-700">Your cart is empty</p>
-            <p class="text-xs">Add trendy clothes from MZ FASHION to place an order</p>
+            <p class="font-bold text-slate-700">Your cart is empty!</p>
+            <p class="text-xs">Add Boys & Men's wear to place an order.</p>
+            <button onclick="toggleCart(false)" class="mt-2 px-5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Shop Now</button>
           </div>`;
         footer.classList.add('hidden');
         return;
       }
 
+      addrStrip.classList.remove('hidden');
       footer.classList.remove('hidden');
-      let totalAmt = 0;
-      list.innerHTML = cart.map((item, idx) => {
-        totalAmt += item.price * item.qty;
+      let totalPrice = 0;
+      let totalMrp = 0;
+
+      const itemsHtml = cart.map((item, idx) => {
+        const itemMrp = item.mrp || item.price;
+        totalPrice += item.price * item.qty;
+        totalMrp += itemMrp * item.qty;
+        const disc = itemMrp > item.price ? Math.round(((itemMrp - item.price) / itemMrp) * 100) : 0;
+
         return `
-          <div class="flex gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/70">
-            <img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-16 h-20 object-cover rounded-lg bg-slate-200" />
-            <div class="flex-1 flex flex-col justify-between">
-              <div>
-                <h5 class="text-xs font-bold text-slate-800 line-clamp-1">${item.name}</h5>
-                <p class="text-[11px] text-slate-500">Size: <span class="font-semibold">${item.size}</span></p>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>
-                <div class="flex items-center gap-2 bg-white border rounded-lg px-2 py-0.5">
-                  <button onclick="updateCartQty(${idx}, -1)" class="text-slate-600 font-bold text-sm px-1">-</button>
-                  <span class="text-xs font-bold">${item.qty}</span>
-                  <button onclick="updateCartQty(${idx}, 1)" class="text-indigo-600 font-bold text-sm px-1">+</button>
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex gap-3">
+              <img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-16 h-20 object-cover rounded-lg bg-slate-100" />
+              <div class="flex-1">
+                <h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5>
+                <p class="text-[11px] text-slate-500 mt-0.5">Size: <b>${item.size}</b></p>
+                <div class="flex items-baseline gap-1.5 mt-1">
+                  <span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>
+                  ${itemMrp > item.price ? `<span class="text-[11px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}
+                  ${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}
                 </div>
+                <p class="text-[10px] text-emerald-600 font-semibold mt-0.5">Free delivery</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+              <div class="flex items-center border border-slate-300 rounded-lg">
+                <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-0.5 font-bold text-slate-600">-</button>
+                <span class="px-2.5 py-0.5 text-xs font-extrabold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-0.5 font-bold text-indigo-600">+</button>
+              </div>
+              <div class="flex gap-3 text-[11px] font-bold">
+                <button onclick="moveToWishlistFromCart(${idx})" class="text-slate-600 hover:text-indigo-600">Save for later</button>
+                <button onclick="updateCartQty(${idx}, -${item.qty})" class="text-rose-600 hover:underline">Remove</button>
               </div>
             </div>
           </div>
         `;
       }).join('');
 
-      document.getElementById('cart-delivery').textContent = totalAmt >= 499 ? 'FREE' : 'FREE (Launch Offer)';
-      document.getElementById('cart-total').textContent = `₹${totalAmt}`;
+      const totalDiscount = totalMrp - totalPrice;
+      const priceDetailsHtml = `
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+          <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Price Details</p>
+          <div class="flex justify-between"><span>Price (${totalQty} items)</span><span>₹${totalMrp}</span></div>
+          <div class="flex justify-between text-emerald-600 font-semibold"><span>Discount</span><span>- ₹${totalDiscount}</span></div>
+          <div class="flex justify-between"><span>Delivery Charges</span><span class="text-emerald-600 font-bold">FREE</span></div>
+          <div class="flex justify-between pt-2 border-t border-dashed border-slate-200 text-sm font-extrabold text-slate-900">
+            <span>Total Amount</span><span>₹${totalPrice}</span>
+          </div>
+          ${totalDiscount > 0 ? `<p class="text-[11px] font-bold text-emerald-600">You will save ₹${totalDiscount} on this order</p>` : ''}
+        </div>
+      `;
+
+      list.innerHTML = itemsHtml + priceDetailsHtml;
+      document.getElementById('cart-footer-mrp').textContent = totalMrp > totalPrice ? `₹${totalMrp}` : '';
+      document.getElementById('cart-total').textContent = `₹${totalPrice}`;
     }
 
     function toggleCart(open) {
@@ -1157,140 +1512,449 @@
       document.getElementById('cart-drawer').classList.toggle('hidden', !open);
     }
 
-    function placeOrder() {
-      const name = document.getElementById('cust-name').value.trim();
-      const phone = document.getElementById('cust-phone').value.trim();
-      const address = document.getElementById('cust-address').value.trim();
-      const payEl = document.querySelector('input[name="pay-method"]:checked');
-      const payMethod = payEl ? payEl.value : 'Cash on Delivery';
+    // --- 3-STEP CHECKOUT FLOW (BUY NOW & CART) ---
+    function startBuyNow(id, size, qty = 1) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      checkoutMode = 'direct';
+      directBuyItem = { id: p.id, name: p.name, price: p.price, mrp: p.mrp || p.price, img: p.img, size, qty };
+      openCheckoutModal();
+    }
 
-      if (!name || !phone || !address) {
-        showToast("Please enter Name, Mobile & Address!");
+    function openCheckoutFromCart() {
+      if (cart.length === 0) return;
+      toggleCart(false);
+      checkoutMode = 'cart';
+      openCheckoutModal();
+    }
+
+    function getCheckoutTotal() {
+      const items = checkoutMode === 'direct' ? [directBuyItem] : cart;
+      return items.reduce((s, i) => s + i.price * i.qty, 0);
+    }
+
+    function openCheckoutModal() {
+      document.getElementById('co-stepper-bar').classList.remove('hidden');
+      document.getElementById('checkout-body').classList.remove('hidden');
+      document.getElementById('checkout-footer').classList.remove('hidden');
+      document.getElementById('checkout-success').classList.add('hidden');
+
+      document.getElementById('co-name').value = savedCustomer.name || '';
+      document.getElementById('co-phone').value = savedCustomer.phone || '';
+      document.getElementById('co-state').value = savedCustomer.state || '';
+      document.getElementById('co-pincode').value = savedCustomer.pincode || '';
+      document.getElementById('co-address').value = savedCustomer.address || '';
+
+      renderCheckoutSummary();
+      goToCheckoutStep(1);
+      document.getElementById('checkout-modal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+
+    function validateStep1() {
+      const name = document.getElementById('co-name').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const state = document.getElementById('co-state').value;
+      const pincode = document.getElementById('co-pincode').value.trim();
+      const address = document.getElementById('co-address').value.trim();
+
+      if (!name) { showToast("Please enter Full Name!"); return false; }
+      if (!/^\d{10}$/.test(phone)) { showToast("Enter valid 10-digit Mobile Number!"); return false; }
+      if (!state) { showToast("Please select your State!"); return false; }
+      if (!/^\d{6}$/.test(pincode)) { showToast("Enter valid 6-digit Pin Code!"); return false; }
+      if (!address) { showToast("Please enter Full Delivery Address!"); return false; }
+
+      savedCustomer = { name, phone, state, pincode, address };
+      saveAllData();
+      syncAccountUI();
+      return true;
+    }
+
+    function tryJumpToStep(target) {
+      if (target === 1) { goToCheckoutStep(1); return; }
+      if (validateStep1()) goToCheckoutStep(target);
+    }
+
+    function handleCheckoutHeaderBack() {
+      if (checkoutStep > 1 && document.getElementById('checkout-success').classList.contains('hidden')) {
+        goToCheckoutStep(checkoutStep - 1);
+      } else {
+        closeCheckoutModal();
+      }
+    }
+
+    function prevCheckoutStep() {
+      if (checkoutStep > 1) goToCheckoutStep(checkoutStep - 1);
+    }
+
+    function nextCheckoutStep() {
+      if (checkoutStep === 1) {
+        if (!validateStep1()) return;
+        goToCheckoutStep(2);
+      } else if (checkoutStep === 2) {
+        goToCheckoutStep(3);
+      } else if (checkoutStep === 3) {
+        confirmCheckoutOrder();
+      }
+    }
+
+    function goToCheckoutStep(step) {
+      checkoutStep = step;
+      [1, 2, 3].forEach(s => {
+        document.getElementById(`co-step-${s}`).classList.toggle('hidden', s !== step);
+        const dot = document.getElementById(`step-dot-${s}`);
+        const lbl = document.getElementById(`step-lbl-${s}`);
+        if (s < step) {
+          dot.textContent = '✓';
+          dot.className = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-emerald-600 text-white";
+          lbl.className = "text-emerald-700";
+        } else if (s === step) {
+          dot.textContent = s;
+          dot.className = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-indigo-600 text-white";
+          lbl.className = "text-indigo-700";
+        } else {
+          dot.textContent = s;
+          dot.className = "w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-slate-200 text-slate-600";
+          lbl.className = "text-slate-500";
+        }
+      });
+
+      document.getElementById('step-line-1').className = `flex-1 h-0.5 mx-2 ${step > 1 ? 'bg-emerald-500' : 'bg-slate-200'}`;
+      document.getElementById('step-line-2').className = `flex-1 h-0.5 mx-2 ${step > 2 ? 'bg-emerald-500' : 'bg-slate-200'}`;
+
+      const titles = { 1: 'Delivery Address', 2: 'Order Summary', 3: 'Payment Options' };
+      const modeLabel = checkoutMode === 'direct' ? 'Instant Buy Now' : `Cart (${cart.reduce((s,i)=>s+i.qty,0)} items)`;
+      document.getElementById('co-header-title').textContent = titles[step];
+      document.getElementById('checkout-subtitle').textContent = `Step ${step} of 3 • ${modeLabel}`;
+
+      // Update Step 2 Address Preview
+      if (step === 2) {
+        document.getElementById('co-sum-name').textContent = savedCustomer.name;
+        document.getElementById('co-sum-addr').textContent = `${savedCustomer.address}, ${savedCustomer.state} - ${savedCustomer.pincode}`;
+        document.getElementById('co-sum-phone').textContent = `Mobile: ${savedCustomer.phone}`;
+      }
+
+      document.getElementById('co-back-btn').classList.toggle('hidden', step === 1);
+      updateCheckoutFooterAndPaymentUI();
+      document.getElementById('checkout-body').scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function selectPaymentOption(type) {
+      const codRadio = document.querySelector('input[name="co-pay"][value*="Cash on Delivery"]');
+      const upiRadio = document.querySelector('input[name="co-pay"][value*="Full Online"]');
+      if (type === 'COD') codRadio.checked = true;
+      else upiRadio.checked = true;
+      updatePaymentBreakdown();
+    }
+
+    function updatePaymentBreakdown() {
+      const total = getCheckoutTotal();
+      const advance30 = Math.round(total * 0.30);
+      const balance70 = total - advance30;
+
+      const payEl = document.querySelector('input[name="co-pay"]:checked');
+      const isCOD = payEl && payEl.value.includes('Cash on Delivery');
+
+      document.getElementById('pay-card-cod').className = isCOD
+        ? "block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition"
+        : "block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
+      document.getElementById('pay-card-upi').className = !isCOD
+        ? "block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition"
+        : "block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
+
+      document.getElementById('cod-total-amt').textContent = `₹${total}`;
+      document.getElementById('cod-advance-amt').textContent = `₹${advance30}`;
+      document.getElementById('cod-balance-amt').textContent = `₹${balance70}`;
+      document.getElementById('upi-full-amt').textContent = `₹${total}`;
+
+      document.getElementById('pay-sum-total').textContent = `₹${total}`;
+      document.getElementById('pay-sum-now-lbl').textContent = isCOD ? 'Payable Now (30% Advance)' : 'Payable Now (100% Online)';
+      document.getElementById('pay-sum-now-amt').textContent = `₹${isCOD ? advance30 : total}`;
+      document.getElementById('pay-sum-cod-amt').textContent = `₹${isCOD ? balance70 : 0}`;
+
+      updateCheckoutFooterAndPaymentUI();
+    }
+
+    function updateCheckoutFooterAndPaymentUI() {
+      const total = getCheckoutTotal();
+      const advance30 = Math.round(total * 0.30);
+      const payEl = document.querySelector('input[name="co-pay"]:checked');
+      const isCOD = payEl && payEl.value.includes('Cash on Delivery');
+
+      const bottomLabel = document.getElementById('co-bottom-label');
+      const bottomTotal = document.getElementById('co-bottom-total');
+      const nextBtn = document.getElementById('co-next-btn');
+
+      if (checkoutStep === 1) {
+        bottomLabel.textContent = 'Total Amount';
+        bottomTotal.textContent = `₹${total}`;
+        nextBtn.textContent = 'Continue to Summary →';
+      } else if (checkoutStep === 2) {
+        bottomLabel.textContent = 'Total Order Amount';
+        bottomTotal.textContent = `₹${total}`;
+        nextBtn.textContent = 'Continue to Payment →';
+      } else {
+        const payNow = isCOD ? advance30 : total;
+        bottomLabel.textContent = isCOD ? 'Pay 30% Advance Now' : 'Pay Full Amount Now';
+        bottomTotal.textContent = `₹${payNow}`;
+        nextBtn.textContent = `Pay ₹${payNow} & Confirm`;
+      }
+    }
+
+    function changeDirectQty(delta) {
+      if (!directBuyItem) return;
+      directBuyItem.qty = Math.max(1, directBuyItem.qty + delta);
+      renderCheckoutSummary();
+    }
+
+    function renderCheckoutSummary() {
+      const items = checkoutMode === 'direct' ? [directBuyItem] : cart;
+      let mrpTotal = 0, priceTotal = 0, totalQty = 0;
+
+      document.getElementById('co-items-list').innerHTML = items.map((item) => {
+        const itemMrp = item.mrp || item.price;
+        mrpTotal += itemMrp * item.qty;
+        priceTotal += item.price * item.qty;
+        totalQty += item.qty;
+        const disc = itemMrp > item.price ? Math.round(((itemMrp - item.price) / itemMrp) * 100) : 0;
+
+        return `
+          <div class="py-2.5 flex gap-3 items-center">
+            <img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-14 h-18 object-cover rounded-lg bg-slate-100" />
+            <div class="flex-1">
+              <h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5>
+              <p class="text-[11px] text-slate-500">Size: <b>${item.size}</b> • Qty: <b>${item.qty}</b></p>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>
+                ${itemMrp > item.price ? `<span class="text-[11px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}
+                ${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}
+              </div>
+            </div>
+            ${checkoutMode === 'direct' ? `
+              <div class="flex items-center border border-slate-300 rounded-lg bg-slate-50">
+                <button onclick="changeDirectQty(-1)" class="px-2 py-0.5 font-bold text-slate-600">-</button>
+                <span class="px-2 py-0.5 text-xs font-extrabold">${item.qty}</span>
+                <button onclick="changeDirectQty(1)" class="px-2 py-0.5 font-bold text-indigo-600">+</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const discountTotal = mrpTotal - priceTotal;
+      document.getElementById('co-price-label').textContent = `Price (${totalQty} item${totalQty > 1 ? 's' : ''})`;
+      document.getElementById('co-mrp-total').textContent = `₹${mrpTotal}`;
+      document.getElementById('co-discount-total').textContent = `- ₹${discountTotal}`;
+      document.getElementById('co-final-total').textContent = `₹${priceTotal}`;
+      document.getElementById('co-save-msg').textContent = `You will save ₹${discountTotal} on this order`;
+
+      updatePaymentBreakdown();
+    }
+
+    function confirmCheckoutOrder() {
+      if (!validateStep1()) {
+        goToCheckoutStep(1);
         return;
       }
 
-      const totalAmt = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const name = savedCustomer.name;
+      const phone = savedCustomer.phone;
+      const state = savedCustomer.state;
+      const pincode = savedCustomer.pincode;
+      const address = savedCustomer.address;
+
+      const payEl = document.querySelector('input[name="co-pay"]:checked');
+      const payMethod = payEl ? payEl.value : 'Cash on Delivery (30% Advance + 70% COD)';
+      const isCOD = payMethod.includes('Cash on Delivery');
+
+      const orderItems = checkoutMode === 'direct' ? [{ ...directBuyItem }] : [...cart];
+      const totalAmt = orderItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const advancePaid = isCOD ? Math.round(totalAmt * 0.30) : totalAmt;
+      const codDue = isCOD ? (totalAmt - advancePaid) : 0;
       const orderId = "MZ-" + Math.floor(1000 + Math.random() * 9000);
+
       const newOrder = {
         id: orderId,
         date: new Date().toLocaleString(),
-        customer: { name, phone, address },
+        customer: { name, phone, state, pincode, address },
         payment: payMethod,
-        items: [...cart],
+        advancePaid,
+        codDue,
+        items: orderItems,
         total: totalAmt,
         status: "Pending"
       };
 
       orders.unshift(newOrder);
-      cart = [];
+      if (checkoutMode === 'cart') {
+        cart = [];
+        updateCartUI();
+      }
       saveAllData();
-      updateCartUI();
+      syncAccountUI();
 
-      // Build WhatsApp Message
-      const itemsText = newOrder.items.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join('\n');
-      const waMsg = `*New Order: ${orderId}*\n🏪 *MZ FASHION*\n\n${itemsText}\n\n💰 *Total: ₹${totalAmt}*\n💳 Payment: ${payMethod}\n👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}`;
+      const itemsText = orderItems.map(i => `• ${i.name} (${i.size}) x${i.qty} = ₹${i.price * i.qty}`).join('\n');
+      const paymentDetailsText = isCOD
+        ? `💳 Payment: COD (30% Advance + 70% on Delivery)\n✅ Pay Now (30% Advance): *₹${advancePaid}*\n🚚 Pay on Delivery (70%): *₹${codDue}*`
+        : `💳 Payment: Full Online (100% UPI)\n✅ Pay Now: *₹${advancePaid}*\n🚚 Pay on Delivery: ₹0`;
+
+      const waMsg = `*New Order: ${orderId}*\n🏪 *MZ FASHION*\n\n${itemsText}\n\n💰 *Order Total: ₹${totalAmt}*\n${paymentDetailsText}\n\n👤 Name: ${name}\n📱 Phone: ${phone}\n📍 Address: ${address}\n🗺️ State: ${state}\n📮 Pin Code: ${pincode}`;
       const waUrl = `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(waMsg)}`;
 
-      // Show Confirmed State inside Cart Drawer so user never loses confirmation if popup blocked
-      document.getElementById('cart-footer').classList.add('hidden');
-      document.getElementById('cart-items').innerHTML = `
-        <div class="text-center py-10 px-3 space-y-3 animate-fadeIn">
-          <div class="w-14 h-14 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl font-bold">✓</div>
-          <h4 class="text-lg font-extrabold text-slate-900">Order Confirmed!</h4>
-          <p class="text-xs text-slate-500">Order ID: <b class="text-indigo-600">${orderId}</b></p>
-          <p class="text-xs text-slate-600">Total: <b>₹${totalAmt}</b> (${payMethod})</p>
-          <a href="${waUrl}" target="_blank" class="inline-block w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
-            Send Order Details on WhatsApp
-          </a>
-          <button onclick="toggleCart(false)" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
-            Continue Shopping
-          </button>
+      document.getElementById('co-stepper-bar').classList.add('hidden');
+      document.getElementById('checkout-body').classList.add('hidden');
+      document.getElementById('checkout-footer').classList.add('hidden');
+      document.getElementById('co-header-title').textContent = 'Order Confirmed';
+      document.getElementById('checkout-subtitle').textContent = `Order #${orderId}`;
+
+      const successBox = document.getElementById('checkout-success');
+      successBox.classList.remove('hidden');
+      successBox.innerHTML = `
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl font-bold">✓</div>
+        <h3 class="text-xl font-extrabold text-slate-900">Order Placed Successfully!</h3>
+        <p class="text-xs text-slate-500">Order ID: <b class="text-indigo-700">${orderId}</b> • Total: <b>₹${totalAmt}</b></p>
+        <div class="w-full max-w-xs bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs space-y-1 text-left">
+          <div class="flex justify-between">
+            <span class="text-slate-600">${isCOD ? 'Pay Now (30% Advance):' : 'Paid Online (100%):'}</span>
+            <b class="text-indigo-700">₹${advancePaid}</b>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-600">${isCOD ? 'Pay on Delivery (70%):' : 'Balance on Delivery:'}</span>
+            <b class="text-emerald-700">₹${codDue}</b>
+          </div>
         </div>
+        <p class="text-xs text-slate-600 max-w-xs">Delivering to <b>${name}</b> (${phone})<br>${address}, ${state} - ${pincode}</p>
+        <a href="${waUrl}" target="_blank" class="w-full max-w-xs py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+          Pay ₹${advancePaid} & Send Order on WhatsApp
+        </a>
+        <button onclick="closeCheckoutModal(); openOrdersModal()" class="w-full max-w-xs py-2.5 rounded-xl bg-indigo-50 text-indigo-700 font-bold text-xs">
+          Track My Order
+        </button>
+        <button onclick="closeCheckoutModal()" class="w-full max-w-xs py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs">
+          Continue Shopping
+        </button>
       `;
 
-      showToast("Order Placed Successfully!");
+      showToast("Order Placed Successfully! 🎉");
       window.open(waUrl, '_blank');
     }
 
-    // --- CUSTOMER ORDERS MODAL ---
+    // --- FLIPKART-STYLE MY ORDERS WITH TRACKER ---
     function openOrdersModal() {
+      document.getElementById('orders-total-badge').textContent = `${orders.length} Order${orders.length !== 1 ? 's' : ''}`;
       const container = document.getElementById('customer-orders-list');
+
       if (orders.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-12 text-slate-400">
+          <div class="bg-white rounded-xl p-12 text-center text-slate-400 border border-slate-200">
             <p class="text-4xl mb-2">📦</p>
             <p class="font-bold text-slate-700">No Orders Yet</p>
-            <p class="text-xs mt-1">Place your first order to track it here.</p>
+            <p class="text-xs mt-1">Order Boys & Men's wear to track it live here.</p>
+            <button onclick="closeOrdersModal()" class="mt-3 px-5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-bold">Start Shopping</button>
           </div>`;
       } else {
+        const steps = ['Pending', 'Packed', 'Shipped', 'Delivered'];
         container.innerHTML = orders.map(o => {
-          const statusColor = o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : (o.status === 'Packed' ? 'bg-amber-100 text-amber-700' : 'bg-indigo-100 text-indigo-700');
+          const stepIdx = Math.max(0, steps.indexOf(o.status));
+          const firstImg = (o.items[0] && o.items[0].img) || 'https://placehold.co/200x250?text=MZ';
+          const helpMsg = `Hi MZ FASHION, I need an update on my order ${o.id} (Total ₹${o.total}).`;
+          const fullAddr = [o.customer.address, o.customer.state, o.customer.pincode].filter(Boolean).join(', ');
+          const splitText = (o.codDue !== undefined && o.codDue > 0)
+            ? `30% Adv: ₹${o.advancePaid} | 70% COD: ₹${o.codDue}`
+            : (o.payment || 'COD');
+
           return `
-            <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="font-extrabold text-xs sm:text-sm text-slate-900">${o.id}</span>
-                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${statusColor}">${o.status}</span>
+            <div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
+              <div class="flex justify-between items-center border-b border-slate-100 pb-2">
+                <div>
+                  <span class="font-extrabold text-xs sm:text-sm text-slate-900">Order #${o.id}</span>
+                  <p class="text-[10px] text-slate-400">${o.date}</p>
+                </div>
+                <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${
+                  o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
+                }">${o.status}</span>
               </div>
-              <div class="text-xs text-slate-600 space-y-0.5">
-                ${o.items.map(i => `<p>• ${i.name} (${i.size}) × ${i.qty} — ₹${i.price * i.qty}</p>`).join('')}
+
+              <!-- Items -->
+              <div class="space-y-2">
+                ${o.items.map(i => `
+                  <div class="flex gap-3 items-center">
+                    <img src="${i.img || firstImg}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100 cursor-pointer" onclick="closeOrdersModal(); openProductModal('${i.id}')" />
+                    <div class="flex-1">
+                      <p class="text-xs font-bold text-slate-800 line-clamp-1">${i.name}</p>
+                      <p class="text-[11px] text-slate-500">Size: ${i.size} • Qty: ${i.qty} • <b class="text-slate-900">₹${i.price * i.qty}</b></p>
+                    </div>
+                  </div>
+                `).join('')}
               </div>
-              <div class="flex justify-between items-center pt-1.5 border-t border-slate-200 text-[11px]">
-                <span class="text-slate-400">${o.date}</span>
-                <span class="font-extrabold text-slate-900">Total: ₹${o.total}</span>
+
+              <!-- Flipkart-style 4-Step Order Progress Bar -->
+              <div class="pt-2">
+                <div class="flex items-center justify-between text-[10px] font-bold mb-1.5">
+                  <span class="${stepIdx >= 0 ? 'text-emerald-600' : 'text-slate-400'}">Ordered</span>
+                  <span class="${stepIdx >= 1 ? 'text-emerald-600' : 'text-slate-400'}">Packed</span>
+                  <span class="${stepIdx >= 2 ? 'text-emerald-600' : 'text-slate-400'}">Shipped</span>
+                  <span class="${stepIdx >= 3 ? 'text-emerald-600' : 'text-slate-400'}">Delivered</span>
+                </div>
+                <div class="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full bg-emerald-500 transition-all" style="width: ${((stepIdx + 1) / 4) * 100}%"></div>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1">
+                <div class="flex justify-between items-start gap-2">
+                  <span>📍 ${fullAddr}</span>
+                  <span class="font-extrabold text-slate-900 shrink-0">₹${o.total}</span>
+                </div>
+                <p class="text-[10px] font-bold text-indigo-700">${splitText}</p>
+              </div>
+
+              <div class="flex gap-2 pt-1">
+                ${o.items[0] ? `<button onclick="closeOrdersModal(); openProductModal('${o.items[0].id}')" class="flex-1 py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Buy Again</button>` : ''}
+                <a href="https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(helpMsg)}" target="_blank" class="flex-1 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold text-center">Need Help?</a>
               </div>
             </div>`;
         }).join('');
       }
       document.getElementById('orders-modal').classList.remove('hidden');
     }
+    function closeOrdersModal() { document.getElementById('orders-modal').classList.add('hidden'); }
 
-    function closeOrdersModal() {
-      document.getElementById('orders-modal').classList.add('hidden');
-    }
-
-    // --- ADMIN AUTHENTICATION (PASS: 9999) ---
+    // --- ADMIN AUTH & PANEL (PASS: 9999) ---
     function openAdminPassModal() {
       document.getElementById('admin-pass-input').value = '';
       document.getElementById('admin-pass-modal').classList.remove('hidden');
       setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
     }
-
-    function closeAdminPassModal() {
-      document.getElementById('admin-pass-modal').classList.add('hidden');
-    }
-
+    function closeAdminPassModal() { document.getElementById('admin-pass-modal').classList.add('hidden'); }
     function verifyAdminPass() {
-      const pass = document.getElementById('admin-pass-input').value.trim();
-      if (pass === "9999") {
+      if (document.getElementById('admin-pass-input').value.trim() === "9999") {
         closeAdminPassModal();
         openAdminPanel();
       } else {
         showToast("Wrong Password! Try again.");
       }
     }
-
     document.getElementById('admin-pass-input').addEventListener('keypress', (e) => {
       if (e.key === 'Enter') verifyAdminPass();
     });
 
-    // --- ADMIN PANEL LOGIC ---
     function openAdminPanel() {
       document.getElementById('admin-panel-modal').classList.remove('hidden');
       document.getElementById('setting-whatsapp').value = settings.whatsapp;
       renderAdminProducts();
       renderAdminOrders();
     }
-
     function closeAdminPanel() {
       document.getElementById('admin-panel-modal').classList.add('hidden');
+      renderDealsShelf();
       renderProducts();
     }
-
     function switchAdminTab(tab) {
       ['products', 'orders', 'settings'].forEach(t => {
         document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        btn.className = t === tab
+        document.getElementById(`tab-btn-${t}`).className = t === tab
           ? "px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white"
           : "px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-600 border";
       });
@@ -1302,44 +1966,33 @@
       const category = document.getElementById('ap-category').value;
       const price = Number(document.getElementById('ap-price').value);
       const mrp = Number(document.getElementById('ap-mrp').value) || price;
-      const sizesRaw = document.getElementById('ap-sizes').value;
-      const sizes = sizesRaw.split(',').map(s => s.trim()).filter(Boolean);
+      const sizes = document.getElementById('ap-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
       const desc = document.getElementById('ap-desc').value.trim();
       const fileInput = document.getElementById('ap-file');
       const urlInput = document.getElementById('ap-img-url').value.trim();
 
-      if (!name || !price) {
-        showToast("Please enter Cloth Name and Price!");
-        return;
-      }
+      if (!name || !price) { showToast("Please enter Cloth Name and Price!"); return; }
 
       let finalImg = urlInput || "https://placehold.co/500x600?text=MZ+FASHION";
-      if (fileInput.files && fileInput.files[0]) {
-        finalImg = await compressImage(fileInput.files[0]);
-      } else if (editId && !urlInput) {
+      if (fileInput.files && fileInput.files[0]) finalImg = await compressImage(fileInput.files[0]);
+      else if (editId && !urlInput) {
         const old = products.find(p => p.id === editId);
         if (old) finalImg = old.img;
       }
 
       if (editId) {
         const idx = products.findIndex(p => p.id === editId);
-        if (idx !== -1) {
-          products[idx] = { id: editId, name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg };
-        }
+        if (idx !== -1) products[idx] = { id: editId, name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg };
         showToast("Cloth Updated!");
       } else {
-        products.unshift({
-          id: 'mz' + Date.now(),
-          name, category, price, mrp,
-          sizes: sizes.length ? sizes : ["Free Size"],
-          desc, img: finalImg
-        });
+        products.unshift({ id: 'mz' + Date.now(), name, category, price, mrp, sizes: sizes.length ? sizes : ["Free Size"], desc, img: finalImg });
         showToast("New Cloth Added!");
       }
 
       saveAllData();
       resetAdminForm();
       renderAdminProducts();
+      renderDealsShelf();
       renderProducts();
     }
 
@@ -1349,7 +2002,7 @@
       document.getElementById('form-heading').textContent = "✏️ Edit Cloth Item";
       document.getElementById('edit-product-id').value = p.id;
       document.getElementById('ap-name').value = p.name;
-      document.getElementById('ap-category').value = p.category;
+      document.getElementById('ap-category').value = ['Men', 'Boys', 'Men & Boys'].includes(p.category) ? p.category : 'Men';
       document.getElementById('ap-price').value = p.price;
       document.getElementById('ap-mrp').value = p.mrp;
       document.getElementById('ap-sizes').value = (p.sizes || []).join(', ');
@@ -1363,12 +2016,13 @@
       products = products.filter(p => p.id !== id);
       saveAllData();
       renderAdminProducts();
+      renderDealsShelf();
       renderProducts();
       showToast("Cloth Removed!");
     }
 
     function resetAdminForm() {
-      document.getElementById('form-heading').textContent = "+ Add New Cloth Item";
+      document.getElementById('form-heading').textContent = "+ Add New Boys / Men's Cloth";
       document.getElementById('edit-product-id').value = "";
       document.getElementById('ap-name').value = "";
       document.getElementById('ap-price').value = "";
@@ -1380,8 +2034,7 @@
     }
 
     function renderAdminProducts() {
-      const list = document.getElementById('admin-product-list');
-      list.innerHTML = products.map(p => `
+      document.getElementById('admin-product-list').innerHTML = products.map(p => `
         <div class="py-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
             <img src="${p.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100" />
@@ -1405,24 +2058,30 @@
         list.innerHTML = `<p class="text-sm text-slate-400">Abhi tak koi order nahi aaya hai.</p>`;
         return;
       }
-      list.innerHTML = orders.map((o, idx) => `
+      list.innerHTML = orders.map((o, idx) => {
+        const fullAddr = [o.customer.address, o.customer.state, o.customer.pincode].filter(Boolean).join(', ');
+        const paySummary = (o.codDue !== undefined && o.codDue > 0)
+          ? `30% Adv: ₹${o.advancePaid} | 70% COD: ₹${o.codDue}`
+          : (o.payment || 'COD');
+        return `
         <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
           <div class="flex justify-between items-center">
             <span class="font-extrabold text-sm text-indigo-700">${o.id}</span>
             <select onchange="updateOrderStatus(${idx}, this.value)" class="text-xs font-bold px-2.5 py-1 rounded-lg border bg-white">
               <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
               <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
+              <option value="Shipped" ${o.status === 'Shipped' ? 'selected' : ''}>Shipped</option>
               <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
             </select>
           </div>
-          <p class="text-xs text-slate-600">👤 <b>${o.customer.name}</b> (${o.customer.phone}) — ${o.customer.address}</p>
+          <p class="text-xs text-slate-600">👤 <b>${o.customer.name}</b> (${o.customer.phone}) — ${fullAddr}</p>
           <p class="text-xs text-slate-500">${o.items.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', ')}</p>
-          <div class="flex justify-between text-xs pt-1 border-t border-slate-200">
-            <span class="text-slate-400">${o.date} • ${o.payment || 'COD'}</span>
+          <div class="flex flex-wrap justify-between gap-2 text-xs pt-1 border-t border-slate-200">
+            <span class="text-slate-500">${o.date} • <b class="text-indigo-700">${paySummary}</b></span>
             <span class="font-extrabold text-slate-900">Total: ₹${o.total}</span>
           </div>
         </div>
-      `).join('');
+      `}).join('');
     }
 
     function updateOrderStatus(idx, status) {
@@ -1439,25 +2098,27 @@
     }
 
     function resetDemoData() {
-      if (!confirm("Reset all clothes back to demo data?")) return;
+      if (!confirm("Reset all clothes back to Boys & Men's demo data?")) return;
       products = [...DEFAULT_PRODUCTS];
       saveAllData();
       renderAdminProducts();
+      renderDealsShelf();
       renderProducts();
-      showToast("Demo data restored!");
+      showToast("Boys & Men's demo data restored!");
     }
 
     // --- INIT ON LOAD ---
-    renderCategories();
+    populateStateDropdowns();
+    renderDealsShelf();
     renderProducts();
     updateCartUI();
     updateWishlistUI();
+    syncAccountUI();
 
     const urlParams = new URLSearchParams(window.location.search);
     const sharedProdId = urlParams.get('product');
-    if (sharedProdId) {
-      openProductModal(sharedProdId);
-    }
+    if (sharedProdId) openProductModal(sharedProdId);
   </script>
 </body>
 </html>
+```
