@@ -37,7 +37,7 @@
       <div class="my-6 md:my-auto space-y-3 max-w-md">
         <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-amber-300 text-[11px] font-extrabold uppercase tracking-wider">Welcome</span>
         <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight">Sharp Styles for <span class="text-amber-300">Boys & Men</span></h2>
-        <p class="text-xs sm:text-sm text-indigo-200 leading-relaxed">Sign in with your Name & Phone Number, or continue directly with Google.</p>
+        <p class="text-xs sm:text-sm text-indigo-200 leading-relaxed">Enter your Name & Phone Number to start shopping instantly, or continue with Google.</p>
         <div class="hidden sm:grid grid-cols-3 gap-2.5 pt-3 text-[11px]">
           <div class="bg-white/10 rounded-xl p-3">🚚 <b>Free Delivery</b><p class="text-indigo-200 mt-0.5">All India</p></div>
           <div class="bg-white/10 rounded-xl p-3">💵 <b>Smart COD</b><p class="text-indigo-200 mt-0.5">30% Advance</p></div>
@@ -45,134 +45,50 @@
         </div>
       </div>
 
-      <p class="hidden md:block text-[11px] text-indigo-300">© 2026 MZ FASHION. Secured by Firebase Auth.</p>
+      <p class="hidden md:block text-[11px] text-indigo-300">© 2026 MZ FASHION. Boys & Men's Clothing Store.</p>
     </div>
 
     <!-- Right Auth Panel -->
     <div class="flex-1 bg-white rounded-t-3xl md:rounded-none md:rounded-l-3xl p-6 sm:p-10 flex items-center justify-center shadow-2xl">
       <div class="w-full max-w-md space-y-5">
 
-        <!-- TABS: Sign In (Name & Phone OTP) | Login (Phone & Password) -->
-        <div id="auth-tabs-bar" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl text-xs font-extrabold">
-          <button id="auth-tab-signin" onclick="switchAuthMode('signin')" class="py-2.5 rounded-lg bg-indigo-600 text-white shadow-sm transition">
-            Sign In (Name & Phone)
-          </button>
-          <button id="auth-tab-login" onclick="switchAuthMode('login')" class="py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
-            Login (Password)
-          </button>
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Quick Sign In</span>
+          <h3 class="text-2xl font-extrabold text-slate-900 mt-1">Sign In to MZ FASHION</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Enter your Name & Phone Number and tap Confirm — no OTP needed.</p>
         </div>
 
         <p id="auth-error-msg" class="hidden text-xs text-rose-600 font-semibold text-center bg-rose-50 border border-rose-200 p-2.5 rounded-xl"></p>
-        <p id="auth-success-msg" class="hidden text-xs text-emerald-700 font-semibold text-center bg-emerald-50 border border-emerald-200 p-2.5 rounded-xl"></p>
 
-        <!-- OPTION 1: SIGN IN (NAME + PHONE NUMBER OTP) -->
-        <div id="auth-view-signin" class="space-y-3.5">
+        <!-- OPTION 1: NAME & PHONE NUMBER (DIRECT CONFIRM - NO OTP) -->
+        <form onsubmit="event.preventDefault(); confirmNamePhoneSignIn();" class="space-y-3.5">
           <div>
-            <h3 class="text-xl font-extrabold text-slate-900">Sign In with Name & Phone</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Enter your full name and mobile number to get a 6-digit OTP</p>
-          </div>
-
-          <div id="auth-phone-step" class="space-y-3">
-            <div>
-              <label class="text-[11px] font-bold text-slate-600 uppercase">Full Name *</label>
-              <input id="auth-name-input" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
-            </div>
-
-            <div>
-              <label class="text-[11px] font-bold text-slate-600 uppercase">Phone Number *</label>
-              <div class="mt-1 flex items-center border border-slate-300 rounded-xl overflow-hidden focus-within:border-indigo-600 bg-slate-50 focus-within:bg-white">
-                <span class="px-3 py-2.5 text-sm font-extrabold text-slate-700 bg-slate-100 border-r border-slate-200">+91</span>
-                <input id="auth-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
-              </div>
-            </div>
-            <div id="recaptcha-container"></div>
-            <button id="auth-send-otp-btn" onclick="firebaseSendOTP()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-              Send OTP & Continue
-            </button>
-          </div>
-
-          <div id="auth-otp-step" class="hidden space-y-3">
-            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex items-center justify-between text-xs">
-              <span class="text-indigo-800 font-semibold">Hi <b id="auth-otp-name-lbl">User</b>, OTP sent to <b id="auth-otp-phone-lbl">+91</b></span>
-              <button type="button" onclick="resetPhoneAuthStep()" class="text-indigo-600 font-extrabold hover:underline">Change</button>
-            </div>
-            <div>
-              <label class="text-[11px] font-bold text-slate-600 uppercase">Enter 6-Digit OTP</label>
-              <input id="auth-otp-input" type="text" maxlength="6" inputmode="numeric" placeholder="● ● ● ● ● ●" class="w-full mt-1 px-4 py-3 text-center tracking-[0.4em] text-lg font-extrabold border border-slate-300 rounded-xl outline-none focus:border-indigo-600 bg-slate-50 focus:bg-white" />
-            </div>
-            <button id="auth-verify-otp-btn" onclick="firebaseVerifyOTP()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
-              Verify OTP & Sign In
-            </button>
-          </div>
-        </div>
-
-        <!-- LOGIN WITH PHONE NUMBER & PASSWORD -->
-        <div id="auth-view-login" class="hidden space-y-3.5">
-          <div>
-            <h3 id="login-view-heading" class="text-xl font-extrabold text-slate-900">Login with Phone & Password</h3>
-            <p id="login-view-sub" class="text-xs text-slate-500 mt-0.5">Enter your mobile number & password to login</p>
-          </div>
-
-          <div id="login-name-wrap" class="hidden">
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Your Name</label>
-            <input id="login-fullname" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Full Name *</label>
+            <input id="auth-name-input" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
           </div>
 
           <div>
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Phone Number (or Email)</label>
+            <label class="text-[11px] font-bold text-slate-600 uppercase">Phone Number *</label>
             <div class="mt-1 flex items-center border border-slate-300 rounded-xl overflow-hidden focus-within:border-indigo-600 bg-slate-50 focus-within:bg-white">
               <span class="px-3 py-2.5 text-sm font-extrabold text-slate-700 bg-slate-100 border-r border-slate-200">+91</span>
-              <input id="login-phone-email" type="text" placeholder="10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
+              <input id="auth-phone-input" type="tel" maxlength="10" inputmode="numeric" placeholder="Enter 10-digit mobile number" class="w-full px-3 py-2.5 text-sm font-semibold bg-transparent outline-none" />
             </div>
           </div>
 
-          <div>
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Password</label>
-            <div class="relative mt-1">
-              <input id="login-pass" type="password" placeholder="Enter password (min 6 chars)" class="w-full px-3.5 py-2.5 pr-14 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
-              <button type="button" onclick="togglePassVis('login-pass', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600">Show</button>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between text-xs">
-            <button type="button" id="toggle-create-pass-btn" onclick="toggleCreatePhonePass()" class="font-extrabold text-indigo-600 hover:underline">
-              New? Create Password
-            </button>
-            <button type="button" onclick="switchAuthMode('forgot')" class="font-bold text-slate-500 hover:text-indigo-600 hover:underline">
-              Forgot Password?
-            </button>
-          </div>
-
-          <button id="btn-login-submit" onclick="firebasePhonePassSubmit()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-            Login
+          <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+            Confirm & Open Store →
           </button>
-        </div>
-
-        <!-- FORGOT PASSWORD SUB-VIEW -->
-        <div id="auth-view-forgot" class="hidden space-y-3.5">
-          <div>
-            <button type="button" onclick="switchAuthMode('login')" class="text-xs font-extrabold text-indigo-600 hover:underline mb-2 inline-block">← Back to Login</button>
-            <h3 class="text-xl font-extrabold text-slate-900">Reset Password</h3>
-            <p class="text-xs text-slate-500 mt-0.5">Enter your registered email to receive a password reset link.</p>
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600 uppercase">Registered Email</label>
-            <input id="forgot-email" type="email" placeholder="e.g. rahul@gmail.com" class="w-full mt-1 px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
-          </div>
-          <button id="btn-forgot-submit" onclick="firebaseForgotPassword()" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-            Send Password Reset Link
-          </button>
-        </div>
+        </form>
 
         <!-- Divider -->
         <div class="flex items-center gap-3">
           <div class="flex-1 h-px bg-slate-200"></div>
-          <span class="text-[11px] font-bold text-slate-400 uppercase">OR SIGN IN WITH GOOGLE</span>
+          <span class="text-[11px] font-bold text-slate-400 uppercase">OR</span>
           <div class="flex-1 h-px bg-slate-200"></div>
         </div>
 
-        <!-- OPTION 2: Google Sign-In Button -->
-        <button id="auth-google-btn" onclick="firebaseGoogleLogin()" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-sm transition">
+        <!-- OPTION 2: GOOGLE SIGN-IN -->
+        <button id="auth-google-btn" type="button" onclick="firebaseGoogleLogin()" class="w-full py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-extrabold text-sm flex items-center justify-center gap-2.5 shadow-sm transition">
           <svg class="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
@@ -792,7 +708,6 @@
       return COLOR_MAP[name.trim().toLowerCase()] || '#6366f1';
     }
 
-    // Visual colour preview filter for garment photos when switching colours without separate photos
     function getColorFilterStyle(colorName, isBaseColor) {
       if (!colorName || isBaseColor) return 'none';
       const c = colorName.trim().toLowerCase();
@@ -889,60 +804,53 @@
     let cardSelectedColorIdx = {};
     let checkoutMode = 'direct', directBuyItem = null, checkoutStep = 1;
     let accountReturnTo = null, ordersReturnTo = null, wishlistReturnTo = null, cartReturnTo = null;
-    let isCreatePassMode = false;
 
-    function switchAuthMode(mode) {
-      document.getElementById('auth-error-msg').classList.add('hidden');
-      document.getElementById('auth-success-msg').classList.add('hidden');
-      ['signin', 'login', 'forgot'].forEach(v => document.getElementById(`auth-view-${v}`).classList.toggle('hidden', v !== mode));
-      document.getElementById('auth-tabs-bar').classList.toggle('hidden', mode === 'forgot');
-      ['signin', 'login'].forEach(t => {
-        document.getElementById(`auth-tab-${t}`).className = t === mode
-          ? "py-2.5 rounded-lg bg-indigo-600 text-white shadow-sm transition"
-          : "py-2.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
-      });
-    }
-
-    function toggleCreatePhonePass() {
-      isCreatePassMode = !isCreatePassMode;
-      document.getElementById('login-name-wrap').classList.toggle('hidden', !isCreatePassMode);
-      document.getElementById('login-view-heading').textContent = isCreatePassMode ? "Create Phone & Password" : "Login with Phone & Password";
-      document.getElementById('login-view-sub').textContent = isCreatePassMode ? "Set a password for your phone number" : "Enter your mobile number & password to login";
-      document.getElementById('btn-login-submit').textContent = isCreatePassMode ? "Create Account & Login" : "Login";
-      document.getElementById('toggle-create-pass-btn').textContent = isCreatePassMode ? "Already have password? Login" : "New? Create Password";
-      document.getElementById('auth-error-msg').classList.add('hidden');
-    }
-
-    function togglePassVis(inputId, btn) {
-      const inp = document.getElementById(inputId);
-      inp.type = inp.type === 'password' ? 'text' : 'password';
-      btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+    function isLocallySignedIn() {
+      return localStorage.getItem('mz_signed_in') === 'true' && Boolean(savedCustomer.name) && Boolean(savedCustomer.phone);
     }
 
     function openAuthModal() {
       document.getElementById('auth-error-msg').classList.add('hidden');
-      document.getElementById('auth-success-msg').classList.add('hidden');
+      document.getElementById('auth-name-input').value = savedCustomer.name || '';
+      document.getElementById('auth-phone-input').value = savedCustomer.phone || '';
       document.getElementById('auth-screen-modal').classList.remove('hidden');
     }
 
     function showAuthError(msg) {
-      document.getElementById('auth-success-msg').classList.add('hidden');
       const el = document.getElementById('auth-error-msg');
       el.textContent = msg;
       el.classList.remove('hidden');
     }
 
-    function showAuthSuccess(msg) {
+    // DIRECT SIGN IN: NAME + PHONE NUMBER -> CONFIRM -> OPEN STORE (NO OTP)
+    function confirmNamePhoneSignIn() {
+      const name = document.getElementById('auth-name-input').value.trim();
+      const phone = document.getElementById('auth-phone-input').value.trim();
       document.getElementById('auth-error-msg').classList.add('hidden');
-      const el = document.getElementById('auth-success-msg');
-      el.textContent = msg;
-      el.classList.remove('hidden');
+
+      if (!name) {
+        showAuthError("Please enter your Full Name.");
+        document.getElementById('auth-name-input').focus();
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        showAuthError("Please enter a valid 10-digit Phone Number.");
+        document.getElementById('auth-phone-input').focus();
+        return;
+      }
+
+      savedCustomer.name = name;
+      savedCustomer.phone = phone;
+      localStorage.setItem('mz_signed_in', 'true');
+      saveAllData();
+      syncAccountUI();
+      document.getElementById('auth-screen-modal').classList.add('hidden');
+      showToast(`Welcome, ${name}! ✦`);
     }
 
-    function resetPhoneAuthStep() {
-      document.getElementById('auth-phone-step').classList.remove('hidden');
-      document.getElementById('auth-otp-step').classList.add('hidden');
-      document.getElementById('auth-error-msg').classList.add('hidden');
+    // Immediate check on page load so returning Name+Phone users don't see flicker
+    if (isLocallySignedIn()) {
+      document.getElementById('auth-screen-modal').classList.add('hidden');
     }
 
     function closeAllTopScreens() {
@@ -1230,20 +1138,21 @@
       const firstName = authName.split(' ')[0];
       document.getElementById('header-account-name').textContent = firstName;
       document.getElementById('acc-display-name').textContent = `Hey! ${authName}`;
-      if (currentAuthUser) {
-        const displayContact = currentAuthUser.phoneNumber || (currentAuthUser.email && currentAuthUser.email.endsWith('@mzfashion.app') ? '+' + currentAuthUser.email.split('@')[0] : currentAuthUser.email) || 'Signed In';
-        document.getElementById('acc-display-phone').textContent = displayContact;
-        if (currentAuthUser.photoURL) {
-          document.getElementById('acc-avatar-img').src = currentAuthUser.photoURL;
-          document.getElementById('acc-avatar-img').classList.remove('hidden');
-          document.getElementById('acc-avatar-fallback').classList.add('hidden');
-        } else {
-          document.getElementById('acc-avatar-img').classList.add('hidden');
-          document.getElementById('acc-avatar-fallback').classList.remove('hidden');
-          document.getElementById('acc-avatar-fallback').textContent = firstName.charAt(0).toUpperCase();
-        }
-        document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="firebaseLogout()" class="text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">Logout</button>`;
+
+      const displayContact = currentAuthUser?.email || (savedCustomer.phone ? `+91 ${savedCustomer.phone}` : 'Signed In');
+      document.getElementById('acc-display-phone').textContent = displayContact;
+
+      if (currentAuthUser?.photoURL) {
+        document.getElementById('acc-avatar-img').src = currentAuthUser.photoURL;
+        document.getElementById('acc-avatar-img').classList.remove('hidden');
+        document.getElementById('acc-avatar-fallback').classList.add('hidden');
+      } else {
+        document.getElementById('acc-avatar-img').classList.add('hidden');
+        document.getElementById('acc-avatar-fallback').classList.remove('hidden');
+        document.getElementById('acc-avatar-fallback').textContent = firstName.charAt(0).toUpperCase();
       }
+      document.getElementById('acc-auth-action-wrap').innerHTML = `<button onclick="firebaseLogout()" class="text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-lg">Logout</button>`;
+
       document.getElementById('acc-orders-sub').textContent = `${orders.length} order${orders.length !== 1 ? 's' : ''} placed`;
       document.getElementById('acc-wish-sub').textContent = `${wishlist.length} saved item${wishlist.length !== 1 ? 's' : ''}`;
       const cartQty = cart.reduce((s, i) => s + i.qty, 0);
@@ -1521,7 +1430,7 @@
       const orderItems = checkoutMode === 'direct' ? [{ ...directBuyItem }] : [...cart];
       const totalAmt = orderItems.reduce((s, i) => s + i.price * i.qty, 0), advancePaid = isCOD ? Math.round(totalAmt * 0.30) : totalAmt, codDue = isCOD ? (totalAmt - advancePaid) : 0;
       const orderId = "MZ-" + Math.floor(1000 + Math.random() * 9000);
-      const newOrder = { id: orderId, uid: currentAuthUser ? currentAuthUser.uid : 'guest', createdAt: Date.now(), date: new Date().toLocaleString(), customer: { name, phone, state, pincode, address }, payment: payMethod, utr: utr.toUpperCase(), advancePaid, codDue, items: orderItems, total: totalAmt, status: "Pending" };
+      const newOrder = { id: orderId, uid: currentAuthUser ? currentAuthUser.uid : 'phone-' + phone, createdAt: Date.now(), date: new Date().toLocaleString(), customer: { name, phone, state, pincode, address }, payment: payMethod, utr: utr.toUpperCase(), advancePaid, codDue, items: orderItems, total: totalAmt, status: "Pending" };
 
       orders.unshift(newOrder);
       if (checkoutMode === 'cart') { cart = []; updateCartUI(); }
@@ -1678,15 +1587,13 @@
     if (sharedProdId) openProductModal(sharedProdId);
   </script>
 
-  <!-- ==================== FIREBASE SDK (AUTH + ANALYTICS + FIRESTORE) ==================== -->
+  <!-- ==================== FIREBASE SDK (GOOGLE AUTH + ANALYTICS + FIRESTORE) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
     import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-analytics.js";
     import {
       getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
-      GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
-      RecaptchaVerifier, signInWithPhoneNumber,
-      signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, signOut
+      GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut
     } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
     import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
@@ -1708,11 +1615,6 @@
     const googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-    let confirmationResultRef = null;
-    let recaptchaVerifierRef = null;
-    let pendingAuthName = "";
-    let pendingAuthPhone = "";
-
     setPersistence(auth, browserLocalPersistence)
       .then(() => getRedirectResult(auth))
       .then((res) => { if (res && res.user && analytics) logEvent(analytics, 'login', { method: 'Google' }); })
@@ -1727,141 +1629,16 @@
       if (user) {
         if (!savedCustomer.name && user.displayName) savedCustomer.name = user.displayName;
         if (!savedCustomer.phone && user.phoneNumber) savedCustomer.phone = user.phoneNumber.replace('+91', '');
-        if (!savedCustomer.phone && user.email && user.email.endsWith('@mzfashion.app')) {
-          savedCustomer.phone = user.email.split('@')[0].replace(/^91/, '');
-        }
         saveAllData();
         document.getElementById('auth-screen-modal').classList.add('hidden');
-        showToast(`Welcome, ${user.displayName || savedCustomer.name || savedCustomer.phone || user.email || 'Shopper'}! ✦`);
+        showToast(`Welcome, ${user.displayName || savedCustomer.name || user.email || 'Shopper'}! ✦`);
+      } else if (isLocallySignedIn()) {
+        document.getElementById('auth-screen-modal').classList.add('hidden');
       } else {
         document.getElementById('auth-screen-modal').classList.remove('hidden');
       }
       syncAccountUI();
     });
-
-    // OPTION 1: SIGN IN WITH NAME & PHONE NUMBER OTP
-    window.firebaseSendOTP = async function () {
-      const name = document.getElementById('auth-name-input').value.trim();
-      const phone = document.getElementById('auth-phone-input').value.trim();
-      if (!name) { showAuthError("Apna Full Name daalein."); return; }
-      if (!/^\d{10}$/.test(phone)) { showAuthError("10-digit mobile number daalein."); return; }
-
-      pendingAuthName = name;
-      pendingAuthPhone = phone;
-
-      const btn = document.getElementById('auth-send-otp-btn');
-      btn.disabled = true; btn.textContent = "Sending OTP...";
-      document.getElementById('auth-error-msg').classList.add('hidden');
-      try {
-        if (!recaptchaVerifierRef) recaptchaVerifierRef = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-        const fullPhone = `+91${phone}`;
-        confirmationResultRef = await signInWithPhoneNumber(auth, fullPhone, recaptchaVerifierRef);
-        document.getElementById('auth-otp-name-lbl').textContent = name;
-        document.getElementById('auth-otp-phone-lbl').textContent = fullPhone;
-        document.getElementById('auth-phone-step').classList.add('hidden');
-        document.getElementById('auth-otp-step').classList.remove('hidden');
-        showToast("OTP Sent!");
-      } catch (err) {
-        console.error(err);
-        if (err.code === 'auth/billing-not-enabled') {
-          showAuthError("Firebase Free plan par SMS OTP ke liye Console > Phone > Test Phone Numbers add karein, ya Google / Login (Password) use karein.");
-        } else if (err.code === 'auth/unauthorized-domain') {
-          showAuthError(`Domain "${window.location.hostname}" Authorized Domains me add karein.`);
-        } else {
-          showAuthError(err.message || "OTP send fail ho gaya.");
-        }
-        if (recaptchaVerifierRef) { try { recaptchaVerifierRef.clear(); } catch (_) {} recaptchaVerifierRef = null; }
-      } finally { btn.disabled = false; btn.textContent = "Send OTP & Continue"; }
-    };
-
-    window.firebaseVerifyOTP = async function () {
-      const code = document.getElementById('auth-otp-input').value.trim();
-      if (!/^\d{6}$/.test(code)) { showAuthError("6-digit OTP daalein."); return; }
-      if (!confirmationResultRef) return;
-      const btn = document.getElementById('auth-verify-otp-btn');
-      btn.disabled = true; btn.textContent = "Verifying...";
-      try {
-        const cred = await confirmationResultRef.confirm(code);
-        if (pendingAuthName) {
-          await updateProfile(cred.user, { displayName: pendingAuthName });
-          savedCustomer.name = pendingAuthName;
-        }
-        if (pendingAuthPhone) savedCustomer.phone = pendingAuthPhone;
-        saveAllData();
-        syncAccountUI();
-        if (analytics) logEvent(analytics, 'login', { method: 'Phone_OTP' });
-        resetPhoneAuthStep();
-      } catch (err) {
-        showAuthError("Galat OTP hai. Dobara check karein.");
-      } finally { btn.disabled = false; btn.textContent = "Verify OTP & Sign In"; }
-    };
-
-    // LOGIN (OR CREATE) WITH PHONE NUMBER & PASSWORD
-    window.firebasePhonePassSubmit = async function () {
-      const rawInput = document.getElementById('login-phone-email').value.trim();
-      const pass = document.getElementById('login-pass').value;
-      const fullName = document.getElementById('login-fullname').value.trim();
-
-      let internalEmail = "";
-      let cleanPhone = "";
-      if (/^\d{10}$/.test(rawInput)) {
-        cleanPhone = rawInput;
-        internalEmail = `91${rawInput}@mzfashion.app`;
-      } else if (rawInput.includes('@')) {
-        internalEmail = rawInput;
-      } else {
-        showAuthError("Valid 10-digit Phone Number (ya Email) daalein.");
-        return;
-      }
-      if (pass.length < 6) { showAuthError("Password kam se kam 6 characters ka hona chahiye."); return; }
-
-      const btn = document.getElementById('btn-login-submit');
-      btn.disabled = true;
-      btn.textContent = isCreatePassMode ? "Creating..." : "Logging in...";
-      document.getElementById('auth-error-msg').classList.add('hidden');
-
-      try {
-        if (isCreatePassMode) {
-          if (!fullName) { showAuthError("Apna naam daalein."); btn.disabled = false; btn.textContent = "Create Account & Login"; return; }
-          const cred = await createUserWithEmailAndPassword(auth, internalEmail, pass);
-          await updateProfile(cred.user, { displayName: fullName });
-          savedCustomer.name = fullName;
-          if (cleanPhone) savedCustomer.phone = cleanPhone;
-          saveAllData();
-          if (analytics) logEvent(analytics, 'sign_up', { method: 'Phone_Password' });
-        } else {
-          await signInWithEmailAndPassword(auth, internalEmail, pass);
-          if (cleanPhone) { savedCustomer.phone = cleanPhone; saveAllData(); }
-          if (analytics) logEvent(analytics, 'login', { method: 'Phone_Password' });
-        }
-      } catch (err) {
-        console.error(err);
-        if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-          showAuthError("Number ya Password galat hai. Agar pehli baar aa rahe hain toh 'New? Create Password' par click karein.");
-        } else if (err.code === 'auth/email-already-in-use') {
-          showAuthError("Ye phone number pehle se registered hai. Login karein.");
-        } else {
-          showAuthError(err.message || "Login failed.");
-        }
-      } finally {
-        btn.disabled = false;
-        btn.textContent = isCreatePassMode ? "Create Account & Login" : "Login";
-      }
-    };
-
-    // FORGOT PASSWORD
-    window.firebaseForgotPassword = async function () {
-      const email = document.getElementById('forgot-email').value.trim();
-      if (!email || !email.includes('@')) { showAuthError("Apna registered Email address daalein."); return; }
-      const btn = document.getElementById('btn-forgot-submit');
-      btn.disabled = true; btn.textContent = "Sending...";
-      try {
-        await sendPasswordResetEmail(auth, email);
-        showAuthSuccess(`Password reset link ${email} par bhej diya gaya hai!`);
-      } catch (err) {
-        showAuthError(err.message || "Reset link send nahi ho paya.");
-      } finally { btn.disabled = false; btn.textContent = "Send Password Reset Link"; }
-    };
 
     // OPTION 2: GOOGLE LOGIN (Popup + Mobile Redirect Fallback)
     window.firebaseGoogleLogin = async function () {
@@ -1886,8 +1663,14 @@
     };
 
     window.firebaseLogout = async function () {
-      try { await signOut(auth); closeAllTopScreens(); switchAuthMode('signin'); openAuthModal(); showToast("Logged out"); }
-      catch (e) {}
+      try {
+        localStorage.removeItem('mz_signed_in');
+        if (auth.currentUser) await signOut(auth);
+        currentAuthUser = null;
+        closeAllTopScreens();
+        openAuthModal();
+        showToast("Logged out");
+      } catch (e) {}
     };
 
     // FIRESTORE SYNC
