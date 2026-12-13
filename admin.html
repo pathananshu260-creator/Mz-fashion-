@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MZ FASHION | Owner Admin Panel</title>
+  <title>MZ FASHION | Seller Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -19,14 +19,14 @@
     <span id="toast-msg">Saved!</span>
   </div>
 
-  <!-- ==================== ADMIN LOCK SCREEN ==================== -->
+  <!-- ==================== 1. ADMIN LOCK SCREEN ==================== -->
   <div id="admin-lock-screen" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-5 text-center animate-fadeIn">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-2xl shadow-lg">MZ</div>
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Owner Access</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-1.5">MZ FASHION Admin</h1>
-        <p class="text-xs text-slate-500 mt-1">Apni shop ke clothes, orders aur Razorpay / UPI settings manage karne ke liye PIN daalein.</p>
+        <p class="text-xs text-slate-500 mt-1">Clothes, orders aur Razorpay / UPI settings manage karne ke liye PIN daalein.</p>
       </div>
 
       <p id="lock-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 p-2 rounded-xl"></p>
@@ -40,311 +40,460 @@
     </div>
   </div>
 
-  <!-- ==================== ADMIN TOP HEADER ==================== -->
-  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-base shadow">MZ</div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight">MZ FASHION Admin Panel</h1>
-            <span class="px-2 py-0.5 rounded bg-rose-500 text-[10px] font-extrabold">OWNER</span>
-          </div>
-          <p id="firebase-status-lbl" class="text-[11px] text-emerald-400 font-semibold">● Firebase Live Sync Connected (mz-fashion-be292)</p>
-        </div>
-      </div>
-
-      <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold flex items-center gap-1.5">
-        🔒 Lock Panel
-      </button>
-    </div>
-  </header>
-
-  <!-- ==================== MAIN DASHBOARD ==================== -->
-  <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5">
-
-    <!-- Quick Summary Stats Cards -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-[11px] font-bold text-slate-400 uppercase">Total Clothes</p>
-        <p id="stat-products" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-        <p class="text-[11px] text-indigo-600 font-semibold mt-0.5">Store Inventory</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-[11px] font-bold text-slate-400 uppercase">Total Orders</p>
-        <p id="stat-orders" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
-        <p id="stat-pending" class="text-[11px] text-amber-600 font-bold mt-0.5">0 Pending</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-[11px] font-bold text-slate-400 uppercase">Total Order Value</p>
-        <p id="stat-revenue" class="text-2xl font-extrabold text-slate-900 mt-1">₹0</p>
-        <p class="text-[11px] text-emerald-600 font-semibold mt-0.5">All Orders Total</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-        <p class="text-[11px] font-bold text-slate-400 uppercase">Advance / Online Received</p>
-        <p id="stat-advance" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</p>
-        <p class="text-[11px] text-slate-500 font-semibold mt-0.5">20% COD Adv + Full UPI</p>
-      </div>
-    </section>
-
-    <!-- Navigation Tabs -->
-    <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-3 gap-2">
-      <button onclick="switchAdminTab('products')" id="tab-btn-products" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow transition">
-        👕 Clothes & Pics
-      </button>
-      <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
-        📦 Orders (<span id="tab-order-count">0</span>)
-      </button>
-      <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
-        💳 Razorpay & UPI
-      </button>
-    </div>
-
-    <!-- ==================== TAB 1: CLOTHES & DIRECT PIC UPLOAD ==================== -->
-    <section id="admin-tab-products" class="space-y-5">
-
-      <!-- Add / Edit Cloth Form -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+  <!-- ==================== 2. MAIN DASHBOARD VIEW ==================== -->
+  <div id="main-dashboard-view">
+    <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-base shadow">MZ</div>
           <div>
-            <h2 id="form-heading" class="text-base sm:text-lg font-extrabold text-slate-900">+ Naya Cloth Add Karein</h2>
-            <p class="text-xs text-slate-500">Neeche details bharein aur seedha phone/PC se pics upload karein.</p>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight">MZ FASHION Seller Panel</h1>
+              <span class="px-2 py-0.5 rounded bg-rose-500 text-[10px] font-extrabold">OWNER</span>
+            </div>
+            <p id="firebase-status-lbl" class="text-[11px] text-emerald-400 font-semibold">● Firebase Live Sync Connected (mz-fashion-be292)</p>
           </div>
-          <button type="button" onclick="resetAdminForm()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Reset Form</button>
         </div>
 
-        <input type="hidden" id="edit-product-id" value="" />
+        <div class="flex items-center gap-2">
+          <button onclick="openProductEditor(null)" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow transition">
+            + Add New Cloth
+          </button>
+          <button onclick="lockAdmin()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold">
+            🔒 Lock
+          </button>
+        </div>
+      </div>
+    </header>
 
-        <!-- STEP 1: Basic Info -->
-        <div class="space-y-3">
-          <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">Step 1: Cloth Details (Naam, Price & Size)</p>
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5">
+
+      <!-- Quick Stats -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Total Clothes</p>
+          <p id="stat-products" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p id="stat-instock" class="text-[11px] text-emerald-600 font-semibold mt-0.5">0 In Stock</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Total Orders</p>
+          <p id="stat-orders" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+          <p id="stat-pending" class="text-[11px] text-amber-600 font-bold mt-0.5">0 Pending</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Total Order Value</p>
+          <p id="stat-revenue" class="text-2xl font-extrabold text-slate-900 mt-1">₹0</p>
+          <p class="text-[11px] text-indigo-600 font-semibold mt-0.5">All Orders Combined</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Advance / Online Paid</p>
+          <p id="stat-advance" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</p>
+          <p class="text-[11px] text-slate-500 font-semibold mt-0.5">20% COD Adv + Full UPI</p>
+        </div>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm grid grid-cols-3 gap-2">
+        <button onclick="switchAdminTab('products')" id="tab-btn-products" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow transition">
+          👕 All Clothes (<span id="tab-prod-count">0</span>)
+        </button>
+        <button onclick="switchAdminTab('orders')" id="tab-btn-orders" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
+          📦 Orders (<span id="tab-order-count">0</span>)
+        </button>
+        <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
+          💳 Razorpay & UPI
+        </button>
+      </div>
+
+      <!-- TAB 1: PRODUCTS INVENTORY LIST -->
+      <section id="admin-tab-products" class="space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Store Inventory (Saare Kapde)</h2>
+              <p id="inv-count-lbl" class="text-xs text-slate-500">Kisi bhi product par Edit dabayein uski poori details badalne ke liye.</p>
+            </div>
+            <button onclick="openProductEditor(null)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
+              + Naya Cloth Add Karein
+            </button>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search cloth name, brand, fabric..." class="sm:col-span-6 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600" />
+            <select id="inv-cat-filter" onchange="renderInventory()" class="sm:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600">
+              <option value="ALL">All Categories</option>
+              <option value="Men">Men</option>
+              <option value="Boys">Boys</option>
+              <option value="Men & Boys">Men & Boys</option>
+            </select>
+            <select id="inv-stock-filter" onchange="renderInventory()" class="sm:col-span-3 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600">
+              <option value="ALL">All Stock Status</option>
+              <option value="IN">In Stock Only</option>
+              <option value="OUT">Out of Stock Only</option>
+            </select>
+          </div>
+
+          <!-- Detailed Product Cards Grid -->
+          <div id="admin-product-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ORDERS MANAGEMENT -->
+      <section id="admin-tab-orders" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Customer Orders & Payment Check</h2>
+              <p class="text-xs text-slate-500">Order status change karein, customer ko Call/WhatsApp karein aur 20% Advance / UTR check karein.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search Order ID, Name, Phone, UTR..." class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600" />
+              <select id="order-filter" onchange="renderOrders()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600">
+                <option value="ALL">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Packed">Packed</option>
+                <option value="Shipped">Shipped</option>
+                <option value="Delivered">Delivered</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="admin-orders-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PAYMENT SETTINGS (RAZORPAY + DIRECT UPI & QR) -->
+      <section id="admin-tab-settings" class="hidden space-y-5">
+
+        <!-- Card 1: Razorpay Gateway Setup -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow">R</div>
+              <div>
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Razorpay Payment Gateway</h2>
+                <p class="text-xs text-slate-500">Online Card, UPI, NetBanking & Wallets accept karne ke liye Razorpay add karein.</p>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
+              <input id="setting-rzp-enabled" type="checkbox" class="w-4 h-4 accent-blue-600" />
+              <span class="text-xs font-extrabold text-slate-800">Enable Razorpay</span>
+            </label>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="text-xs font-bold text-slate-700">Cloth Name (Kapde ka Naam) *</label>
-              <input id="ap-name" type="text" placeholder="e.g. Men's Slim Fit Cotton Shirt" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+              <label class="text-xs font-bold text-slate-700">Razorpay Key ID *</label>
+              <input id="setting-rzp-key" type="text" placeholder="e.g. rzp_live_xxxxxxxxxxxxxx ya rzp_test_..." class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
             </div>
             <div>
+              <label class="text-xs font-bold text-slate-700">Mode (Test / Live)</label>
+              <select id="setting-rzp-mode" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white">
+                <option value="live">Live Mode (Asli Payments)</option>
+                <option value="test">Test Mode (Testing ke liye)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Business / Shop Display Name</label>
+              <input id="setting-rzp-name" type="text" placeholder="MZ FASHION" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Payment Note (Optional)</label>
+              <input id="setting-rzp-note" type="text" placeholder="e.g. 20% Advance & Full Online" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1">
+            <p class="font-extrabold">💡 Razorpay Key ID kahan se milegi?</p>
+            <p>1. <b>dashboard.razorpay.com</b> par login karein → <b>Account & Settings</b> → <b>API Keys</b> me jayein.</p>
+            <p>2. <b>Generate Key</b> par click karke apni <b>Key ID</b> (<code>rzp_live_...</code>) copy karein aur upar paste karein.</p>
+          </div>
+        </div>
+
+        <!-- Card 2: UPI ID & Direct QR Upload -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-3">
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Direct UPI ID & QR Code Settings</h2>
+            <p class="text-xs text-slate-500">PhonePe, Google Pay, Paytm se 20% Advance aur 100% UPI payment lene ke liye.</p>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-700">Official Shop UPI ID *</label>
+            <input id="setting-upi" type="text" placeholder="e.g. yourname@okicici" class="w-full max-w-md mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white block" />
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+            <label class="w-32 h-32 rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-indigo-600 transition shrink-0">
+              <img id="setting-qr-preview" src="" class="hidden w-full h-full object-contain p-1" />
+              <div id="setting-qr-placeholder" class="text-center p-2">
+                <span class="text-2xl block">📱</span>
+                <span class="text-[10px] font-extrabold text-indigo-600">Upload QR Pic</span>
+              </div>
+              <input id="setting-qr-file" type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
+            </label>
+            <div class="flex-1 text-center sm:text-left space-y-2">
+              <h4 class="text-sm font-extrabold text-slate-800">Custom QR Code Photo (Optional)</h4>
+              <p class="text-xs text-slate-500">Apna PhonePe / GPay / Paytm QR screenshot direct upload karein. Agar QR upload nahi karenge toh upar di gayi UPI ID se auto QR ban jayega.</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <label class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                  📷 Upload QR Pic
+                  <input type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
+                </label>
+                <button type="button" onclick="clearCustomQR()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Remove QR (Use Auto QR)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button onclick="saveAllPaymentSettings()" class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+              ✓ Save Razorpay & UPI Settings
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ==================== 3. DEDICATED FULL-PAGE PRODUCT EDITOR ==================== -->
+  <div id="product-editor-page" class="hidden min-h-screen bg-slate-100 pb-24 animate-fadeIn">
+    <!-- Top Editor Header -->
+    <header class="sticky top-0 z-50 bg-slate-900 text-white shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="closeProductEditor()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-extrabold flex items-center gap-1.5">
+            ← Back
+          </button>
+          <div>
+            <h2 id="editor-page-title" class="text-sm sm:text-lg font-extrabold leading-tight">Edit Cloth Details</h2>
+            <p id="editor-page-sub" class="text-[11px] text-slate-400">Sabhi details change karke Save button dabayein</p>
+          </div>
+        </div>
+        <button onclick="saveProductFromEditor()" class="px-4 sm:px-6 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-extrabold shadow">
+          ✓ Save Changes
+        </button>
+      </div>
+    </header>
+
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <input type="hidden" id="ed-id" value="" />
+
+      <!-- LEFT COLUMN: ALL EDITABLE DETAILS -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- Section A: Basic & Stock Details -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">1. Basic Cloth Information</h3>
+            <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">Required *</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="sm:col-span-2">
+              <label class="text-xs font-bold text-slate-700">Cloth Name (Kapde ka Naam) *</label>
+              <input id="ed-name" type="text" oninput="updateLivePreview()" placeholder="e.g. Men's Classic Slim-Fit Cotton Shirt" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700">Brand / Label Name</label>
+              <input id="ed-brand" type="text" oninput="updateLivePreview()" placeholder="e.g. MZ Classic / Urban Fit" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+            </div>
+
+            <div>
               <label class="text-xs font-bold text-slate-700">Category (Kiske liye hai) *</label>
-              <select id="ap-category" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white">
+              <select id="ed-category" onchange="updateLivePreview()" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white">
                 <option value="Men">Men</option>
                 <option value="Boys">Boys</option>
                 <option value="Men & Boys">Men & Boys</option>
               </select>
             </div>
+
             <div>
-              <label class="text-xs font-bold text-slate-700">Selling Price (Bechne ka Rate ₹) *</label>
-              <input id="ap-price" type="number" placeholder="e.g. 599" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+              <label class="text-xs font-bold text-slate-700">Cloth Type</label>
+              <select id="ed-type" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white">
+                <option value="Shirt">Shirt</option>
+                <option value="T-Shirt">T-Shirt</option>
+                <option value="Hoodie / Sweatshirt">Hoodie / Sweatshirt</option>
+                <option value="Jeans / Trouser">Jeans / Trouser</option>
+                <option value="Jacket">Jacket</option>
+                <option value="Kurta / Ethnic">Kurta / Ethnic</option>
+                <option value="Combo / Track Set">Combo / Track Set</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-xs font-bold text-slate-700">Stock Availability</label>
+              <div class="grid grid-cols-2 gap-2 mt-1">
+                <select id="ed-stock-status" onchange="updateLivePreview()" class="px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold outline-none focus:border-indigo-600">
+                  <option value="IN">In Stock ✓</option>
+                  <option value="OUT">Out of Stock</option>
+                </select>
+                <input id="ed-stock-qty" type="number" min="0" placeholder="Qty (e.g. 25)" class="px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold outline-none focus:border-indigo-600" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section B: Pricing & Discount -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-2.5 flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">2. Price & Discount Details</h3>
+            <span id="ed-discount-badge" class="text-xs font-extrabold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">0% OFF</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-xs font-bold text-slate-700">Selling Price (Customer Price ₹) *</label>
+              <input id="ed-price" type="number" min="1" oninput="updateLivePreview()" placeholder="e.g. 599" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-extrabold text-slate-900 outline-none focus:border-indigo-600 focus:bg-white" />
             </div>
             <div>
               <label class="text-xs font-bold text-slate-700">MRP / Original Price (₹)</label>
-              <input id="ap-mrp" type="number" placeholder="e.g. 1199 (Discount dikhane ke liye)" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+              <input id="ed-mrp" type="number" min="0" oninput="updateLivePreview()" placeholder="e.g. 1199" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-bold text-slate-700 outline-none focus:border-indigo-600 focus:bg-white" />
             </div>
-            <div class="sm:col-span-2">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label class="text-xs font-bold text-slate-700">Available Sizes (Comma lagakar likhein)</label>
-                <div class="flex gap-1.5 text-[10px] font-bold">
-                  <button type="button" onclick="document.getElementById('ap-sizes').value='S, M, L, XL, XXL'" class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 hover:bg-indigo-100">Men Sizes</button>
-                  <button type="button" onclick="document.getElementById('ap-sizes').value='8-9Y, 10-11Y, 12-13Y, 14-15Y'" class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 hover:bg-amber-100">Boys Sizes</button>
-                  <button type="button" onclick="document.getElementById('ap-sizes').value='28, 30, 32, 34, 36'" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100">Jeans Sizes</button>
-                </div>
-              </div>
-              <input id="ap-sizes" type="text" value="S, M, L, XL" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="text-xs font-bold text-slate-700">Description / Fabric Details</label>
-              <textarea id="ap-desc" rows="2" placeholder="e.g. 100% Pure Cotton, comfortable regular fit, machine washable..." class="w-full mt-1 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm outline-none focus:border-indigo-600 focus:bg-white"></textarea>
-            </div>
+          </div>
+
+          <div id="ed-cod-preview-strip" class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex flex-wrap justify-between gap-2 text-xs font-bold text-indigo-900">
+            <span>20% Advance (Pay Now): <b id="ed-adv-calc">₹0</b></span>
+            <span>80% COD (On Delivery): <b id="ed-cod-calc">₹0</b></span>
           </div>
         </div>
 
-        <!-- STEP 2: Main Cloth Photo (Direct Upload Only - NO URL) -->
-        <div class="space-y-2.5 pt-2 border-t border-slate-100">
-          <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">Step 2: Main Cloth Pic (Direct Upload)</p>
+        <!-- Section C: Sizes & Fabric Highlights -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">3. Sizes, Fabric & Description</h3>
+          </div>
+
+          <!-- Interactive Size Chips -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold text-slate-700 block">Tap karke Sizes Select / Remove karein:</label>
+            <div id="ed-size-chips" class="flex flex-wrap gap-1.5"></div>
+            <input id="ed-sizes" type="text" oninput="syncSizeChipsFromInput(); updateLivePreview();" placeholder="S, M, L, XL" class="w-full mt-1 px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600 focus:bg-white" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="text-xs font-bold text-slate-700">Fabric / Material</label>
+              <input id="ed-fabric" type="text" placeholder="e.g. 100% Pure Cotton" class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Fit Type</label>
+              <input id="ed-fit" type="text" placeholder="e.g. Slim Fit / Oversized" class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-700">Wash Care</label>
+              <input id="ed-wash" type="text" placeholder="e.g. Machine Wash" class="w-full mt-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-bold text-slate-700">Full Description (Customer ko product page par dikhega)</label>
+            <textarea id="ed-desc" rows="3" placeholder="Kapde ki quality, stitching, occasion aur comfort ke baare me likhein..." class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm outline-none focus:border-indigo-600 focus:bg-white"></textarea>
+          </div>
+        </div>
+
+        <!-- Section D: Main Photo (Direct Upload Only - NO URL) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+          <div class="border-b border-slate-100 pb-2.5">
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900">4. Main Cloth Photo (Direct Upload)</h3>
+          </div>
+
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-            <label class="w-28 h-36 rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-indigo-600 transition shrink-0 relative">
-              <img id="ap-main-preview" src="" class="hidden w-full h-full object-cover" />
-              <div id="ap-main-placeholder" class="text-center p-2">
+            <label class="w-28 h-36 rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-indigo-600 transition shrink-0">
+              <img id="ed-main-preview" src="" class="hidden w-full h-full object-cover" />
+              <div id="ed-main-placeholder" class="text-center p-2">
                 <span class="text-2xl block">📷</span>
-                <span class="text-[11px] font-extrabold text-indigo-600">Tap to Upload</span>
+                <span class="text-[11px] font-extrabold text-indigo-600">Upload Pic</span>
               </div>
-              <input id="ap-file" type="file" accept="image/*" class="hidden" onchange="handleMainPicUpload(this)" />
+              <input type="file" accept="image/*" class="hidden" onchange="handleEditorMainPic(this)" />
             </label>
             <div class="flex-1 text-center sm:text-left space-y-2">
-              <h4 class="text-sm font-extrabold text-slate-800">Front / Main Photo Upload Karein</h4>
-              <p class="text-xs text-slate-500">Seedha apne phone gallery ya computer se photo select karein. Agar aap neeche colour pics daalte hain aur main pic chhod dete hain, toh pehle colour ki pic automatically main pic ban jayegi.</p>
+              <h4 class="text-sm font-extrabold text-slate-800">Main Display Photo</h4>
+              <p class="text-xs text-slate-500">Phone gallery ya PC se seedha photo upload karein. Agar main photo nahi upload karenge toh pehle colour ki pic automatically main photo ban jayegi.</p>
               <div class="flex flex-wrap justify-center sm:justify-start gap-2">
                 <label class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold cursor-pointer shadow-sm">
-                  📷 Choose Main Pic
-                  <input type="file" accept="image/*" class="hidden" onchange="handleMainPicUpload(this)" />
+                  📷 Change / Upload Main Pic
+                  <input type="file" accept="image/*" class="hidden" onchange="handleEditorMainPic(this)" />
                 </label>
-                <button type="button" id="ap-remove-main-btn" onclick="removeMainPic()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Remove Pic</button>
+                <button type="button" id="ed-remove-main-btn" onclick="removeEditorMainPic()" class="hidden px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Remove</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- STEP 3: Colour Variants Pics (Direct Upload Only - NO URL) -->
-        <div class="space-y-3 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+        <!-- Section E: Flipkart-style Colour Variants Pics (Direct Upload Only - NO URL) -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-              <p class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider">Step 3: Alag-Alag Colour ki Pics Upload Karein (Flipkart Style)</p>
-              <p class="text-[11px] text-slate-500">Customer website par sirf ye pics dikhengi (niche naam nahi dikhega). Ek saath multiple pics bhi upload kar sakte hain.</p>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">5. Alag-Alag Colour ki Pics (Flipkart Style)</h3>
+              <p class="text-xs text-slate-500">Har colour ki pic direct upload karein. Store par sirf pics dikhengi (niche naam nahi).</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <label class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer shadow-sm">
-                📷 Ek Saath Multiple Pics Upload Karein
-                <input type="file" accept="image/*" multiple class="hidden" onchange="handleBulkColorUpload(this)" />
+                📷 Upload Multiple Pics
+                <input type="file" accept="image/*" multiple class="hidden" onchange="handleEditorBulkColorPics(this)" />
               </label>
-              <button type="button" onclick="addColorRow()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">+ Add 1 Row</button>
+              <button type="button" onclick="addEditorColorRow()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold">+ Add 1 Colour</button>
             </div>
           </div>
 
-          <div id="admin-color-rows" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <div id="ed-color-rows" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
 
-        <!-- Save Button -->
-        <div class="pt-3 border-t border-slate-100 flex flex-wrap gap-3">
-          <button onclick="saveProduct()" class="flex-1 sm:flex-none px-8 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow-md transition">
-            ✓ Save Cloth to Store
-          </button>
-          <button type="button" onclick="resetAdminForm()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-            Clear Form
-          </button>
-        </div>
       </div>
 
-      <!-- Inventory List -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900">Store Inventory (Saare Kapde)</h3>
-            <p id="inv-count-lbl" class="text-xs text-slate-500">0 items in store</p>
+      <!-- RIGHT COLUMN: LIVE CUSTOMER CARD PREVIEW -->
+      <div class="lg:col-span-4 space-y-4">
+        <div class="lg:sticky lg:top-20 bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs font-extrabold uppercase text-slate-500">Live Store Preview</span>
+            <span class="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">Customer View</span>
           </div>
-          <input id="inv-search" type="text" oninput="renderInventory()" placeholder="Search cloth name..." class="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600 w-full sm:w-64" />
-        </div>
-        <div id="admin-product-list" class="divide-y divide-slate-100"></div>
-      </div>
-    </section>
 
-    <!-- ==================== TAB 2: FULL DETAILS ORDERS MANAGEMENT ==================== -->
-    <section id="admin-tab-orders" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Customer Orders & Payment Check</h2>
-            <p class="text-xs text-slate-500">Yahan har order ki poori detail (Address, 20% Advance, 80% COD, UTR / Razorpay ID) check aur update karein.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search Order ID, Name, Phone, UTR..." class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600" />
-            <select id="order-filter" onchange="renderOrders()" class="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600">
-              <option value="ALL">All Status</option>
-              <option value="Pending">Pending</option>
-              <option value="Packed">Packed</option>
-              <option value="Shipped">Shipped</option>
-              <option value="Delivered">Delivered</option>
-            </select>
-          </div>
-        </div>
-
-        <div id="admin-orders-list" class="space-y-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 3: PAYMENT SETTINGS (UPI QR + RAZORPAY) ==================== -->
-    <section id="admin-tab-settings" class="hidden space-y-5">
-
-      <!-- Card 1: Razorpay Gateway Setup -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow">R</div>
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Razorpay Payment Gateway</h2>
-              <p class="text-xs text-slate-500">Online Card, UPI, NetBanking & Wallets accept karne ke liye Razorpay add karein.</p>
+          <div class="border border-slate-200 rounded-xl overflow-hidden bg-white max-w-[260px] mx-auto">
+            <div class="aspect-[4/5] bg-slate-100 relative overflow-hidden">
+              <img id="prev-img" src="https://placehold.co/300x380?text=Upload+Pic" class="w-full h-full object-cover" />
+              <span id="prev-out-badge" class="hidden absolute top-2 left-2 bg-rose-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded">OUT OF STOCK</span>
+            </div>
+            <div class="p-3 space-y-1.5">
+              <p id="prev-cat" class="text-[10px] font-bold uppercase text-slate-400">Men</p>
+              <h4 id="prev-name" class="text-sm font-bold text-slate-800 line-clamp-1">Cloth Name</h4>
+              <div id="prev-dots" class="flex items-center gap-1.5 py-0.5"></div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="prev-price" class="text-base font-extrabold text-slate-900">₹0</span>
+                <span id="prev-mrp" class="text-xs text-slate-400 line-through"></span>
+                <span id="prev-disc" class="text-[11px] font-extrabold text-emerald-600"></span>
+              </div>
+              <p id="prev-sizes" class="text-[10px] text-slate-500 font-semibold truncate">Sizes: S, M, L, XL</p>
             </div>
           </div>
-          <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3 py-2 rounded-xl border border-slate-200">
-            <input id="setting-rzp-enabled" type="checkbox" class="w-4 h-4 accent-blue-600" />
-            <span class="text-xs font-extrabold text-slate-800">Enable Razorpay</span>
-          </label>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="text-xs font-bold text-slate-700">Razorpay Key ID *</label>
-            <input id="setting-rzp-key" type="text" placeholder="e.g. rzp_live_xxxxxxxxxxxxxx ya rzp_test_..." class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">Mode (Test / Live)</label>
-            <select id="setting-rzp-mode" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white">
-              <option value="live">Live Mode (Asli Payments)</option>
-              <option value="test">Test Mode (Testing ke liye)</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">Business / Shop Display Name</label>
-            <input id="setting-rzp-name" type="text" placeholder="MZ FASHION" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
-          </div>
-          <div>
-            <label class="text-xs font-bold text-slate-700">Webhook / Secret Note (Optional)</label>
-            <input id="setting-rzp-note" type="text" placeholder="e.g. 20% Advance & Full Online" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
-          </div>
-        </div>
-
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1">
-          <p class="font-extrabold">💡 Razorpay Key ID kahan se milegi?</p>
-          <p>1. <b>dashboard.razorpay.com</b> par login karein → <b>Account & Settings</b> → <b>API Keys</b> me jayein.</p>
-          <p>2. <b>Generate Key</b> par click karke apni <b>Key ID</b> (<code>rzp_live_...</code>) copy karein aur yahan paste karein.</p>
+          <div id="prev-color-thumbs" class="flex flex-wrap justify-center gap-2 pt-1"></div>
         </div>
       </div>
 
-      <!-- Card 2: UPI ID & Direct QR Upload -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="border-b border-slate-100 pb-3">
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Direct UPI ID & QR Code Settings</h2>
-          <p class="text-xs text-slate-500">PhonePe, Google Pay, Paytm se 20% Advance aur 100% UPI payment lene ke liye.</p>
-        </div>
+    </div>
 
-        <div>
-          <label class="text-xs font-bold text-slate-700">Official Shop UPI ID *</label>
-          <input id="setting-upi" type="text" placeholder="e.g. yourname@okicici" class="w-full max-w-md mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white block" />
+    <!-- Bottom Sticky Save Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button onclick="closeProductEditor()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold">← Cancel</button>
+          <button id="ed-delete-btn" onclick="deleteFromEditor()" class="hidden px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs sm:text-sm font-bold">🗑️ Delete</button>
         </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-          <label class="w-32 h-32 rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-indigo-600 transition shrink-0">
-            <img id="setting-qr-preview" src="" class="hidden w-full h-full object-contain p-1" />
-            <div id="setting-qr-placeholder" class="text-center p-2">
-              <span class="text-2xl block">📱</span>
-              <span class="text-[10px] font-extrabold text-indigo-600">Upload QR Pic</span>
-            </div>
-            <input id="setting-qr-file" type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
-          </label>
-          <div class="flex-1 text-center sm:text-left space-y-2">
-            <h4 class="text-sm font-extrabold text-slate-800">Custom QR Code Photo (Optional)</h4>
-            <p class="text-xs text-slate-500">Apna PhonePe / GPay / Paytm QR screenshot direct upload karein. Agar QR upload nahi karenge toh upar di gayi UPI ID se auto QR ban jayega.</p>
-            <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-              <label class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
-                📷 Upload QR Pic
-                <input type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
-              </label>
-              <button type="button" onclick="clearCustomQR()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Remove QR (Use Auto QR)</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-2">
-          <button onclick="saveAllPaymentSettings()" class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-            ✓ Save Razorpay & UPI Settings
-          </button>
-        </div>
+        <button onclick="saveProductFromEditor()" class="px-6 sm:px-10 py-2.5 sm:py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition">
+          ✓ Save Full Details
+        </button>
       </div>
-
-    </section>
-
-  </main>
+    </div>
+  </div>
 
   <!-- ==================== ADMIN JAVASCRIPT ==================== -->
   <script>
+    const QUICK_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "8-9Y", "10-11Y", "12-13Y", "14-15Y", "28", "30", "32", "34", "36"];
     const COLOR_MAP = {
       'original': '#334155', 'black': '#111827', 'white': '#f8fafc', 'navy': '#1e3a8a',
       'navy blue': '#1e3a8a', 'blue': '#2563eb', 'sky blue': '#38bdf8', 'olive': '#4d7c0f',
@@ -371,11 +520,8 @@
       razorpayNote: ""
     };
 
-    let adminMainImg = "";
-    let adminColorDrafts = [
-      { name: "Style 1", hex: "#334155", img: "" },
-      { name: "Style 2", hex: "#111827", img: "" }
-    ];
+    let editorMainImg = "";
+    let editorColorDrafts = [];
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -416,7 +562,6 @@
       document.getElementById('admin-lock-screen').classList.add('hidden');
     }
 
-    // Compress uploaded image directly
     function compressImage(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -424,7 +569,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 520;
+            const maxDim = 500;
             let w = img.width, h = img.height;
             if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
             else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
@@ -450,23 +595,176 @@
     // Dashboard Stats
     function updateStats() {
       document.getElementById('stat-products').textContent = products.length;
+      document.getElementById('tab-prod-count').textContent = products.length;
+      const inStockCount = products.filter(p => p.inStock !== false).length;
+      document.getElementById('stat-instock').textContent = `${inStockCount} In Stock`;
+
       document.getElementById('stat-orders').textContent = orders.length;
       document.getElementById('tab-order-count').textContent = orders.length;
       const pendingCount = orders.filter(o => (o.status || 'Pending') === 'Pending').length;
       document.getElementById('stat-pending').textContent = `${pendingCount} Pending`;
+
       const totalRev = orders.reduce((sum, o) => sum + Number(o.total || 0), 0);
       const totalAdv = orders.reduce((sum, o) => sum + Number(o.advancePaid !== undefined ? o.advancePaid : (o.total || 0)), 0);
       document.getElementById('stat-revenue').textContent = `₹${totalRev}`;
       document.getElementById('stat-advance').textContent = `₹${totalAdv}`;
     }
 
-    // Main Pic Upload
-    function updateMainPreviewUI() {
-      const img = document.getElementById('ap-main-preview');
-      const ph = document.getElementById('ap-main-placeholder');
-      const rm = document.getElementById('ap-remove-main-btn');
-      if (adminMainImg) {
-        img.src = adminMainImg;
+    // ==================== INVENTORY LIST ====================
+    function renderInventory() {
+      const q = (document.getElementById('inv-search').value || "").toLowerCase();
+      const catFilter = document.getElementById('inv-cat-filter').value;
+      const stockFilter = document.getElementById('inv-stock-filter').value;
+
+      const filtered = products.filter(p => {
+        const text = `${p.name} ${p.brand || ''} ${p.fabric || ''} ${p.category || ''}`.toLowerCase();
+        const catOk = catFilter === 'ALL' || p.category === catFilter;
+        const isIn = p.inStock !== false;
+        const stockOk = stockFilter === 'ALL' || (stockFilter === 'IN' ? isIn : !isIn);
+        return text.includes(q) && catOk && stockOk;
+      });
+
+      const list = document.getElementById('admin-product-list');
+      if (!filtered.length) {
+        list.innerHTML = `<div class="md:col-span-2 text-center py-12 text-slate-400">
+          <p class="text-4xl mb-2">👕</p>
+          <p class="text-sm font-bold text-slate-600">Koi cloth nahi mila</p>
+          <button onclick="openProductEditor(null)" class="mt-3 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">+ Add New Cloth</button>
+        </div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(p => {
+        const disc = p.mrp > p.price ? Math.round(((p.mrp - p.price) / p.mrp) * 100) : 0;
+        const isIn = p.inStock !== false;
+        const colorThumbs = (p.colors || []).filter(c => c.img).slice(0, 5).map(c =>
+          `<img src="${c.img}" class="w-7 h-8 rounded-md object-cover border border-slate-200" />`
+        ).join('');
+
+        return `
+        <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 hover:bg-white hover:shadow-md transition flex gap-3.5">
+          <img src="${p.img}" onerror="this.src='https://placehold.co/140x180?text=MZ'" class="w-20 h-24 sm:w-24 sm:h-28 object-cover rounded-xl bg-slate-200 border border-slate-200 shrink-0" />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">${p.category}${p.subCategory ? ' • ' + p.subCategory : ''}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${isIn ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                  ${isIn ? `In Stock${p.stockQty ? ' (' + p.stockQty + ')' : ''}` : 'Out of Stock'}
+                </span>
+              </div>
+              <h4 class="text-sm font-extrabold text-slate-900 line-clamp-1">${p.name}</h4>
+              <div class="flex flex-wrap items-baseline gap-1.5">
+                <span class="text-base font-extrabold text-slate-900">₹${p.price}</span>
+                ${p.mrp > p.price ? `<span class="text-xs text-slate-400 line-through">₹${p.mrp}</span>` : ''}
+                ${disc > 0 ? `<span class="text-[10px] font-extrabold text-emerald-600">${disc}% OFF</span>` : ''}
+              </div>
+              <p class="text-[11px] text-slate-500 truncate">Sizes: <b>${(p.sizes || []).join(', ')}</b></p>
+              ${colorThumbs ? `<div class="flex items-center gap-1 pt-1">${colorThumbs}</div>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 pt-2.5">
+              <button onclick="openProductEditor('${p.id}')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">
+                ✏️ Edit Full Details
+              </button>
+              <button onclick="deleteProduct('${p.id}')" class="py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-extrabold transition">
+                🗑️
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // ==================== DEDICATED FULL-PAGE PRODUCT EDITOR ====================
+    function openProductEditor(productId) {
+      document.getElementById('main-dashboard-view').classList.add('hidden');
+      document.getElementById('product-editor-page').classList.remove('hidden');
+
+      if (productId) {
+        const p = products.find(x => x.id === productId);
+        if (!p) { closeProductEditor(); return; }
+        document.getElementById('editor-page-title').textContent = `Edit: ${p.name}`;
+        document.getElementById('editor-page-sub').textContent = `Product ID: ${p.id}`;
+        document.getElementById('ed-id').value = p.id;
+        document.getElementById('ed-name').value = p.name || '';
+        document.getElementById('ed-brand').value = p.brand || '';
+        document.getElementById('ed-category').value = ['Men', 'Boys', 'Men & Boys'].includes(p.category) ? p.category : 'Men';
+        document.getElementById('ed-type').value = p.subCategory || 'Shirt';
+        document.getElementById('ed-stock-status').value = p.inStock === false ? 'OUT' : 'IN';
+        document.getElementById('ed-stock-qty').value = p.stockQty || '';
+        document.getElementById('ed-price').value = p.price || '';
+        document.getElementById('ed-mrp').value = p.mrp || '';
+        document.getElementById('ed-sizes').value = (p.sizes || ['S', 'M', 'L', 'XL']).join(', ');
+        document.getElementById('ed-fabric').value = p.fabric || '';
+        document.getElementById('ed-fit').value = p.fit || '';
+        document.getElementById('ed-wash').value = p.washCare || '';
+        document.getElementById('ed-desc').value = p.desc || '';
+        editorMainImg = p.img || '';
+        editorColorDrafts = (p.colors && p.colors.length ? p.colors : [{ name: "Style 1", hex: "#334155", img: p.img || '' }]).map((c, i) => ({
+          name: c.name || `Style ${i + 1}`,
+          hex: c.hex || getColorHex(c.name || ''),
+          img: c.img || ''
+        }));
+        document.getElementById('ed-delete-btn').classList.remove('hidden');
+      } else {
+        document.getElementById('editor-page-title').textContent = "+ Add New Cloth";
+        document.getElementById('editor-page-sub').textContent = "Naya product store me add karein";
+        document.getElementById('ed-id').value = '';
+        ['ed-name', 'ed-brand', 'ed-stock-qty', 'ed-price', 'ed-mrp', 'ed-fabric', 'ed-fit', 'ed-wash', 'ed-desc'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('ed-category').value = 'Men';
+        document.getElementById('ed-type').value = 'Shirt';
+        document.getElementById('ed-stock-status').value = 'IN';
+        document.getElementById('ed-sizes').value = 'S, M, L, XL';
+        editorMainImg = '';
+        editorColorDrafts = [
+          { name: "Style 1", hex: "#334155", img: "" },
+          { name: "Style 2", hex: "#111827", img: "" }
+        ];
+        document.getElementById('ed-delete-btn').classList.add('hidden');
+      }
+
+      updateEditorMainPreview();
+      syncSizeChipsFromInput();
+      renderEditorColorRows();
+      updateLivePreview();
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function closeProductEditor() {
+      document.getElementById('product-editor-page').classList.add('hidden');
+      document.getElementById('main-dashboard-view').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    // Size Chips Toggle
+    function getSelectedSizesArray() {
+      return document.getElementById('ed-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    function syncSizeChipsFromInput() {
+      const current = getSelectedSizesArray();
+      document.getElementById('ed-size-chips').innerHTML = QUICK_SIZES.map(sz => {
+        const active = current.includes(sz);
+        return `<button type="button" onclick="toggleSizeChip('${sz}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold border transition ${active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 text-slate-600 border-slate-300 hover:border-indigo-500'}">${sz}</button>`;
+      }).join('');
+    }
+
+    function toggleSizeChip(sz) {
+      let current = getSelectedSizesArray();
+      if (current.includes(sz)) current = current.filter(x => x !== sz);
+      else current.push(sz);
+      document.getElementById('ed-sizes').value = current.join(', ');
+      syncSizeChipsFromInput();
+      updateLivePreview();
+    }
+
+    // Main Pic Upload in Editor
+    function updateEditorMainPreview() {
+      const img = document.getElementById('ed-main-preview');
+      const ph = document.getElementById('ed-main-placeholder');
+      const rm = document.getElementById('ed-remove-main-btn');
+      if (editorMainImg) {
+        img.src = editorMainImg;
         img.classList.remove('hidden');
         ph.classList.add('hidden');
         rm.classList.remove('hidden');
@@ -478,110 +776,155 @@
       }
     }
 
-    async function handleMainPicUpload(input) {
+    async function handleEditorMainPic(input) {
       if (input.files && input.files[0]) {
-        adminMainImg = await compressImage(input.files[0]);
-        updateMainPreviewUI();
+        editorMainImg = await compressImage(input.files[0]);
+        updateEditorMainPreview();
+        updateLivePreview();
         showToast("Main photo uploaded!");
         input.value = '';
       }
     }
 
-    function removeMainPic() {
-      adminMainImg = "";
-      updateMainPreviewUI();
+    function removeEditorMainPic() {
+      editorMainImg = '';
+      updateEditorMainPreview();
+      updateLivePreview();
     }
 
-    // Colour Pics Direct Upload
-    async function handleBulkColorUpload(input) {
+    // Colour Pics in Editor
+    async function handleEditorBulkColorPics(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
-      if (adminColorDrafts.every(c => !c.img)) adminColorDrafts = [];
+      if (editorColorDrafts.every(c => !c.img)) editorColorDrafts = [];
 
       for (const f of files) {
         const pic = await compressImage(f);
-        adminColorDrafts.push({
-          name: `Style ${adminColorDrafts.length + 1}`,
-          hex: "#334155",
-          img: pic
-        });
+        editorColorDrafts.push({ name: `Style ${editorColorDrafts.length + 1}`, hex: "#334155", img: pic });
       }
-      if (!adminMainImg && adminColorDrafts[0]?.img) {
-        adminMainImg = adminColorDrafts[0].img;
-        updateMainPreviewUI();
+      if (!editorMainImg && editorColorDrafts[0]?.img) {
+        editorMainImg = editorColorDrafts[0].img;
+        updateEditorMainPreview();
       }
       input.value = "";
-      renderColorRows();
-      showToast(`${files.length} colour pic${files.length > 1 ? 's' : ''} uploaded!`);
+      renderEditorColorRows();
+      updateLivePreview();
+      showToast(`${files.length} colour pic${files.length > 1 ? 's' : ''} added!`);
     }
 
-    function addColorRow() {
-      adminColorDrafts.push({ name: `Style ${adminColorDrafts.length + 1}`, hex: "#1e3a8a", img: "" });
-      renderColorRows();
+    function addEditorColorRow() {
+      editorColorDrafts.push({ name: `Style ${editorColorDrafts.length + 1}`, hex: "#1e3a8a", img: "" });
+      renderEditorColorRows();
+      updateLivePreview();
     }
 
-    function removeColorRow(idx) {
-      adminColorDrafts.splice(idx, 1);
-      renderColorRows();
+    function removeEditorColorRow(idx) {
+      editorColorDrafts.splice(idx, 1);
+      renderEditorColorRows();
+      updateLivePreview();
     }
 
-    async function handleSingleColorUpload(idx, input) {
+    async function handleEditorSingleColorPic(idx, input) {
       if (input.files && input.files[0]) {
-        adminColorDrafts[idx].img = await compressImage(input.files[0]);
-        if (!adminMainImg) {
-          adminMainImg = adminColorDrafts[idx].img;
-          updateMainPreviewUI();
+        editorColorDrafts[idx].img = await compressImage(input.files[0]);
+        if (!editorMainImg) {
+          editorMainImg = editorColorDrafts[idx].img;
+          updateEditorMainPreview();
         }
-        renderColorRows();
+        renderEditorColorRows();
+        updateLivePreview();
         showToast("Colour pic uploaded!");
         input.value = "";
       }
     }
 
-    function renderColorRows() {
-      const box = document.getElementById('admin-color-rows');
-      if (!adminColorDrafts.length) {
-        adminColorDrafts = [{ name: "Style 1", hex: "#334155", img: "" }];
+    function renderEditorColorRows() {
+      const box = document.getElementById('ed-color-rows');
+      if (!editorColorDrafts.length) {
+        editorColorDrafts = [{ name: "Style 1", hex: "#334155", img: "" }];
       }
-      box.innerHTML = adminColorDrafts.map((c, idx) => `
+      box.innerHTML = editorColorDrafts.map((c, idx) => `
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center gap-3">
           <label class="w-16 h-20 rounded-xl border-2 border-dashed ${c.img ? 'border-indigo-500' : 'border-slate-300'} bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer shrink-0 hover:border-indigo-600 transition" title="Tap to Upload Pic">
             ${c.img
               ? `<img src="${c.img}" class="w-full h-full object-cover" />`
               : `<span class="text-lg">📷</span><span class="text-[9px] font-extrabold text-indigo-600">Upload</span>`}
-            <input type="file" accept="image/*" class="hidden" onchange="handleSingleColorUpload(${idx}, this)" />
+            <input type="file" accept="image/*" class="hidden" onchange="handleEditorSingleColorPic(${idx}, this)" />
           </label>
           <div class="flex-1 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold text-slate-600">Colour #${idx + 1}</span>
-              ${adminColorDrafts.length > 1 ? `<button type="button" onclick="removeColorRow(${idx})" class="text-[11px] font-bold text-rose-600 hover:underline">Remove</button>` : ''}
+              ${editorColorDrafts.length > 1 ? `<button type="button" onclick="removeEditorColorRow(${idx})" class="text-[11px] font-bold text-rose-600 hover:underline">Remove</button>` : ''}
             </div>
             <div class="flex items-center gap-2">
-              <input type="color" value="${c.hex || '#334155'}" onchange="adminColorDrafts[${idx}].hex = this.value" class="w-8 h-8 rounded-lg border border-slate-300 bg-white cursor-pointer shrink-0 p-0.5" title="Dot Colour" />
+              <input type="color" value="${c.hex || '#334155'}" onchange="editorColorDrafts[${idx}].hex = this.value; updateLivePreview();" class="w-8 h-8 rounded-lg border border-slate-300 bg-white cursor-pointer shrink-0 p-0.5" title="Dot Colour" />
               <input type="text" value="${c.name || ''}" placeholder="Label (optional)"
-                oninput="adminColorDrafts[${idx}].name = this.value; if(COLOR_MAP[this.value.trim().toLowerCase()]){ adminColorDrafts[${idx}].hex = COLOR_MAP[this.value.trim().toLowerCase()]; this.previousElementSibling.value = adminColorDrafts[${idx}].hex; }"
+                oninput="editorColorDrafts[${idx}].name = this.value; if(COLOR_MAP[this.value.trim().toLowerCase()]){ editorColorDrafts[${idx}].hex = COLOR_MAP[this.value.trim().toLowerCase()]; this.previousElementSibling.value = editorColorDrafts[${idx}].hex; } updateLivePreview();"
                 class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold outline-none focus:border-indigo-600" />
             </div>
             <label class="inline-block px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer">
               ${c.img ? 'Change Pic' : '📷 Upload Pic'}
-              <input type="file" accept="image/*" class="hidden" onchange="handleSingleColorUpload(${idx}, this)" />
+              <input type="file" accept="image/*" class="hidden" onchange="handleEditorSingleColorPic(${idx}, this)" />
             </label>
           </div>
         </div>
       `).join('');
     }
 
-    // Save Cloth
-    async function saveProduct() {
-      const editId = document.getElementById('edit-product-id').value;
-      const name = document.getElementById('ap-name').value.trim();
-      const category = document.getElementById('ap-category').value;
-      const price = Number(document.getElementById('ap-price').value);
-      const mrp = Number(document.getElementById('ap-mrp').value) || price;
-      const sizes = document.getElementById('ap-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
-      const desc = document.getElementById('ap-desc').value.trim();
+    // Live Store Preview inside Editor
+    function updateLivePreview() {
+      const name = document.getElementById('ed-name').value.trim() || 'Cloth Name';
+      const brand = document.getElementById('ed-brand').value.trim();
+      const cat = document.getElementById('ed-category').value;
+      const price = Number(document.getElementById('ed-price').value) || 0;
+      const mrp = Number(document.getElementById('ed-mrp').value) || price;
+      const stockStatus = document.getElementById('ed-stock-status').value;
+      const sizes = getSelectedSizesArray();
 
-      const colors = adminColorDrafts
+      const disc = mrp > price && price > 0 ? Math.round(((mrp - price) / mrp) * 100) : 0;
+      const adv20 = Math.round(price * 0.20);
+      const cod80 = price - adv20;
+
+      document.getElementById('ed-discount-badge').textContent = disc > 0 ? `${disc}% OFF (Save ₹${mrp - price})` : '0% OFF';
+      document.getElementById('ed-adv-calc').textContent = `₹${adv20}`;
+      document.getElementById('ed-cod-calc').textContent = `₹${cod80}`;
+
+      const firstPic = editorMainImg || editorColorDrafts.find(c => c.img)?.img || 'https://placehold.co/300x380?text=Upload+Pic';
+      document.getElementById('prev-img').src = firstPic;
+      document.getElementById('prev-out-badge').classList.toggle('hidden', stockStatus !== 'OUT');
+      document.getElementById('prev-cat').textContent = brand ? `${brand} • ${cat}` : cat;
+      document.getElementById('prev-name').textContent = name;
+      document.getElementById('prev-price').textContent = `₹${price}`;
+      document.getElementById('prev-mrp').textContent = mrp > price ? `₹${mrp}` : '';
+      document.getElementById('prev-disc').textContent = disc > 0 ? `${disc}% off` : '';
+      document.getElementById('prev-sizes').textContent = `Sizes: ${sizes.length ? sizes.join(', ') : 'Free Size'}`;
+
+      document.getElementById('prev-dots').innerHTML = editorColorDrafts.slice(0, 5).map(c =>
+        `<span class="w-3.5 h-3.5 rounded-full border border-slate-300 inline-block" style="background-color:${c.hex || '#334155'}"></span>`
+      ).join('');
+
+      document.getElementById('prev-color-thumbs').innerHTML = editorColorDrafts.filter(c => c.img).map(c =>
+        `<img src="${c.img}" class="w-11 h-14 object-cover rounded-lg border-2 border-[#2874f0]/40 bg-slate-100" />`
+      ).join('');
+    }
+
+    async function saveProductFromEditor() {
+      const editId = document.getElementById('ed-id').value;
+      const name = document.getElementById('ed-name').value.trim();
+      const brand = document.getElementById('ed-brand').value.trim();
+      const category = document.getElementById('ed-category').value;
+      const subCategory = document.getElementById('ed-type').value;
+      const inStock = document.getElementById('ed-stock-status').value !== 'OUT';
+      const stockQty = Number(document.getElementById('ed-stock-qty').value) || 0;
+      const price = Number(document.getElementById('ed-price').value);
+      const mrp = Number(document.getElementById('ed-mrp').value) || price;
+      const sizes = getSelectedSizesArray();
+      const fabric = document.getElementById('ed-fabric').value.trim();
+      const fit = document.getElementById('ed-fit').value.trim();
+      const washCare = document.getElementById('ed-wash').value.trim();
+      const desc = document.getElementById('ed-desc').value.trim();
+
+      const colors = editorColorDrafts
         .map((c, i) => ({
           name: (c.name || `Style ${i + 1}`).trim(),
           hex: c.hex || getColorHex(c.name),
@@ -589,62 +932,49 @@
         }))
         .filter(c => c.img || c.name);
 
-      if (!name || !price) { showToast("Cloth Name aur Selling Price zaroor daalein!"); return; }
-      const finalImg = adminMainImg || colors.find(c => c.img)?.img || "";
-      if (!finalImg) { showToast("Kam se kam 1 Cloth Photo upload karein!"); return; }
+      if (!name) { showToast("Cloth Name zaroor daalein!"); document.getElementById('ed-name').focus(); return; }
+      if (!price || price <= 0) { showToast("Selling Price zaroor daalein!"); document.getElementById('ed-price').focus(); return; }
+
+      const finalImg = editorMainImg || colors.find(c => c.img)?.img || "";
+      if (!finalImg) { showToast("Kam se kam 1 Photo upload karein!"); return; }
 
       const finalColors = colors.length ? colors : [{ name: "Style 1", hex: "#334155", img: finalImg }];
       const prodObj = {
         id: editId || ('mz' + Date.now()),
         name,
+        brand,
         category,
+        subCategory,
+        inStock,
+        stockQty,
         price,
         mrp,
         sizes: sizes.length ? sizes : ["Free Size"],
+        fabric,
+        fit,
+        washCare,
         colors: finalColors,
-        desc,
+        desc: desc || [fabric, fit, washCare].filter(Boolean).join(' • '),
         img: finalImg
       };
 
       if (editId) {
         const idx = products.findIndex(p => p.id === editId);
         if (idx !== -1) products[idx] = prodObj;
-        showToast("Cloth Updated! ✓");
+        showToast("Product Details Updated! ✓");
       } else {
         products.unshift(prodObj);
-        showToast("New Cloth Saved to Store! ✓");
+        showToast("New Cloth Added! ✓");
       }
 
       saveLocal();
       if (window.MZFirebase) await window.MZFirebase.saveProduct(prodObj);
-      resetAdminForm();
+      closeProductEditor();
       refreshAllUI();
     }
 
-    function editProduct(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('form-heading').textContent = "✏️ Cloth Edit Karein";
-      document.getElementById('edit-product-id').value = p.id;
-      document.getElementById('ap-name').value = p.name;
-      document.getElementById('ap-category').value = ['Men', 'Boys', 'Men & Boys'].includes(p.category) ? p.category : 'Men';
-      document.getElementById('ap-price').value = p.price;
-      document.getElementById('ap-mrp').value = p.mrp || p.price;
-      document.getElementById('ap-sizes').value = (p.sizes || []).join(', ');
-      document.getElementById('ap-desc').value = p.desc || '';
-      adminMainImg = p.img || "";
-      updateMainPreviewUI();
-      adminColorDrafts = (p.colors && p.colors.length ? p.colors : [{ name: "Style 1", hex: "#334155", img: p.img }]).map((c, i) => ({
-        name: c.name || `Style ${i + 1}`,
-        hex: c.hex || getColorHex(c.name || ''),
-        img: c.img || ''
-      }));
-      renderColorRows();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     async function deleteProduct(id) {
-      if (!confirm("Kya aap ye cloth delete karna chahte hain?")) return;
+      if (!confirm("Kya aap ye cloth hamesha ke liye delete karna chahte hain?")) return;
       products = products.filter(p => p.id !== id);
       saveLocal();
       if (window.MZFirebase) await window.MZFirebase.deleteProduct(id);
@@ -652,53 +982,14 @@
       showToast("Cloth Deleted!");
     }
 
-    function resetAdminForm() {
-      document.getElementById('form-heading').textContent = "+ Naya Cloth Add Karein";
-      ['edit-product-id', 'ap-name', 'ap-price', 'ap-mrp', 'ap-desc'].forEach(id => document.getElementById(id).value = "");
-      document.getElementById('ap-sizes').value = "S, M, L, XL";
-      adminMainImg = "";
-      updateMainPreviewUI();
-      adminColorDrafts = [
-        { name: "Style 1", hex: "#334155", img: "" },
-        { name: "Style 2", hex: "#111827", img: "" }
-      ];
-      renderColorRows();
+    async function deleteFromEditor() {
+      const id = document.getElementById('ed-id').value;
+      if (!id) return;
+      await deleteProduct(id);
+      closeProductEditor();
     }
 
-    // Inventory List
-    function renderInventory() {
-      const q = (document.getElementById('inv-search').value || "").toLowerCase();
-      const filtered = products.filter(p => p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q));
-      document.getElementById('inv-count-lbl').textContent = `${filtered.length} cloth item${filtered.length !== 1 ? 's' : ''}`;
-      const list = document.getElementById('admin-product-list');
-      if (!filtered.length) {
-        list.innerHTML = `<p class="text-center py-8 text-sm text-slate-400 font-semibold">Koi cloth nahi mila. Upar se naya cloth add karein.</p>`;
-        return;
-      }
-      list.innerHTML = filtered.map(p => {
-        const thumbs = (p.colors || []).filter(c => c.img).slice(0, 4).map(c => `<img src="${c.img}" class="w-6 h-7 rounded object-cover border border-slate-200" />`).join('');
-        return `
-        <div class="py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <img src="${p.img}" onerror="this.src='https://placehold.co/120x150?text=MZ'" class="w-14 h-16 object-cover rounded-xl bg-slate-100 border border-slate-200 shrink-0" />
-            <div>
-              <h4 class="text-sm font-extrabold text-slate-900">${p.name}</h4>
-              <p class="text-xs text-slate-500 mt-0.5">${p.category} • <b class="text-slate-900">₹${p.price}</b> ${p.mrp > p.price ? `<span class="line-through text-slate-400">₹${p.mrp}</span>` : ''} • Sizes: ${(p.sizes || []).join(', ')}</p>
-              <div class="flex items-center gap-1.5 mt-1.5">
-                <span class="text-[10px] font-bold text-slate-400">${(p.colors || []).length} Colours:</span>
-                ${thumbs}
-              </div>
-            </div>
-          </div>
-          <div class="flex gap-2 shrink-0">
-            <button onclick="editProduct('${p.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-extrabold">Edit</button>
-            <button onclick="deleteProduct('${p.id}')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-extrabold">Delete</button>
-          </div>
-        </div>`;
-      }).join('');
-    }
-
-    // Orders List
+    // ==================== ORDERS MANAGEMENT ====================
     function renderOrders() {
       const q = (document.getElementById('order-search').value || "").toLowerCase();
       const filterStatus = document.getElementById('order-filter').value;
@@ -720,6 +1011,8 @@
         const isCOD = o.codDue !== undefined && o.codDue > 0;
         const advAmt = o.advancePaid !== undefined ? o.advancePaid : o.total;
         const codAmt = o.codDue || 0;
+        const phone = (o.customer?.phone || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(`Hello ${o.customer?.name || ''}, aapka MZ FASHION Order #${o.id} (₹${o.total}) abhi "${o.status || 'Pending'}" status me hai.`);
         const badgeColor = o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : (o.status === 'Shipped' ? 'bg-blue-100 text-blue-700' : (o.status === 'Packed' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'));
 
         return `
@@ -732,7 +1025,9 @@
               </div>
               <p class="text-[11px] text-slate-500 mt-0.5">🕒 ${o.date || ''}</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${phone ? `<a href="tel:+91${phone}" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-100">📞 Call</a>` : ''}
+              ${phone ? `<a href="https://wa.me/91${phone}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold hover:bg-emerald-100">💬 WhatsApp</a>` : ''}
               <select onchange="updateOrderStatus('${o.id}', this.value)" class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-slate-300 bg-white outline-none focus:border-indigo-600">
                 <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
                 <option value="Packed" ${o.status === 'Packed' ? 'selected' : ''}>Packed</option>
@@ -794,7 +1089,7 @@
       showToast("Order removed!");
     }
 
-    // Payment Settings (Razorpay + UPI + QR Upload)
+    // ==================== PAYMENT SETTINGS (RAZORPAY + UPI + QR) ====================
     function loadSettingsToUI() {
       document.getElementById('setting-upi').value = settings.upiId || "mzfashion@upi";
       document.getElementById('setting-rzp-enabled').checked = Boolean(settings.razorpayEnabled);
@@ -867,7 +1162,6 @@
       loadSettingsToUI();
     }
 
-    renderColorRows();
     refreshAllUI();
   </script>
 
@@ -923,7 +1217,7 @@
     window.MZFirebase = {
       saveProduct: async (p) => {
         try { await setDoc(doc(db, "products", p.id), p); }
-        catch (e) { showToast("Firebase save note: Pic size zyada badi ho toh thodi kam pics daalein."); }
+        catch (e) { showToast("Firebase note: Pics zyada badi ho toh thodi kam pics daalein."); }
       },
       deleteProduct: async (id) => { try { await deleteDoc(doc(db, "products", id)); } catch (e) {} },
       updateOrderStatus: async (id, status) => { try { await updateDoc(doc(db, "orders", id), { status }); } catch (e) {} },
