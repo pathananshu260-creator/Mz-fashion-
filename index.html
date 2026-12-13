@@ -2,12 +2,27 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>MZ FASHION | Boys & Men's Clothing Store</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f3f6; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f3f6;
+      touch-action: pan-x pan-y;
+      overscroll-behavior-x: none;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, label, select {
+      touch-action: manipulation;
+    }
+    @media (max-width: 767px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -392,18 +407,18 @@
     </div>
   </div>
 
-  <!-- 3-Step Checkout + QR/UPI/UTR Modal -->
-  <div id="checkout-modal" class="fixed inset-0 z-[55] hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-[#f1f3f6] rounded-t-2xl sm:rounded-2xl max-w-xl w-full h-[94vh] sm:h-auto sm:max-h-[92vh] flex flex-col shadow-2xl animate-fadeIn overflow-hidden">
-      <div class="bg-indigo-700 text-white px-4 py-3 flex items-center justify-between shrink-0">
+  <!-- 3-Step Checkout + QR/UPI/UTR Modal (FIXED NO-SCROLL FIT) -->
+  <div id="checkout-modal" class="fixed inset-0 z-[55] hidden bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4 overflow-hidden">
+    <div class="bg-[#f1f3f6] rounded-t-2xl sm:rounded-2xl max-w-xl w-full h-[100dvh] sm:h-auto sm:max-h-[94dvh] flex flex-col shadow-2xl animate-fadeIn overflow-hidden">
+      <div class="bg-indigo-700 text-white px-4 py-2.5 flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <button onclick="handleCheckoutHeaderBack()" class="text-base font-bold hover:opacity-80 px-1">←</button>
-          <div><h3 id="co-header-title" class="text-sm sm:text-base font-extrabold">Delivery Address</h3><p id="checkout-subtitle" class="text-[10px] text-indigo-200">Step 1 of 3</p></div>
+          <div><h3 id="co-header-title" class="text-sm font-extrabold">Delivery Address</h3><p id="checkout-subtitle" class="text-[10px] text-indigo-200">Step 1 of 3</p></div>
         </div>
         <button onclick="closeCheckoutModal()" class="text-sm font-bold px-2">✕</button>
       </div>
 
-      <div id="co-stepper-bar" class="bg-white px-4 py-2.5 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold shrink-0">
+      <div id="co-stepper-bar" class="bg-white px-4 py-2 border-b border-slate-200 flex items-center justify-between text-[11px] font-bold shrink-0">
         <button onclick="goToCheckoutStep(1)" class="flex items-center gap-1.5"><span id="step-dot-1" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-indigo-600 text-white">1</span><span id="step-lbl-1" class="text-indigo-700">Address</span></button>
         <div id="step-line-1" class="flex-1 h-0.5 bg-slate-200 mx-2"></div>
         <button onclick="tryJumpToStep(2)" class="flex items-center gap-1.5"><span id="step-dot-2" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-slate-200 text-slate-600">2</span><span id="step-lbl-2" class="text-slate-500">Order Summary</span></button>
@@ -411,118 +426,120 @@
         <button onclick="tryJumpToStep(3)" class="flex items-center gap-1.5"><span id="step-dot-3" class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-extrabold bg-slate-200 text-slate-600">3</span><span id="step-lbl-3" class="text-slate-500">Payment</span></button>
       </div>
 
-      <div id="checkout-body" class="flex-1 overflow-y-auto p-3 space-y-3">
-        <!-- Step 1: Address -->
-        <div id="co-step-1" class="space-y-3">
-          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-3">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+      <div id="checkout-body" class="flex-1 overflow-hidden p-2.5 sm:p-3 flex flex-col justify-start">
+        <!-- Step 1: Address (Compact No-Scroll) -->
+        <div id="co-step-1" class="space-y-2">
+          <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200/70 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
               <span class="text-xs font-extrabold uppercase text-slate-800">📍 Enter Delivery Details</span>
               <span class="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Free Delivery</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="text-[11px] font-bold text-slate-600">Full Name *</label><input id="co-name" type="text" placeholder="e.g. Rahul Sharma" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
-              <div><label class="text-[11px] font-bold text-slate-600">10-Digit Mobile Number *</label><input id="co-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="e.g. 9876543210" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] font-bold text-slate-600">Full Name *</label><input id="co-name" type="text" placeholder="Rahul Sharma" class="w-full mt-0.5 px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
+              <div><label class="text-[10px] font-bold text-slate-600">Mobile Number *</label><input id="co-phone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210" class="w-full mt-0.5 px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div><label class="text-[11px] font-bold text-slate-600">Select State *</label><select id="co-state" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white font-medium text-slate-800"><option value="">-- Select State --</option></select></div>
-              <div><label class="text-[11px] font-bold text-slate-600">Pin Code (6 Digits) *</label><input id="co-pincode" type="text" maxlength="6" inputmode="numeric" placeholder="e.g. 400001" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div><label class="text-[10px] font-bold text-slate-600">Select State *</label><select id="co-state" class="w-full mt-0.5 px-2 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white font-medium text-slate-800"><option value="">-- State --</option></select></div>
+              <div><label class="text-[10px] font-bold text-slate-600">Pin Code *</label><input id="co-pincode" type="text" maxlength="6" inputmode="numeric" placeholder="400001" class="w-full mt-0.5 px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></div>
             </div>
-            <div><label class="text-[11px] font-bold text-slate-600">Full Address (House No, Street, Area, City) *</label><textarea id="co-address" rows="2" placeholder="House No, Building, Street, Landmark, City *" class="w-full mt-1 px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white"></textarea></div>
+            <div><label class="text-[10px] font-bold text-slate-600">Full Address (House No, Street, Area, City) *</label><textarea id="co-address" rows="2" placeholder="House No, Building, Street, Landmark, City *" class="w-full mt-0.5 px-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-indigo-500 focus:bg-white resize-none"></textarea></div>
           </div>
         </div>
 
-        <!-- Step 2: Order Summary -->
-        <div id="co-step-2" class="hidden space-y-3">
-          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 flex items-start justify-between gap-3">
-            <div class="space-y-0.5 text-xs">
-              <div class="flex items-center gap-2"><span class="font-extrabold text-slate-900" id="co-sum-name">Name</span><span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">HOME</span></div>
-              <p id="co-sum-addr" class="text-slate-600 leading-relaxed">Address</p>
+        <!-- Step 2: Order Summary (Compact No-Scroll) -->
+        <div id="co-step-2" class="hidden space-y-2">
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 flex items-start justify-between gap-2">
+            <div class="space-y-0.5 text-[11px] min-w-0">
+              <div class="flex items-center gap-1.5"><span class="font-extrabold text-slate-900 truncate" id="co-sum-name">Name</span><span class="text-[9px] font-bold bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded shrink-0">HOME</span></div>
+              <p id="co-sum-addr" class="text-slate-600 line-clamp-1">Address</p>
               <p id="co-sum-phone" class="font-bold text-slate-800">Mobile</p>
             </div>
-            <button onclick="goToCheckoutStep(1)" class="px-3 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[11px] font-extrabold shrink-0">Change</button>
+            <button onclick="goToCheckoutStep(1)" class="px-2.5 py-1 rounded-lg border border-indigo-600 text-indigo-600 text-[10px] font-extrabold shrink-0">Change</button>
           </div>
-          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2"><span class="text-xs font-extrabold uppercase text-slate-700">📦 Order Items</span><div id="co-items-list" class="divide-y divide-slate-100"></div></div>
-          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-2 text-xs">
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 space-y-1.5">
+            <span class="text-[11px] font-extrabold uppercase text-slate-700">📦 Order Items</span>
+            <div id="co-items-list" class="divide-y divide-slate-100 max-h-36 overflow-y-auto"></div>
+          </div>
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 space-y-1 text-[11px]">
             <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Price Details</p>
             <div class="flex justify-between"><span id="co-price-label">Price (1 item)</span><span id="co-mrp-total">₹0</span></div>
             <div class="flex justify-between text-emerald-600 font-semibold"><span>Discount</span><span id="co-discount-total">- ₹0</span></div>
             <div class="flex justify-between"><span>Delivery Charges</span><span class="text-emerald-600 font-bold">FREE</span></div>
-            <div class="flex justify-between pt-2 border-t border-dashed border-slate-200 text-sm font-extrabold text-slate-900"><span>Total Order Amount</span><span id="co-final-total">₹0</span></div>
-            <p id="co-save-msg" class="text-[11px] font-bold text-emerald-600 pt-1">You will save ₹0</p>
+            <div class="flex justify-between pt-1 border-t border-dashed border-slate-200 text-xs sm:text-sm font-extrabold text-slate-900"><span>Total Order Amount</span><span id="co-final-total">₹0</span></div>
+            <p id="co-save-msg" class="text-[10px] font-bold text-emerald-600">You will save ₹0</p>
           </div>
         </div>
 
-        <!-- Step 3: Payment Options -->
-        <div id="co-step-3" class="hidden space-y-3">
-          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-3">
-            <span class="text-xs font-extrabold uppercase text-slate-700 block">💳 Choose Payment Method</span>
-            <label onclick="selectPaymentOption('COD')" id="pay-card-cod" class="block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition">
+        <!-- Step 3: Payment Options (Compact No-Scroll) -->
+        <div id="co-step-3" class="hidden space-y-2">
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 space-y-2">
+            <span class="text-[11px] font-extrabold uppercase text-slate-700 block">💳 Choose Payment Method</span>
+            <label onclick="selectPaymentOption('COD')" id="pay-card-cod" class="block p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition">
               <div class="flex items-start justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <input type="radio" name="co-pay" value="Cash on Delivery (20% Advance + 80% COD)" checked class="accent-indigo-600 mt-1" onchange="updatePaymentBreakdown()">
+                <div class="flex items-start gap-2">
+                  <input type="radio" name="co-pay" value="Cash on Delivery (20% Advance + 80% COD)" checked class="accent-indigo-600 mt-0.5" onchange="updatePaymentBreakdown()">
                   <div>
-                    <div class="flex flex-wrap items-center gap-1.5"><p class="text-xs sm:text-sm font-extrabold text-slate-900">Cash on Delivery (COD)</p><span class="text-[10px] font-extrabold bg-amber-400 text-slate-900 px-2 py-0.5 rounded">20% Advance + 80% COD</span></div>
-                    <p class="text-[11px] text-slate-600 mt-0.5">Pay <b>20% now via UPI/QR</b> to confirm order, and remaining <b>80% on delivery</b>.</p>
+                    <div class="flex flex-wrap items-center gap-1"><p class="text-xs font-extrabold text-slate-900">Cash on Delivery (COD)</p><span class="text-[9px] font-extrabold bg-amber-400 text-slate-900 px-1.5 py-0.5 rounded">20% Adv + 80% COD</span></div>
+                    <p class="text-[10px] text-slate-600 mt-0.5">Pay <b>20% now via UPI/QR</b>, remaining <b>80% on delivery</b>.</p>
                   </div>
                 </div>
-                <span class="text-lg">💵</span>
+                <span class="text-base">💵</span>
               </div>
-              <div class="mt-3 bg-white rounded-lg p-3 border border-indigo-100 space-y-1.5 text-xs">
+              <div class="mt-2 bg-white rounded-lg p-2 border border-indigo-100 space-y-1 text-[11px]">
                 <div class="flex justify-between text-slate-600"><span>Total Order Amount</span><span id="cod-total-amt" class="font-bold text-slate-900">₹0</span></div>
                 <div class="flex justify-between text-indigo-700 font-extrabold"><span>Pay Now (20% Advance)</span><span id="cod-advance-amt">₹0</span></div>
-                <div class="flex justify-between text-emerald-700 font-bold pt-1 border-t border-dashed border-slate-200"><span>Pay on Delivery (80% Balance)</span><span id="cod-balance-amt">₹0</span></div>
+                <div class="flex justify-between text-emerald-700 font-bold pt-0.5 border-t border-dashed border-slate-200"><span>Pay on Delivery (80% Balance)</span><span id="cod-balance-amt">₹0</span></div>
               </div>
             </label>
 
-            <label onclick="selectPaymentOption('UPI')" id="pay-card-upi" class="block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition">
+            <label onclick="selectPaymentOption('UPI')" id="pay-card-upi" class="block p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition">
               <div class="flex items-start justify-between gap-2">
-                <div class="flex items-start gap-2.5">
-                  <input type="radio" name="co-pay" value="Full Online Payment (100% UPI)" class="accent-indigo-600 mt-1" onchange="updatePaymentBreakdown()">
-                  <div><p class="text-xs sm:text-sm font-extrabold text-slate-900">Full Online Payment (100% UPI)</p><p class="text-[11px] text-slate-500 mt-0.5">Pay full <b id="upi-full-amt">₹0</b> via QR / UPI ID. ₹0 due on delivery.</p></div>
+                <div class="flex items-start gap-2">
+                  <input type="radio" name="co-pay" value="Full Online Payment (100% UPI)" class="accent-indigo-600 mt-0.5" onchange="updatePaymentBreakdown()">
+                  <div><p class="text-xs font-extrabold text-slate-900">Full Online Payment (100% UPI)</p><p class="text-[10px] text-slate-500">Pay full <b id="upi-full-amt">₹0</b> via QR / UPI ID. ₹0 due on delivery.</p></div>
                 </div>
-                <span class="text-lg">📱</span>
+                <span class="text-base">📱</span>
               </div>
             </label>
           </div>
 
-          <div class="bg-white rounded-xl p-3.5 shadow-sm border border-slate-200/70 space-y-1.5 text-xs">
-            <p class="font-extrabold uppercase text-slate-500 pb-1 border-b border-slate-100">Payment Summary</p>
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 space-y-1 text-[11px]">
+            <p class="font-extrabold uppercase text-slate-500 pb-0.5 border-b border-slate-100">Payment Summary</p>
             <div class="flex justify-between"><span>Total Order Value</span><span id="pay-sum-total" class="font-bold">₹0</span></div>
-            <div class="flex justify-between text-indigo-700 font-extrabold text-sm"><span id="pay-sum-now-lbl">Payable Now (20% Advance)</span><span id="pay-sum-now-amt">₹0</span></div>
+            <div class="flex justify-between text-indigo-700 font-extrabold text-xs"><span id="pay-sum-now-lbl">Payable Now (20% Advance)</span><span id="pay-sum-now-amt">₹0</span></div>
             <div class="flex justify-between text-slate-600 font-semibold"><span>Payable on Delivery (80%)</span><span id="pay-sum-cod-amt">₹0</span></div>
           </div>
         </div>
 
-        <!-- Step 4: Direct QR + UPI ID + UTR -->
-        <div id="co-step-qr" class="hidden space-y-3">
-          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 text-center space-y-3">
-            <div class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full text-xs font-extrabold"><span id="qr-mode-badge">20% Advance Payment</span></div>
-            <div><p class="text-[11px] text-slate-500 font-semibold">Amount to Pay Now</p><p id="qr-pay-amount" class="text-3xl font-extrabold text-slate-900">₹0</p><p id="qr-cod-note" class="text-[11px] font-bold text-emerald-700 mt-0.5"></p></div>
-            <div class="bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 inline-block mx-auto">
-              <img id="qr-code-img" src="" alt="Scan UPI QR" class="w-48 h-48 mx-auto rounded-lg bg-white p-1.5 shadow-sm object-contain" />
-              <p class="text-[11px] font-bold text-slate-500 mt-2">Scan with PhonePe • GPay • Paytm • BHIM</p>
+        <!-- Step 4: Direct QR + UPI ID + UTR (Compact No-Scroll) -->
+        <div id="co-step-qr" class="hidden space-y-2">
+          <div class="bg-white rounded-xl p-3 shadow-sm border border-slate-200/70 text-center space-y-2">
+            <div class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold"><span id="qr-mode-badge">20% Advance Payment</span></div>
+            <div><p class="text-[10px] text-slate-500 font-semibold">Amount to Pay Now</p><p id="qr-pay-amount" class="text-2xl font-extrabold text-slate-900 leading-tight">₹0</p><p id="qr-cod-note" class="text-[10px] font-bold text-emerald-700"></p></div>
+            <div class="bg-slate-50 border-2 border-dashed border-indigo-200 rounded-xl p-2 inline-block mx-auto">
+              <img id="qr-code-img" src="" alt="Scan UPI QR" class="w-32 h-32 mx-auto rounded-lg bg-white p-1 shadow-sm object-contain" />
+              <p class="text-[10px] font-bold text-slate-500 mt-1">PhonePe • GPay • Paytm • BHIM</p>
             </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-left">
-              <div class="truncate"><p class="text-[10px] font-bold uppercase text-slate-400">Official Shop UPI ID</p><p id="qr-upi-id-text" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">mzfashion@upi</p></div>
-              <button type="button" onclick="copyUpiId()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shrink-0">Copy UPI</button>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 flex items-center justify-between gap-2 text-left">
+              <div class="truncate"><p class="text-[9px] font-bold uppercase text-slate-400">Official Shop UPI ID</p><p id="qr-upi-id-text" class="text-xs font-extrabold text-slate-900 truncate">mzfashion@upi</p></div>
+              <button type="button" onclick="copyUpiId()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold shrink-0">Copy UPI</button>
             </div>
-            <a id="qr-upi-app-link" href="#" class="block w-full py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 transition">📲 Open UPI App Directly</a>
+            <a id="qr-upi-app-link" href="#" class="block w-full py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs border border-indigo-200 transition">📲 Open UPI App Directly</a>
           </div>
-          <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/70 space-y-2.5">
-            <div class="flex items-center justify-between"><label for="co-utr" class="text-xs font-extrabold text-slate-800">Enter 12-Digit UTR / Reference No. *</label><span class="text-[10px] font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">Required</span></div>
-            <input id="co-utr" type="text" maxlength="22" placeholder="e.g. 412345678901" class="w-full px-3.5 py-2.5 text-sm font-bold tracking-wider bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
-            <p class="text-[11px] text-slate-500">Payment karne ke baad apne UPI app me dikh raha <b>UTR / UPI Ref No.</b> yahan daalein aur order confirm karein.</p>
+          <div class="bg-white rounded-xl p-2.5 shadow-sm border border-slate-200/70 space-y-1.5">
+            <div class="flex items-center justify-between"><label for="co-utr" class="text-[11px] font-extrabold text-slate-800">Enter 12-Digit UTR / Reference No. *</label><span class="text-[9px] font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">Required</span></div>
+            <input id="co-utr" type="text" maxlength="22" placeholder="e.g. 412345678901" class="w-full px-3 py-2 text-xs sm:text-sm font-bold tracking-wider bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-indigo-600 focus:bg-white" />
           </div>
         </div>
       </div>
 
-      <div id="checkout-success" class="hidden flex-1 overflow-y-auto p-6 bg-white flex flex-col items-center justify-center text-center space-y-3"></div>
+      <div id="checkout-success" class="hidden flex-1 overflow-hidden p-5 bg-white flex flex-col items-center justify-center text-center space-y-2.5"></div>
 
-      <div id="checkout-footer" class="bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3 shrink-0">
+      <div id="checkout-footer" class="bg-white border-t border-slate-200 px-3.5 py-2.5 flex items-center justify-between gap-3 shrink-0">
         <div><p id="co-bottom-label" class="text-[10px] font-bold text-slate-500 uppercase">Step 1 of 3</p><p id="co-bottom-total" class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">₹0</p></div>
         <div class="flex items-center gap-2">
-          <button id="co-back-btn" onclick="prevCheckoutStep()" class="hidden px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-50">← Back</button>
-          <button id="co-next-btn" onclick="nextCheckoutStep()" class="px-6 py-3 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">Continue →</button>
+          <button id="co-back-btn" onclick="prevCheckoutStep()" class="hidden px-3.5 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold text-xs sm:text-sm hover:bg-slate-50">← Back</button>
+          <button id="co-next-btn" onclick="nextCheckoutStep()" class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs sm:text-sm shadow transition">Continue →</button>
         </div>
       </div>
     </div>
@@ -590,6 +607,14 @@
 
   <!-- ==================== STORE JAVASCRIPT ==================== -->
   <script>
+    // Block pinch-to-zoom on mobile browsers
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
     const INDIAN_STATES = [
       "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
       "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
@@ -1019,7 +1044,6 @@
       else applyModalPreviewColor(cIdx);
     }
 
-    // FLIPKART-STYLE PHOTO-ONLY COLOUR THUMBNAILS (NO COLOUR NAME BELOW PIC)
     function renderModalColors() {
       const p = products.find(x => x.id === activeProductModalId);
       if (!p) return;
@@ -1222,6 +1246,7 @@
     function getCheckoutTotal() { return (checkoutMode === 'direct' ? [directBuyItem] : cart).reduce((s, i) => s + i.price * i.qty, 0); }
 
     function openCheckoutModal() {
+      document.body.classList.add('overflow-hidden');
       document.getElementById('co-stepper-bar').classList.remove('hidden');
       document.getElementById('checkout-body').classList.remove('hidden');
       document.getElementById('checkout-footer').classList.remove('hidden');
@@ -1235,7 +1260,10 @@
       renderCheckoutSummary(); goToCheckoutStep(1);
       document.getElementById('checkout-modal').classList.remove('hidden');
     }
-    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function closeCheckoutModal() {
+      document.getElementById('checkout-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
 
     function validateStep1() {
       const name = document.getElementById('co-name').value.trim(), phone = document.getElementById('co-phone').value.trim(), state = document.getElementById('co-state').value, pincode = document.getElementById('co-pincode').value.trim(), address = document.getElementById('co-address').value.trim();
@@ -1285,7 +1313,6 @@
       if (step === 4) populateQRPaymentScreen();
       document.getElementById('co-back-btn').classList.toggle('hidden', step === 1);
       updateCheckoutFooterAndPaymentUI();
-      document.getElementById('checkout-body').scrollTo({ top: 0, behavior: 'auto' });
     }
 
     function populateQRPaymentScreen() {
@@ -1316,8 +1343,8 @@
     function updatePaymentBreakdown() {
       const total = getCheckoutTotal(), advance20 = Math.round(total * 0.20), balance80 = total - advance20;
       const payEl = document.querySelector('input[name="co-pay"]:checked'), isCOD = payEl && payEl.value.includes('Cash on Delivery');
-      document.getElementById('pay-card-cod').className = isCOD ? "block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition" : "block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
-      document.getElementById('pay-card-upi').className = !isCOD ? "block p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition" : "block p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
+      document.getElementById('pay-card-cod').className = isCOD ? "block p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition" : "block p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
+      document.getElementById('pay-card-upi').className = !isCOD ? "block p-2.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/40 cursor-pointer transition" : "block p-2.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer transition";
       document.getElementById('cod-total-amt').textContent = `₹${total}`;
       document.getElementById('cod-advance-amt').textContent = `₹${advance20}`;
       document.getElementById('cod-balance-amt').textContent = `₹${balance80}`;
@@ -1348,10 +1375,10 @@
         const itemMrp = item.mrp || item.price; mrpTotal += itemMrp * item.qty; priceTotal += item.price * item.qty; totalQty += item.qty;
         const disc = itemMrp > item.price ? Math.round(((itemMrp - item.price) / itemMrp) * 100) : 0;
         const cName = item.color || 'Original';
-        return `<div class="py-2.5 flex gap-3 items-center"><img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-14 h-18 object-cover rounded-lg bg-slate-100" />
-          <div class="flex-1"><h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5><p class="text-[11px] text-slate-500">Size: <b>${item.size}</b> • <b>${cName}</b> • Qty: <b>${item.qty}</b></p>
-          <div class="flex items-baseline gap-1.5 mt-0.5"><span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>${itemMrp > item.price ? `<span class="text-[11px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}</div></div>
-          ${checkoutMode === 'direct' ? `<div class="flex items-center border border-slate-300 rounded-lg bg-slate-50"><button onclick="changeDirectQty(-1)" class="px-2 py-0.5 font-bold text-slate-600">-</button><span class="px-2 py-0.5 text-xs font-extrabold">${item.qty}</span><button onclick="changeDirectQty(1)" class="px-2 py-0.5 font-bold text-indigo-600">+</button></div>` : ''}</div>`;
+        return `<div class="py-1.5 flex gap-2.5 items-center"><img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100 shrink-0" />
+          <div class="flex-1 min-w-0"><h5 class="text-xs font-bold text-slate-800 line-clamp-1">${item.name}</h5><p class="text-[10px] text-slate-500">Size: <b>${item.size}</b> • <b>${cName}</b> • Qty: <b>${item.qty}</b></p>
+          <div class="flex items-baseline gap-1.5 mt-0.5"><span class="text-xs sm:text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>${itemMrp > item.price ? `<span class="text-[10px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}</div></div>
+          ${checkoutMode === 'direct' ? `<div class="flex items-center border border-slate-300 rounded-lg bg-slate-50 shrink-0"><button onclick="changeDirectQty(-1)" class="px-2 py-0.5 font-bold text-slate-600">-</button><span class="px-2 py-0.5 text-xs font-extrabold">${item.qty}</span><button onclick="changeDirectQty(1)" class="px-2 py-0.5 font-bold text-indigo-600">+</button></div>` : ''}</div>`;
       }).join('');
       const discountTotal = mrpTotal - priceTotal;
       document.getElementById('co-price-label').textContent = `Price (${totalQty} item${totalQty > 1 ? 's' : ''})`;
