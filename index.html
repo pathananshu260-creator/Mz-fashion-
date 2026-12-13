@@ -296,10 +296,6 @@
             <div class="bg-slate-100 rounded-xl overflow-hidden aspect-[4/5] relative md:sticky md:top-4">
               <img id="pm-img" src="" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="" class="w-full h-full object-cover transition-all duration-200" />
               <span id="pm-badge-off" class="hidden absolute top-3 left-3 bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md shadow"></span>
-              <div id="pm-color-pill" class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow flex items-center gap-1.5">
-                <span id="pm-color-pill-dot" class="w-3 h-3 rounded-full border border-slate-300 inline-block"></span>
-                <span id="pm-color-pill-name">Original</span>
-              </div>
             </div>
           </div>
           <div class="md:col-span-7 space-y-4">
@@ -321,12 +317,9 @@
               </div>
             </div>
 
-            <!-- FLIPKART-STYLE COLOR VARIANT THUMBNAILS -->
+            <!-- FLIPKART-STYLE COLOR VARIANT THUMBNAILS (PIC ONLY, NO COLOUR NAME BELOW) -->
             <div>
-              <div class="flex items-center gap-2 mb-2">
-                <span class="text-xs font-bold text-slate-500">Color:</span>
-                <span id="pm-selected-color-text" class="text-xs sm:text-sm font-extrabold text-slate-900">Original</span>
-              </div>
+              <p class="text-xs font-bold text-slate-500 mb-2">Color</p>
               <div id="pm-colors" class="flex flex-wrap gap-2.5"></div>
             </div>
 
@@ -629,20 +622,34 @@
             <div><label class="text-xs font-bold text-slate-600">MRP / Original Price (₹)</label><input id="ap-mrp" type="number" placeholder="e.g. 999" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" /></div>
             <div><label class="text-xs font-bold text-slate-600">Available Sizes (comma separated)</label><input id="ap-sizes" type="text" value="S, M, L, XL" class="w-full mt-1 px-3 py-2 border rounded-xl text-sm outline-none focus:border-indigo-500" /></div>
             <div>
-              <label class="text-xs font-bold text-slate-600">Main Cloth Photo OR Paste Image URL</label>
-              <input id="ap-file" type="file" accept="image/*" class="mt-1 text-xs w-full file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-indigo-50 file:text-indigo-700 file:font-semibold" />
-              <input id="ap-img-url" type="text" placeholder="Or paste main image link (https://...)" class="w-full mt-2 px-3 py-1.5 border rounded-xl text-xs outline-none focus:border-indigo-500" />
+              <label class="text-xs font-bold text-slate-600">Main Cloth Photo (Direct Upload or URL)</label>
+              <div class="mt-1 flex items-center gap-2.5">
+                <img id="ap-main-preview" src="https://placehold.co/120x150?text=Pic" class="w-12 h-14 object-cover rounded-lg border border-slate-200 bg-slate-50 shrink-0" />
+                <div class="flex-1 space-y-1.5">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
+                    📷 Direct Upload Main Pic
+                    <input id="ap-file" type="file" accept="image/*" class="hidden" onchange="previewMainAdminPic(this)" />
+                  </label>
+                  <input id="ap-img-url" type="text" oninput="if(this.value.trim()) document.getElementById('ap-main-preview').src=this.value.trim();" placeholder="Or paste main image link (https://...)" class="w-full px-3 py-1.5 border rounded-xl text-xs outline-none focus:border-indigo-500" />
+                </div>
+              </div>
             </div>
           </div>
 
-          <!-- Flipkart-style Colour Variants Builder -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
+          <!-- Direct Colour Pics Builder (Flipkart Style) -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h4 class="text-xs font-extrabold text-slate-800 uppercase">Colour Variants (Flipkart Style)</h4>
-                <p class="text-[11px] text-slate-500">Har colour ka naam aur uski alag photo (optional) add karein</p>
+                <h4 class="text-xs font-extrabold text-slate-800 uppercase">Colour Photos (Direct Pic Upload)</h4>
+                <p class="text-[11px] text-slate-500">Seedha gallery/PC se alag-alag colour ki pics upload karein</p>
               </div>
-              <button type="button" onclick="addAdminColorRow()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Add Colour</button>
+              <div class="flex items-center gap-2">
+                <label class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer shadow-sm">
+                  📷 Direct Upload Pics (Multiple)
+                  <input type="file" accept="image/*" multiple class="hidden" onchange="handleDirectBulkColorPics(this)" />
+                </label>
+                <button type="button" onclick="addAdminColorRow()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">+ Add Row</button>
+              </div>
             </div>
             <div id="admin-color-rows" class="space-y-2"></div>
           </div>
@@ -724,7 +731,7 @@
     function getColorFilterStyle(colorName, isBaseColor) {
       if (!colorName || isBaseColor) return 'none';
       const c = colorName.trim().toLowerCase();
-      if (c === 'original') return 'none';
+      if (c === 'original' || c.startsWith('style ')) return 'none';
       if (c === 'black' || c === 'charcoal') return 'grayscale(0.85) brightness(0.75) contrast(1.2)';
       if (c === 'white') return 'grayscale(0.6) brightness(1.18) contrast(0.95)';
       if (c === 'grey' || c === 'gray') return 'grayscale(1) contrast(1.05)';
@@ -935,13 +942,13 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxDim = 650;
+            const maxDim = 550;
             let w = img.width, h = img.height;
             if (w > h && w > maxDim) { h *= maxDim / w; w = maxDim; }
             else if (h > maxDim) { w *= maxDim / h; h = maxDim; }
             canvas.width = w; canvas.height = h;
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
+            resolve(canvas.toDataURL('image/jpeg', 0.72));
           };
           img.src = e.target.result;
         };
@@ -995,9 +1002,8 @@
       const cardImg = activeColor.img || p.img;
       const imgFilter = activeColor.img ? 'none' : getColorFilterStyle(activeColor.name, cIdx === 0);
 
-      // Flipkart-style mini colour dots + count on product card
-      const swatchesHTML = colors.slice(0, 4).map((c, idx) => `
-        <button type="button" onclick="event.stopPropagation(); selectCardColor('${p.id}', ${idx})" title="${c.name}"
+      const swatchesHTML = colors.slice(0, 5).map((c, idx) => `
+        <button type="button" onclick="event.stopPropagation(); selectCardColor('${p.id}', ${idx})"
           class="w-3.5 h-3.5 rounded-full border transition-transform ${idx === cIdx ? 'ring-2 ring-[#2874f0] ring-offset-1 scale-110 border-slate-400' : 'border-slate-300 hover:scale-110'}"
           style="background-color: ${c.hex};"></button>
       `).join('');
@@ -1006,19 +1012,12 @@
         <div class="relative aspect-[4/5] bg-slate-100 overflow-hidden">
           <img src="${cardImg}" onerror="this.src='https://placehold.co/400x500?text=MZ+FASHION'" alt="${p.name}" style="filter: ${imgFilter};" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-300" />
           <button onclick="event.stopPropagation(); toggleWishlist('${p.id}')" class="absolute top-2 right-2 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/90 flex items-center justify-center shadow text-sm ${isWished ? 'text-rose-500' : 'text-slate-400'}">${isWished ? '♥' : '♡'}</button>
-          <span class="absolute bottom-2 left-2 bg-white/90 backdrop-blur-sm text-slate-800 text-[9px] font-extrabold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full border border-slate-300 inline-block" style="background-color:${activeColor.hex}"></span>
-            ${activeColor.name}
-          </span>
         </div>
         <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between space-y-2">
           <div>
             <div class="flex items-center justify-between gap-1"><p class="text-[10px] font-bold uppercase text-slate-400">${p.category}</p><span class="text-[10px] font-bold bg-emerald-600 text-white px-1.5 rounded">4.5 ★</span></div>
             <h4 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1 mt-0.5">${p.name}</h4>
-            <div class="flex items-center gap-1.5 mt-1.5" onclick="event.stopPropagation()">
-              ${swatchesHTML}
-              ${colors.length > 4 ? `<span class="text-[10px] font-bold text-slate-400">+${colors.length - 4}</span>` : `<span class="text-[10px] font-semibold text-slate-400 ml-0.5">${colors.length} colours</span>`}
-            </div>
+            <div class="flex items-center gap-1.5 mt-1.5" onclick="event.stopPropagation()">${swatchesHTML}</div>
             <div class="flex flex-wrap items-baseline gap-1.5 mt-1.5"><span class="text-sm sm:text-base font-extrabold text-slate-900">₹${p.price}</span>${p.mrp > p.price ? `<span class="text-[11px] text-slate-400 line-through">₹${p.mrp}</span>` : ''}${discount > 0 ? `<span class="text-[10px] font-extrabold text-emerald-600">${discount}% off</span>` : ''}</div>
             <p class="text-[10px] text-emerald-700 font-semibold mt-0.5">Free delivery</p>
           </div>
@@ -1134,9 +1133,6 @@
       const imgEl = document.getElementById('pm-img');
       imgEl.src = activeColor.img || p.img;
       imgEl.style.filter = activeColor.img ? 'none' : getColorFilterStyle(activeColor.name, idx === 0);
-      document.getElementById('pm-selected-color-text').textContent = activeColor.name;
-      document.getElementById('pm-color-pill-name').textContent = activeColor.name;
-      document.getElementById('pm-color-pill-dot').style.backgroundColor = activeColor.hex;
     }
 
     function previewModalColor(cIdx) {
@@ -1144,7 +1140,7 @@
       else applyModalPreviewColor(cIdx);
     }
 
-    // FLIPKART-STYLE COLOR THUMBNAIL CARDS
+    // FLIPKART-STYLE PHOTO-ONLY COLOUR THUMBNAILS (NO COLOUR NAME BELOW PIC)
     function renderModalColors() {
       const p = products.find(x => x.id === activeProductModalId);
       if (!p) return;
@@ -1161,15 +1157,9 @@
           onclick="selectModalColor(${idx})"
           onmouseenter="previewModalColor(${idx})"
           onmouseleave="previewModalColor(null)"
-          class="group relative w-16 sm:w-[72px] rounded-lg overflow-hidden bg-white transition-all text-left ${isSel ? 'border-2 border-[#2874f0] shadow-md ring-2 ring-[#2874f0]/20' : 'border border-slate-300 hover:border-[#2874f0]'}">
+          class="group relative w-14 h-16 sm:w-16 sm:h-20 rounded-lg overflow-hidden bg-slate-100 transition-all shrink-0 ${isSel ? 'border-2 border-[#2874f0] shadow-md ring-2 ring-[#2874f0]/20' : 'border border-slate-300 hover:border-[#2874f0]'}">
           ${isSel ? `<span class="absolute top-1 right-1 z-10 w-4 h-4 rounded-full bg-[#2874f0] text-white text-[9px] font-extrabold flex items-center justify-center shadow">✓</span>` : ''}
-          <div class="w-full h-16 sm:h-20 bg-slate-100 overflow-hidden">
-            <img src="${thumbSrc}" onerror="this.src='https://placehold.co/150x180?text=MZ'" style="filter:${thumbFilter};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
-          </div>
-          <div class="px-1 py-1 bg-white border-t border-slate-100 flex items-center justify-center gap-1">
-            <span class="w-2.5 h-2.5 rounded-full border border-slate-300 shrink-0" style="background-color:${c.hex};"></span>
-            <span class="text-[10px] font-bold truncate ${isSel ? 'text-[#2874f0]' : 'text-slate-700'}">${c.name}</span>
-          </div>
+          <img src="${thumbSrc}" onerror="this.src='https://placehold.co/150x180?text=MZ'" style="filter:${thumbFilter};" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
         </button>`;
       }).join('');
     }
@@ -1262,7 +1252,7 @@
     function getProductColorObj(p, colorIdx) {
       const colors = (p.colors && p.colors.length) ? p.colors : DEFAULT_COLORS;
       const idx = Math.min(colorIdx ?? (cardSelectedColorIdx[p.id] || 0), colors.length - 1);
-      return colors[idx] || { name: 'Original', hex: '#334155', img: '' };
+      return colors[idx] || { name: 'Style 1', hex: '#334155', img: '' };
     }
 
     function addToCart(id, size, qty = 1, colorIdx = null) {
@@ -1272,12 +1262,12 @@
       const colorName = colorObj.name;
       const colorHex = colorObj.hex;
       const itemImg = colorObj.img || p.img;
-      const existing = cart.find(c => c.id === id && c.size === size && (c.color || 'Original') === colorName);
+      const existing = cart.find(c => c.id === id && c.size === size && (c.color || 'Style 1') === colorName);
       if (existing) existing.qty += qty;
       else cart.push({ id: p.id, name: p.name, price: p.price, mrp: p.mrp || p.price, img: itemImg, size, color: colorName, colorHex, qty });
       saveAllData(); updateCartUI();
       if (window.MZFirebase) window.MZFirebase.logAddToCart(p, qty);
-      showToast(`Added (${colorName}) to Cart! 🛒`);
+      showToast(`Added to Cart! 🛒`);
     }
     function moveToWishlistFromCart(idx) {
       if (!wishlist.includes(cart[idx].id)) wishlist.push(cart[idx].id);
@@ -1316,7 +1306,7 @@
           <div class="flex-1"><h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5>
           <p class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
             <span>Size: <b>${item.size}</b></span> •
-            <span class="inline-flex items-center gap-1">Color: <span class="w-2.5 h-2.5 rounded-full border border-slate-300 inline-block" style="background-color:${cHex}"></span> <b>${cName}</b></span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-slate-300 inline-block" style="background-color:${cHex}"></span> <b>${cName}</b></span>
           </p>
           <div class="flex items-baseline gap-1.5 mt-1"><span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>${itemMrp > item.price ? `<span class="text-[11px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}</div><p class="text-[10px] text-emerald-600 font-semibold mt-0.5">Free delivery</p></div></div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-100">
@@ -1480,7 +1470,7 @@
         const disc = itemMrp > item.price ? Math.round(((itemMrp - item.price) / itemMrp) * 100) : 0;
         const cName = item.color || 'Original';
         return `<div class="py-2.5 flex gap-3 items-center"><img src="${item.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-14 h-18 object-cover rounded-lg bg-slate-100" />
-          <div class="flex-1"><h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5><p class="text-[11px] text-slate-500">Size: <b>${item.size}</b> • Color: <b>${cName}</b> • Qty: <b>${item.qty}</b></p>
+          <div class="flex-1"><h5 class="text-xs sm:text-sm font-bold text-slate-800 line-clamp-1">${item.name}</h5><p class="text-[11px] text-slate-500">Size: <b>${item.size}</b> • <b>${cName}</b> • Qty: <b>${item.qty}</b></p>
           <div class="flex items-baseline gap-1.5 mt-0.5"><span class="text-sm font-extrabold text-slate-900">₹${item.price * item.qty}</span>${itemMrp > item.price ? `<span class="text-[11px] text-slate-400 line-through">₹${itemMrp * item.qty}</span>` : ''}${disc > 0 ? `<span class="text-[10px] font-bold text-emerald-600">${disc}% off</span>` : ''}</div></div>
           ${checkoutMode === 'direct' ? `<div class="flex items-center border border-slate-300 rounded-lg bg-slate-50"><button onclick="changeDirectQty(-1)" class="px-2 py-0.5 font-bold text-slate-600">-</button><span class="px-2 py-0.5 text-xs font-extrabold">${item.qty}</span><button onclick="changeDirectQty(1)" class="px-2 py-0.5 font-bold text-indigo-600">+</button></div>` : ''}</div>`;
       }).join('');
@@ -1548,7 +1538,7 @@
           const splitText = (o.codDue !== undefined && o.codDue > 0) ? `30% Adv: ₹${o.advancePaid} | 70% COD: ₹${o.codDue}` : (o.payment || 'Paid');
           return `<div class="bg-white rounded-xl p-4 border border-slate-200 shadow-sm space-y-3">
             <div class="flex justify-between items-center border-b border-slate-100 pb-2"><div><span class="font-extrabold text-xs sm:text-sm text-slate-900">Order #${o.id}</span><p class="text-[10px] text-slate-400">${o.date}</p></div><span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full ${o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'}">${o.status}</span></div>
-            <div class="space-y-2">${o.items.map(i => `<div class="flex gap-3 items-center"><img src="${i.img || firstImg}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100 cursor-pointer" onclick="ordersReturnTo=null; closeOrdersModal(); openProductModal('${i.id}')" /><div class="flex-1"><p class="text-xs font-bold text-slate-800 line-clamp-1">${i.name}</p><p class="text-[11px] text-slate-500">Size: ${i.size} • Color: ${i.color || 'Original'} • Qty: ${i.qty} • <b class="text-slate-900">₹${i.price * i.qty}</b></p></div></div>`).join('')}</div>
+            <div class="space-y-2">${o.items.map(i => `<div class="flex gap-3 items-center"><img src="${i.img || firstImg}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100 cursor-pointer" onclick="ordersReturnTo=null; closeOrdersModal(); openProductModal('${i.id}')" /><div class="flex-1"><p class="text-xs font-bold text-slate-800 line-clamp-1">${i.name}</p><p class="text-[11px] text-slate-500">Size: ${i.size} • ${i.color || 'Original'} • Qty: ${i.qty} • <b class="text-slate-900">₹${i.price * i.qty}</b></p></div></div>`).join('')}</div>
             <div class="pt-2"><div class="flex items-center justify-between text-[10px] font-bold mb-1.5"><span class="${stepIdx >= 0 ? 'text-emerald-600' : 'text-slate-400'}">Ordered</span><span class="${stepIdx >= 1 ? 'text-emerald-600' : 'text-slate-400'}">Packed</span><span class="${stepIdx >= 2 ? 'text-emerald-600' : 'text-slate-400'}">Shipped</span><span class="${stepIdx >= 3 ? 'text-emerald-600' : 'text-slate-400'}">Delivered</span></div><div class="h-1.5 bg-slate-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 transition-all" style="width: ${((stepIdx + 1) / 4) * 100}%"></div></div></div>
             <div class="bg-slate-50 p-2.5 rounded-lg text-[11px] text-slate-600 space-y-1"><div class="flex justify-between items-start gap-2"><span>📍 ${fullAddr}</span><span class="font-extrabold text-slate-900 shrink-0">₹${o.total}</span></div><div class="flex flex-wrap justify-between gap-2 text-[10px] font-bold"><span class="text-indigo-700">${splitText}</span>${o.utr ? `<span class="text-emerald-700">UTR: ${o.utr}</span>` : ''}</div></div>
             <div class="flex gap-2 pt-1">${o.items[0] ? `<button onclick="ordersReturnTo=null; closeOrdersModal(); openProductModal('${o.items[0].id}')" class="w-full py-2 rounded-lg border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50">Buy Again</button>` : ''}</div>
@@ -1562,34 +1552,76 @@
       if (ordersReturnTo === 'account') { ordersReturnTo = null; openAccountModal(); }
     }
 
-    // ==================== ADMIN PANEL + COLOUR VARIANTS BUILDER ====================
+    // ==================== ADMIN PANEL + DIRECT PIC UPLOAD ====================
+    let adminMainUploadedImg = "";
     let adminColorDrafts = [];
+
+    async function previewMainAdminPic(input) {
+      if (input.files && input.files[0]) {
+        adminMainUploadedImg = await compressImage(input.files[0]);
+        document.getElementById('ap-main-preview').src = adminMainUploadedImg;
+        showToast("Main photo uploaded!");
+      }
+    }
+
+    async function handleDirectBulkColorPics(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      const hasOnlyEmpty = adminColorDrafts.every(c => !c.img);
+      if (hasOnlyEmpty) adminColorDrafts = [];
+
+      for (let i = 0; i < files.length; i++) {
+        const compressed = await compressImage(files[i]);
+        const idxNum = adminColorDrafts.length + 1;
+        adminColorDrafts.push({
+          name: `Style ${idxNum}`,
+          hex: "#334155",
+          img: compressed
+        });
+      }
+      if (!adminMainUploadedImg && !document.getElementById('ap-img-url').value.trim() && adminColorDrafts[0]?.img) {
+        document.getElementById('ap-main-preview').src = adminColorDrafts[0].img;
+      }
+      input.value = "";
+      renderAdminColorRows();
+      showToast(`${files.length} colour pic${files.length > 1 ? 's' : ''} added!`);
+    }
 
     function renderAdminColorRows() {
       const container = document.getElementById('admin-color-rows');
       if (!adminColorDrafts.length) {
-        adminColorDrafts = [{ name: "Original", hex: "#334155", img: "" }];
+        adminColorDrafts = [{ name: "Style 1", hex: "#334155", img: "" }];
       }
       container.innerHTML = adminColorDrafts.map((c, idx) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2">
-          <input type="color" value="${c.hex || '#334155'}" onchange="adminColorDrafts[${idx}].hex = this.value" class="w-9 h-9 rounded-lg border border-slate-200 cursor-pointer shrink-0 p-0.5 bg-white" title="Pick swatch colour" />
-          <input type="text" value="${c.name || ''}" placeholder="Colour name (e.g. Navy Blue)"
-            oninput="adminColorDrafts[${idx}].name = this.value; if(COLOR_MAP[this.value.trim().toLowerCase()]){ adminColorDrafts[${idx}].hex = COLOR_MAP[this.value.trim().toLowerCase()]; this.previousElementSibling.value = adminColorDrafts[${idx}].hex; }"
-            class="w-32 sm:w-40 px-2.5 py-1.5 border rounded-lg text-xs font-semibold outline-none focus:border-indigo-500" />
-          <input type="text" value="${c.img && !c.img.startsWith('data:') ? c.img : ''}" placeholder="Optional colour photo URL (https://...)"
-            oninput="adminColorDrafts[${idx}].img = this.value"
-            class="flex-1 min-w-[140px] px-2.5 py-1.5 border rounded-lg text-xs outline-none focus:border-indigo-500" />
-          <label class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold cursor-pointer shrink-0">
-            ${c.img ? '✓ Photo' : '+ Photo'}
+        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <label class="relative w-14 h-16 rounded-lg border-2 border-dashed ${c.img ? 'border-indigo-400' : 'border-slate-300'} bg-slate-50 overflow-hidden flex items-center justify-center cursor-pointer shrink-0 hover:border-indigo-600 transition" title="Tap to upload pic directly">
+            ${c.img
+              ? `<img src="${c.img}" class="w-full h-full object-cover" />`
+              : `<span class="text-[10px] font-extrabold text-indigo-600 text-center leading-tight px-1">📷<br>Pic</span>`}
             <input type="file" accept="image/*" class="hidden" onchange="handleAdminColorFile(${idx}, this)" />
           </label>
-          ${adminColorDrafts.length > 1 ? `<button type="button" onclick="removeAdminColorRow(${idx})" class="px-2 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">✕</button>` : ''}
+          <div class="flex-1 min-w-[160px] space-y-1.5">
+            <div class="flex items-center gap-2">
+              <label class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-bold cursor-pointer shrink-0">
+                ${c.img ? 'Change Pic' : 'Upload Pic'}
+                <input type="file" accept="image/*" class="hidden" onchange="handleAdminColorFile(${idx}, this)" />
+              </label>
+              <input type="color" value="${c.hex || '#334155'}" onchange="adminColorDrafts[${idx}].hex = this.value" class="w-7 h-7 rounded border border-slate-200 cursor-pointer shrink-0 p-0 bg-white" title="Dot colour" />
+              <input type="text" value="${c.name || ''}" placeholder="Label (optional)"
+                oninput="adminColorDrafts[${idx}].name = this.value; if(COLOR_MAP[this.value.trim().toLowerCase()]){ adminColorDrafts[${idx}].hex = COLOR_MAP[this.value.trim().toLowerCase()]; this.previousElementSibling.value = adminColorDrafts[${idx}].hex; }"
+                class="w-28 sm:w-32 px-2 py-1 border rounded-lg text-xs font-semibold outline-none focus:border-indigo-500" />
+            </div>
+            <input type="text" value="${c.img && !c.img.startsWith('data:') ? c.img : ''}" placeholder="Or paste pic URL (https://...)"
+              oninput="adminColorDrafts[${idx}].img = this.value; if(this.value.trim()) this.closest('.flex-1').previousElementSibling.innerHTML='<img src=\\''+this.value.trim()+'\\' class=\\'w-full h-full object-cover\\' />'; "
+              class="w-full px-2.5 py-1 border rounded-lg text-[11px] outline-none focus:border-indigo-500" />
+          </div>
+          ${adminColorDrafts.length > 1 ? `<button type="button" onclick="removeAdminColorRow(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold shrink-0">✕</button>` : ''}
         </div>
       `).join('');
     }
 
     function addAdminColorRow() {
-      adminColorDrafts.push({ name: "", hex: "#1e3a8a", img: "" });
+      adminColorDrafts.push({ name: `Style ${adminColorDrafts.length + 1}`, hex: "#1e3a8a", img: "" });
       renderAdminColorRows();
     }
 
@@ -1601,8 +1633,11 @@
     async function handleAdminColorFile(idx, input) {
       if (input.files && input.files[0]) {
         adminColorDrafts[idx].img = await compressImage(input.files[0]);
+        if (!adminMainUploadedImg && !document.getElementById('ap-img-url').value.trim()) {
+          document.getElementById('ap-main-preview').src = adminColorDrafts[0]?.img || adminColorDrafts[idx].img;
+        }
         renderAdminColorRows();
-        showToast("Colour photo attached!");
+        showToast("Pic uploaded!");
       }
     }
 
@@ -1615,11 +1650,11 @@
       document.getElementById('admin-panel-modal').classList.remove('hidden');
       document.getElementById('setting-upi').value = settings.upiId || "mzfashion@upi";
       if (!document.getElementById('edit-product-id').value) {
+        adminMainUploadedImg = "";
+        document.getElementById('ap-main-preview').src = "https://placehold.co/120x150?text=Pic";
         adminColorDrafts = [
-          { name: "Original", hex: "#334155", img: "" },
-          { name: "Black", hex: "#111827", img: "" },
-          { name: "Navy Blue", hex: "#1e3a8a", img: "" },
-          { name: "Olive Green", hex: "#4d7c0f", img: "" }
+          { name: "Style 1", hex: "#334155", img: "" },
+          { name: "Style 2", hex: "#111827", img: "" }
         ];
         renderAdminColorRows();
       }
@@ -1642,17 +1677,19 @@
       const mrp = Number(document.getElementById('ap-mrp').value) || price;
       const sizes = document.getElementById('ap-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
       const colors = adminColorDrafts
-        .map(c => ({ name: (c.name || '').trim(), hex: c.hex || getColorHex(c.name), img: (c.img || '').trim() }))
-        .filter(c => c.name.length > 0);
-      const finalColors = colors.length ? colors : [{ name: "Original", hex: "#334155", img: "" }];
+        .map((c, i) => ({ name: (c.name || `Style ${i + 1}`).trim(), hex: c.hex || getColorHex(c.name), img: (c.img || '').trim() }))
+        .filter(c => c.img || c.name);
+      const finalColors = colors.length ? colors : [{ name: "Style 1", hex: "#334155", img: "" }];
       const desc = document.getElementById('ap-desc').value.trim();
-      const fileInput = document.getElementById('ap-file');
       const urlInput = document.getElementById('ap-img-url').value.trim();
 
       if (!name || !price) { showToast("Please enter Cloth Name and Price!"); return; }
-      let finalImg = urlInput || (finalColors[0].img || "https://placehold.co/500x600?text=MZ+FASHION");
-      if (fileInput.files && fileInput.files[0]) finalImg = await compressImage(fileInput.files[0]);
-      else if (editId && !urlInput) { const old = products.find(p => p.id === editId); if (old) finalImg = old.img; }
+      let finalImg = adminMainUploadedImg || urlInput || finalColors.find(c => c.img)?.img || "";
+      if (!finalImg && editId) {
+        const old = products.find(p => p.id === editId);
+        if (old) finalImg = old.img;
+      }
+      if (!finalImg) finalImg = "https://placehold.co/500x600?text=MZ+FASHION";
 
       let savedProd;
       if (editId) {
@@ -1676,7 +1713,9 @@
       document.getElementById('ap-category').value = ['Men', 'Boys', 'Men & Boys'].includes(p.category) ? p.category : 'Men';
       document.getElementById('ap-price').value = p.price; document.getElementById('ap-mrp').value = p.mrp;
       document.getElementById('ap-sizes').value = (p.sizes || []).join(', ');
-      adminColorDrafts = (p.colors && p.colors.length ? p.colors : DEFAULT_COLORS).map(c => ({ name: c.name || c, hex: c.hex || getColorHex(c.name || c), img: c.img || '' }));
+      adminMainUploadedImg = p.img.startsWith('data:') ? p.img : '';
+      document.getElementById('ap-main-preview').src = p.img || "https://placehold.co/120x150?text=Pic";
+      adminColorDrafts = (p.colors && p.colors.length ? p.colors : DEFAULT_COLORS).map((c, i) => ({ name: c.name || `Style ${i + 1}`, hex: c.hex || getColorHex(c.name || ''), img: c.img || '' }));
       renderAdminColorRows();
       document.getElementById('ap-desc').value = p.desc || '';
       document.getElementById('ap-img-url').value = p.img.startsWith('data:') ? '' : p.img;
@@ -1690,17 +1729,17 @@
     function resetAdminForm() {
       document.getElementById('form-heading').textContent = "+ Add New Boys / Men's Cloth";
       ['edit-product-id', 'ap-name', 'ap-price', 'ap-mrp', 'ap-desc', 'ap-file', 'ap-img-url'].forEach(id => document.getElementById(id).value = "");
+      adminMainUploadedImg = "";
+      document.getElementById('ap-main-preview').src = "https://placehold.co/120x150?text=Pic";
       document.getElementById('ap-sizes').value = "S, M, L, XL";
       adminColorDrafts = [
-        { name: "Original", hex: "#334155", img: "" },
-        { name: "Black", hex: "#111827", img: "" },
-        { name: "Navy Blue", hex: "#1e3a8a", img: "" },
-        { name: "Olive Green", hex: "#4d7c0f", img: "" }
+        { name: "Style 1", hex: "#334155", img: "" },
+        { name: "Style 2", hex: "#111827", img: "" }
       ];
       renderAdminColorRows();
     }
     function renderAdminProducts() {
-      document.getElementById('admin-product-list').innerHTML = products.map(p => `<div class="py-3 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><img src="${p.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100" /><div><h4 class="text-sm font-bold text-slate-800">${p.name}</h4><p class="text-xs text-slate-500">${p.category} • <span class="font-bold text-slate-900">₹${p.price}</span> • ${(p.colors || DEFAULT_COLORS).map(c => c.name || c).join(', ')}</p></div></div><div class="flex gap-2"><button onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Edit</button><button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Delete</button></div></div>`).join('');
+      document.getElementById('admin-product-list').innerHTML = products.map(p => `<div class="py-3 flex items-center justify-between gap-3"><div class="flex items-center gap-3"><img src="${p.img}" onerror="this.src='https://placehold.co/200x250?text=MZ'" class="w-12 h-14 object-cover rounded-lg bg-slate-100" /><div><h4 class="text-sm font-bold text-slate-800">${p.name}</h4><p class="text-xs text-slate-500">${p.category} • <span class="font-bold text-slate-900">₹${p.price}</span> • ${(p.colors || DEFAULT_COLORS).length} colours</p></div></div><div class="flex gap-2"><button onclick="editProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">Edit</button><button onclick="deleteProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Delete</button></div></div>`).join('');
     }
     function renderAdminOrders() {
       document.getElementById('admin-order-count').textContent = orders.length;
