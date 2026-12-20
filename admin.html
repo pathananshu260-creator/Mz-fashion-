@@ -2,12 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>MZ FASHION | Seller Admin Panel</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f1f5f9; }
+    html, body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      touch-action: pan-x pan-y;
+      overscroll-behavior-x: none;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, a, label, select { touch-action: manipulation; }
+    @media (max-width: 767px) {
+      input, select, textarea { font-size: 16px !important; }
+    }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
     .animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
   </style>
@@ -19,20 +30,32 @@
     <span id="toast-msg">Saved!</span>
   </div>
 
-  <!-- ==================== 1. ADMIN LOCK SCREEN ==================== -->
+  <!-- ==================== 1. ADMIN LOCK SCREEN (NAME + PASSWORD) ==================== -->
   <div id="admin-lock-screen" class="fixed inset-0 z-[100] bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-5 text-center animate-fadeIn">
-      <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-2xl shadow-lg">MZ</div>
-      <div>
-        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Owner Access</span>
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl space-y-5 animate-fadeIn">
+      <div class="text-center">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white font-extrabold text-2xl shadow-lg mb-3">MZ</div>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Owner Access Only</span>
         <h1 class="text-xl font-extrabold text-slate-900 mt-1.5">MZ FASHION Admin</h1>
-        <p class="text-xs text-slate-500 mt-1">Clothes, orders aur Razorpay / UPI settings manage karne ke liye PIN daalein.</p>
+        <p class="text-xs text-slate-500 mt-1">Admin Panel open karne ke liye apna Name aur Password daalein.</p>
       </div>
 
-      <p id="lock-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 p-2 rounded-xl"></p>
+      <p id="lock-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-xl text-center"></p>
 
-      <form onsubmit="event.preventDefault(); unlockAdmin();" class="space-y-3">
-        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="Enter Admin PIN (9999)" class="w-full px-4 py-3 text-center tracking-[0.35em] text-lg font-extrabold bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+      <form onsubmit="event.preventDefault(); unlockAdmin();" class="space-y-3.5 text-left">
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 uppercase">Admin Name</label>
+          <input id="admin-name-input" type="text" autocomplete="off" placeholder="Enter Admin Name" class="w-full mt-1 px-3.5 py-2.5 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold text-slate-600 uppercase">Password</label>
+          <div class="relative mt-1">
+            <input id="admin-pass-input" type="password" autocomplete="off" placeholder="Enter Password" class="w-full px-3.5 py-2.5 pr-14 text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl outline-none focus:border-indigo-600 focus:bg-white" />
+            <button type="button" onclick="toggleAdminPassVis(this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-indigo-600">Show</button>
+          </div>
+        </div>
+
         <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
           Unlock Admin Panel →
         </button>
@@ -86,9 +109,9 @@
           <p class="text-[11px] text-indigo-600 font-semibold mt-0.5">All Orders Combined</p>
         </div>
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-          <p class="text-[11px] font-bold text-slate-400 uppercase">Advance / Online Paid</p>
+          <p class="text-[11px] font-bold text-slate-400 uppercase">Razorpay Received</p>
           <p id="stat-advance" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0</p>
-          <p class="text-[11px] text-slate-500 font-semibold mt-0.5">20% COD Adv + Full UPI</p>
+          <p class="text-[11px] text-slate-500 font-semibold mt-0.5">20% COD Adv + 100% Online</p>
         </div>
       </section>
 
@@ -101,7 +124,7 @@
           📦 Orders (<span id="tab-order-count">0</span>)
         </button>
         <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold text-slate-600 hover:bg-slate-100 transition">
-          💳 Razorpay & UPI
+          🛡️ Razorpay Setup
         </button>
       </div>
 
@@ -111,7 +134,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Store Inventory (Saare Kapde)</h2>
-              <p id="inv-count-lbl" class="text-xs text-slate-500">Kisi bhi product par Edit dabayein uski poori details badalne ke liye.</p>
+              <p class="text-xs text-slate-500">Kisi bhi product par Edit dabayein uski poori details badalne ke liye.</p>
             </div>
             <button onclick="openProductEditor(null)" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm">
               + Naya Cloth Add Karein
@@ -144,11 +167,11 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Customer Orders & Payment Check</h2>
-              <p class="text-xs text-slate-500">Order status change karein, customer ko Call/WhatsApp karein aur 20% Advance / UTR check karein.</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Customer Orders & Razorpay Payments</h2>
+              <p class="text-xs text-slate-500">Order status change karein, customer ko Call/WhatsApp karein aur Razorpay Payment ID check karein.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search Order ID, Name, Phone, UTR..." class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600" />
+              <input id="order-search" type="text" oninput="renderOrders()" placeholder="Search Order ID, Name, Phone, Payment ID..." class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold outline-none focus:border-indigo-600" />
               <select id="order-filter" onchange="renderOrders()" class="px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold outline-none focus:border-indigo-600">
                 <option value="ALL">All Status</option>
                 <option value="Pending">Pending</option>
@@ -163,29 +186,24 @@
         </div>
       </section>
 
-      <!-- TAB 3: PAYMENT SETTINGS (RAZORPAY + DIRECT UPI & QR) -->
+      <!-- TAB 3: RAZORPAY PAYMENT SETTINGS (NO QR / NO UTR) -->
       <section id="admin-tab-settings" class="hidden space-y-5">
-
-        <!-- Card 1: Razorpay Gateway Setup -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div class="flex items-center gap-3">
               <div class="w-11 h-11 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shadow">R</div>
               <div>
                 <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Razorpay Payment Gateway</h2>
-                <p class="text-xs text-slate-500">Online Card, UPI, NetBanking & Wallets accept karne ke liye Razorpay add karein.</p>
+                <p class="text-xs text-slate-500">Website ke sabhi orders (20% Advance COD aur 100% Online) Razorpay se chalenge.</p>
               </div>
             </div>
-            <label class="inline-flex items-center gap-2 cursor-pointer bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200">
-              <input id="setting-rzp-enabled" type="checkbox" class="w-4 h-4 accent-blue-600" />
-              <span class="text-xs font-extrabold text-slate-800">Enable Razorpay</span>
-            </label>
+            <span id="rzp-status-pill" class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">Not Configured</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+            <div class="sm:col-span-2">
               <label class="text-xs font-bold text-slate-700">Razorpay Key ID *</label>
-              <input id="setting-rzp-key" type="text" placeholder="e.g. rzp_live_xxxxxxxxxxxxxx ya rzp_test_..." class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
+              <input id="setting-rzp-key" type="text" placeholder="e.g. rzp_live_xxxxxxxxxxxxxx ya rzp_test_xxxxxxxxxxxxxx" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
             </div>
             <div>
               <label class="text-xs font-bold text-slate-700">Mode (Test / Live)</label>
@@ -198,60 +216,21 @@
               <label class="text-xs font-bold text-slate-700">Business / Shop Display Name</label>
               <input id="setting-rzp-name" type="text" placeholder="MZ FASHION" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
             </div>
-            <div>
-              <label class="text-xs font-bold text-slate-700">Payment Note (Optional)</label>
-              <input id="setting-rzp-note" type="text" placeholder="e.g. 20% Advance & Full Online" class="w-full mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-blue-600 focus:bg-white" />
-            </div>
           </div>
 
-          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 text-xs text-blue-900 space-y-1">
-            <p class="font-extrabold">💡 Razorpay Key ID kahan se milegi?</p>
-            <p>1. <b>dashboard.razorpay.com</b> par login karein → <b>Account & Settings</b> → <b>API Keys</b> me jayein.</p>
-            <p>2. <b>Generate Key</b> par click karke apni <b>Key ID</b> (<code>rzp_live_...</code>) copy karein aur upar paste karein.</p>
-          </div>
-        </div>
-
-        <!-- Card 2: UPI ID & Direct QR Upload -->
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
-          <div class="border-b border-slate-100 pb-3">
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Direct UPI ID & QR Code Settings</h2>
-            <p class="text-xs text-slate-500">PhonePe, Google Pay, Paytm se 20% Advance aur 100% UPI payment lene ke liye.</p>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 text-xs text-blue-900 space-y-1.5">
+            <p class="font-extrabold">💡 Razorpay Setup Checklist (Zaroori):</p>
+            <p>1. <b>dashboard.razorpay.com</b> → <b>Account & Settings</b> → <b>API Keys</b> se apni <b>Key ID</b> copy karke upar paste karein.</p>
+            <p>2. Razorpay Dashboard → <b>Account & Settings</b> → <b>Payment Capture</b> me jaakar <b>Automatic</b> zaroor select karein.</p>
+            <p>3. <b>Firebase Console → Authentication → Settings → Authorized domains</b> me apna Hostinger domain add karein.</p>
           </div>
 
-          <div>
-            <label class="text-xs font-bold text-slate-700">Official Shop UPI ID *</label>
-            <input id="setting-upi" type="text" placeholder="e.g. yourname@okicici" class="w-full max-w-md mt-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold outline-none focus:border-indigo-600 focus:bg-white block" />
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
-            <label class="w-32 h-32 rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden flex flex-col items-center justify-center cursor-pointer hover:border-indigo-600 transition shrink-0">
-              <img id="setting-qr-preview" src="" class="hidden w-full h-full object-contain p-1" />
-              <div id="setting-qr-placeholder" class="text-center p-2">
-                <span class="text-2xl block">📱</span>
-                <span class="text-[10px] font-extrabold text-indigo-600">Upload QR Pic</span>
-              </div>
-              <input id="setting-qr-file" type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
-            </label>
-            <div class="flex-1 text-center sm:text-left space-y-2">
-              <h4 class="text-sm font-extrabold text-slate-800">Custom QR Code Photo (Optional)</h4>
-              <p class="text-xs text-slate-500">Apna PhonePe / GPay / Paytm QR screenshot direct upload karein. Agar QR upload nahi karenge toh upar di gayi UPI ID se auto QR ban jayega.</p>
-              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
-                <label class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer">
-                  📷 Upload QR Pic
-                  <input type="file" accept="image/*" class="hidden" onchange="handleQRUpload(this)" />
-                </label>
-                <button type="button" onclick="clearCustomQR()" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 text-xs font-bold">Remove QR (Use Auto QR)</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-2">
-            <button onclick="saveAllPaymentSettings()" class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
-              ✓ Save Razorpay & UPI Settings
+          <div class="pt-1">
+            <button onclick="saveRazorpaySettings()" class="px-7 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow transition">
+              ✓ Save Razorpay Settings
             </button>
           </div>
         </div>
-
       </section>
 
     </main>
@@ -356,7 +335,7 @@
           </div>
 
           <div id="ed-cod-preview-strip" class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 flex flex-wrap justify-between gap-2 text-xs font-bold text-indigo-900">
-            <span>20% Advance (Pay Now): <b id="ed-adv-calc">₹0</b></span>
+            <span>20% Advance (Razorpay): <b id="ed-adv-calc">₹0</b></span>
             <span>80% COD (On Delivery): <b id="ed-cod-calc">₹0</b></span>
           </div>
         </div>
@@ -367,7 +346,6 @@
             <h3 class="text-sm sm:text-base font-extrabold text-slate-900">3. Sizes, Fabric & Description</h3>
           </div>
 
-          <!-- Interactive Size Chips -->
           <div class="space-y-2">
             <label class="text-xs font-bold text-slate-700 block">Tap karke Sizes Select / Remove karein:</label>
             <div id="ed-size-chips" class="flex flex-wrap gap-1.5"></div>
@@ -493,6 +471,10 @@
 
   <!-- ==================== ADMIN JAVASCRIPT ==================== -->
   <script>
+    // Block pinch-to-zoom on mobile
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('touchmove', (e) => { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
     const QUICK_SIZES = ["XS", "S", "M", "L", "XL", "XXL", "8-9Y", "10-11Y", "12-13Y", "14-15Y", "28", "30", "32", "34", "36"];
     const COLOR_MAP = {
       'original': '#334155', 'black': '#111827', 'white': '#f8fafc', 'navy': '#1e3a8a',
@@ -511,13 +493,10 @@
     let products = JSON.parse(localStorage.getItem('mz_products')) || [];
     let orders = JSON.parse(localStorage.getItem('mz_orders')) || [];
     let settings = JSON.parse(localStorage.getItem('mz_settings')) || {
-      upiId: "mzfashion@upi",
-      customQr: "",
-      razorpayEnabled: false,
+      razorpayEnabled: true,
       razorpayKeyId: "",
       razorpayMode: "live",
-      razorpayName: "MZ FASHION",
-      razorpayNote: ""
+      razorpayName: "MZ FASHION"
     };
 
     let editorMainImg = "";
@@ -539,25 +518,38 @@
       } catch (e) {}
     }
 
-    // Lock / Unlock
+    // Lock / Unlock with Admin Name + Password
+    function toggleAdminPassVis(btn) {
+      const inp = document.getElementById('admin-pass-input');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      btn.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+    }
+
     function unlockAdmin() {
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      if (pin === "9999") {
+      const name = document.getElementById('admin-name-input').value.trim().toLowerCase();
+      const pass = document.getElementById('admin-pass-input').value;
+      const err = document.getElementById('lock-error');
+
+      if (name === "mz fashion" && pass === "pathan786") {
         sessionStorage.setItem('mz_admin_unlocked', '1');
         document.getElementById('admin-lock-screen').classList.add('hidden');
-        document.getElementById('lock-error').classList.add('hidden');
+        err.classList.add('hidden');
         refreshAllUI();
+        showToast("Welcome to MZ FASHION Admin! ✓");
       } else {
-        const err = document.getElementById('lock-error');
-        err.textContent = "Galat PIN hai! Default PIN: 9999";
+        err.textContent = "Galat Admin Name ya Password hai!";
         err.classList.remove('hidden');
       }
     }
+
     function lockAdmin() {
       sessionStorage.removeItem('mz_admin_unlocked');
-      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-name-input').value = '';
+      document.getElementById('admin-pass-input').value = '';
+      document.getElementById('lock-error').classList.add('hidden');
       document.getElementById('admin-lock-screen').classList.remove('hidden');
     }
+
     if (sessionStorage.getItem('mz_admin_unlocked') === '1') {
       document.getElementById('admin-lock-screen').classList.add('hidden');
     }
@@ -736,7 +728,6 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    // Size Chips Toggle
     function getSelectedSizesArray() {
       return document.getElementById('ed-sizes').value.split(',').map(s => s.trim()).filter(Boolean);
     }
@@ -758,7 +749,6 @@
       updateLivePreview();
     }
 
-    // Main Pic Upload in Editor
     function updateEditorMainPreview() {
       const img = document.getElementById('ed-main-preview');
       const ph = document.getElementById('ed-main-placeholder');
@@ -792,7 +782,6 @@
       updateLivePreview();
     }
 
-    // Colour Pics in Editor
     async function handleEditorBulkColorPics(input) {
       const files = Array.from(input.files || []);
       if (!files.length) return;
@@ -871,7 +860,6 @@
       `).join('');
     }
 
-    // Live Store Preview inside Editor
     function updateLivePreview() {
       const name = document.getElementById('ed-name').value.trim() || 'Cloth Name';
       const brand = document.getElementById('ed-brand').value.trim();
@@ -996,7 +984,8 @@
 
       const filtered = orders.filter(o => {
         const statusOk = filterStatus === 'ALL' || o.status === filterStatus;
-        const text = `${o.id} ${o.customer?.name || ''} ${o.customer?.phone || ''} ${o.utr || ''}`.toLowerCase();
+        const payRef = o.paymentId || o.utr || '';
+        const text = `${o.id} ${o.customer?.name || ''} ${o.customer?.phone || ''} ${payRef}`.toLowerCase();
         return statusOk && text.includes(q);
       });
 
@@ -1011,6 +1000,7 @@
         const isCOD = o.codDue !== undefined && o.codDue > 0;
         const advAmt = o.advancePaid !== undefined ? o.advancePaid : o.total;
         const codAmt = o.codDue || 0;
+        const payRef = o.paymentId || o.utr || '';
         const phone = (o.customer?.phone || '').replace(/\D/g, '');
         const waMsg = encodeURIComponent(`Hello ${o.customer?.name || ''}, aapka MZ FASHION Order #${o.id} (₹${o.total}) abhi "${o.status || 'Pending'}" status me hai.`);
         const badgeColor = o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-700' : (o.status === 'Shipped' ? 'bg-blue-100 text-blue-700' : (o.status === 'Packed' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-700'));
@@ -1047,11 +1037,11 @@
             </div>
 
             <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-1.5">
-              <p class="text-[10px] font-extrabold uppercase text-slate-400">Payment Breakdown</p>
+              <p class="text-[10px] font-extrabold uppercase text-slate-400">Razorpay Payment Breakdown</p>
               <div class="flex justify-between"><span>Order Total:</span><b class="text-slate-900">₹${o.total}</b></div>
-              <div class="flex justify-between text-indigo-700 font-bold"><span>${isCOD ? '20% Advance Paid:' : 'Full Online Paid:'}</span><span>₹${advAmt}</span></div>
+              <div class="flex justify-between text-indigo-700 font-bold"><span>${isCOD ? '20% Advance Paid (Razorpay):' : '100% Online Paid (Razorpay):'}</span><span>₹${advAmt}</span></div>
               <div class="flex justify-between text-emerald-700 font-bold"><span>${isCOD ? '80% COD Due on Delivery:' : 'COD Balance:'}</span><span>₹${codAmt}</span></div>
-              ${o.utr ? `<div class="pt-1 border-t border-slate-100 flex justify-between"><span class="text-slate-500">UTR / Payment Ref:</span><b class="text-emerald-700">${o.utr}</b></div>` : ''}
+              ${payRef ? `<div class="pt-1 border-t border-slate-100 flex justify-between"><span class="text-slate-500">Razorpay Payment ID:</span><b class="text-emerald-700">${payRef}</b></div>` : ''}
             </div>
           </div>
 
@@ -1089,70 +1079,40 @@
       showToast("Order removed!");
     }
 
-    // ==================== PAYMENT SETTINGS (RAZORPAY + UPI + QR) ====================
+    // ==================== RAZORPAY SETTINGS ====================
     function loadSettingsToUI() {
-      document.getElementById('setting-upi').value = settings.upiId || "mzfashion@upi";
-      document.getElementById('setting-rzp-enabled').checked = Boolean(settings.razorpayEnabled);
-      document.getElementById('setting-rzp-key').value = settings.razorpayKeyId || "";
+      const key = settings.razorpayKeyId || "";
+      document.getElementById('setting-rzp-key').value = key;
       document.getElementById('setting-rzp-mode').value = settings.razorpayMode || "live";
       document.getElementById('setting-rzp-name').value = settings.razorpayName || "MZ FASHION";
-      document.getElementById('setting-rzp-note').value = settings.razorpayNote || "";
 
-      const qrImg = document.getElementById('setting-qr-preview');
-      const qrPh = document.getElementById('setting-qr-placeholder');
-      if (settings.customQr) {
-        qrImg.src = settings.customQr;
-        qrImg.classList.remove('hidden');
-        qrPh.classList.add('hidden');
+      const pill = document.getElementById('rzp-status-pill');
+      if (key) {
+        pill.textContent = settings.razorpayMode === 'test' ? 'Test Mode Active' : 'Live Mode Ready ✓';
+        pill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-700";
       } else {
-        qrImg.src = '';
-        qrImg.classList.add('hidden');
-        qrPh.classList.remove('hidden');
+        pill.textContent = "Key ID Missing";
+        pill.className = "px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800";
       }
     }
 
-    async function handleQRUpload(input) {
-      if (input.files && input.files[0]) {
-        settings.customQr = await compressImage(input.files[0]);
-        loadSettingsToUI();
-        showToast("QR Photo attached! Save button dabayein.");
-        input.value = "";
-      }
-    }
-
-    async function clearCustomQR() {
-      settings.customQr = "";
-      loadSettingsToUI();
-      saveLocal();
-      if (window.MZFirebase) await window.MZFirebase.saveSettings(settings);
-      showToast("Custom QR removed (Auto QR active).");
-    }
-
-    async function saveAllPaymentSettings() {
-      const rzpEnabled = document.getElementById('setting-rzp-enabled').checked;
+    async function saveRazorpaySettings() {
       const rzpKey = document.getElementById('setting-rzp-key').value.trim();
-      const upi = document.getElementById('setting-upi').value.trim();
-
-      if (rzpEnabled && !rzpKey) {
-        showToast("Razorpay enable karne ke liye Key ID daalein!");
+      if (!rzpKey || !rzpKey.startsWith('rzp_')) {
+        showToast("Valid Razorpay Key ID daalein (e.g. rzp_live_... ya rzp_test_...)");
         document.getElementById('setting-rzp-key').focus();
         return;
       }
-      if (!upi) {
-        showToast("Official UPI ID zaroor daalein!");
-        return;
-      }
 
-      settings.upiId = upi;
-      settings.razorpayEnabled = rzpEnabled;
+      settings.razorpayEnabled = true;
       settings.razorpayKeyId = rzpKey;
       settings.razorpayMode = document.getElementById('setting-rzp-mode').value;
       settings.razorpayName = document.getElementById('setting-rzp-name').value.trim() || "MZ FASHION";
-      settings.razorpayNote = document.getElementById('setting-rzp-note').value.trim();
 
       saveLocal();
+      loadSettingsToUI();
       if (window.MZFirebase) await window.MZFirebase.saveSettings(settings);
-      showToast("Razorpay & UPI Settings Saved! ✓");
+      showToast("Razorpay Settings Saved! ✓");
     }
 
     function refreshAllUI() {
